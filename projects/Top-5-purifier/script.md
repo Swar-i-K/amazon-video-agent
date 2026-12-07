@@ -1,5 +1,5 @@
 # TITLE: Top 5 Air Purifier for Better Indoor AQI
-# INTRO: I ranked five air purifiers based on how comfortable they felt on a hot day and how easy they were to use. Each pick matches a different living space or need. Here’s my ordered list.
+# INTRO: I ranked five air purifiers based on how they work for Better Indoor AQI and how easy they were to use. Each pick matches a different living space or need. Here’s my ordered list.
 # TAGS: Air purifier for dust, Air purifier for better air quality, Air purifier for home and office, Air purifier for large room and small room and apartments, Air purifier for odors and mold, Air purifier for allergies and asthma, Air purifier for for smoke smell and pet dander, air purifier for large room, air purifier for small room, air purifier for pets, indoor air quality, best air purifier, home air purifier, air quality improvement, air purifier review
 # ANGLE: list
 # PRODUCTS: 1=Coway Airmega Mighty (B01728NLRG); 2=WINIX 5510 (B0DJG1731C); 3=Blueair 511i Max (B08KPJ76RR); 4=MOOKA KJ190H (B0CXJ97TV1); 5=VOOPNU DH-JH12 (B0DY4S3HP2)
@@ -13,27 +13,27 @@
 
 
 ## hook
-[1] Struggling to pick an air purifier that stays cool on summer afternoons? Want something simple enough to run all day without fuss? | assets: P2-A02 | p: 1
+[1] Struggling to pick an air purifier that reduce pollution and gives you Better Indoor AQI? Want something simple enough to run all day without fuss? | assets: P2-A02 | p: 1
 [I1] If you're new here, subscribe to the channel. Let's dive in. | p: 2
 
 ## criteria
-[2] I ranked these by how comfortable they were to use on a hot day and how easy they were to use, based on my own notes. | assets: P4-A15 | p: 1
-[x1] When I say "comfortable on a hot day" I mean the unit stays cool to the touch and doesn’t crank up the room temperature. I also looked at how many button presses it takes to switch modes, whether the display is backlit for night use, and if the auto fan adjusts without making the device feel like a mini heater. Those little ergonomic details add up, especially when you leave the purifier running all day while the sun is blazing outside. | p: 2
+[2] I ranked these by how comfortable and easy they were to use, based on my own notes. | assets: P4-A15 | p: 1
+[x1] When I say "comfortable to use" I mean the unit stays cool to the touch and doesn’t crank up the room temperature. I also looked at how many button presses it takes to switch modes, whether the display is backlit for night use, and if the auto fan adjusts without making the device feel like a mini heater. Those little ergonomic details add up, especially when you leave the purifier running all day making minimul sound | p: 2
 [x7] Regardless of brand, regular maintenance is key to keeping any purifier effective. First, turn off and unplug the unit before you touch the filters. Rinse washable pre-filters with lukewarm water and let them air dry completely; a damp filter can become a breeding ground for mold. When it’s time to replace HEPA or carbon filters, follow the manufacturer’s schedule rather than waiting for a drop in performance, because clogged media can strain the motor and raise surface temperature. Finally, place the purifier in an unobstructed spot, ideally a few feet from a wall, so air can circulate freely. | p: 2
 
 ## item_5
-[3] At number five, the VOOPNU DH-JH12 is a lightweight cylinder that fits on a nightstand. Its 360-degree intake pulls air from every side, and the three-stage filter catches hair, dust, and odors. Best for small apartments where space is tight, but it lacks a verified CADR figure, so don’t expect it to handle large rooms. | product: 5 | assets: P5-A05,P5-A20,P5-A46 | p: 1
-[x2] The VOOPNU DH-JH12’s three‑layer filter stack includes a pre‑filter that catches hair and larger fibers before the H13 True HEPA filter, which the manual claims captures at least ninety‑nine point nine seven percent of particles down to three‑tenths of a micron. Because the unit is lightweight, you can easily relocate it from a bedroom to a living‑room nook, but remember the main filter isn’t washable, so you’ll have to replace it when the indicator flashes. | product: 5 | assets: P5-A05,P5-A20 | p: 2
+[3] At number five, the VOOPNU is a lightweight cylinder that fits on a nightstand. Its 360-degree intake pulls air from every side, and the three-stage filter catches hair, dust, and odors. Best for small apartments where space is tight, but it lacks a verified CADR figure, so don’t expect it to handle large rooms. | product: 5 | assets: P5-A05,P5-A20,P5-A46 | p: 1
+[x2] The VOOPNU’s three‑layer filter stack includes a pre‑filter that catches hair and larger fibers before the H13 True HEPA filter, which the manual claims captures at least ninety‑nine point nine seven percent of particles down to three‑tenths of a micron. Because the unit is lightweight, you can easily relocate it from a bedroom to a living‑room nook, but remember the main filter isn’t washable, so you’ll have to replace it when the indicator flashes. | product: 5 | assets: P5-A05,P5-A20 | p: 2
 
 ## item_4
-[4] Coming in fourth, the MOOKA KJ190H offers a washable pre-filter and H13 HEPA plus carbon filtration. I liked the touch controls and the quiet sleep mode that can dip to twenty decibels. It’s aimed at indoor air quality in bedrooms and medium rooms, yet the advertised 2,200-square-foot coverage isn’t backed by a CADR rate, so treat that claim cautiously. | product: 4 | assets: P4-A11,P4-A18,P4-A15 | p: 1
+[4] Coming in fourth, the MOOKA offers a washable pre-filter and H13 HEPA plus carbon filtration. I liked the touch controls and the quiet sleep mode that can dip to twenty decibels. It’s aimed at indoor air quality in bedrooms and medium rooms, yet the advertised 2,200-square-foot coverage isn’t backed by a CADR rate, so treat that claim cautiously. | product: 4 | assets: P4-A11,P4-A18,P4-A15 | p: 1
 
 ## item_3
-[5] Third place goes to the Blueair 511i Max, a compact smart purifier for small rooms. Its HEPASilent dual filtration captures 99.97 percent of particles down to a tenth of a micron, and the recommended room size is 237 square feet at four-point-eight air changes per hour. Perfect for bedrooms or home offices, but it’s not built for larger spaces. | product: 3 | assets: P3-A05,P3-A09,P3-A18 | p: 1
+[5] Third place goes to the Blueair Max, a compact smart purifier for small rooms. Its HEPASilent dual filtration captures 99.97 percent of particles down to a tenth of a micron, and the recommended room size is 237 square feet at four-point-eight air changes per hour. Perfect for bedrooms or home offices, but it’s not built for larger spaces. | product: 3 | assets: P3-A05,P3-A09,P3-A18 | p: 1
 [x4] Blueair’s 511i Max uses HEPASilent dual‑filtration with a particle filter and a carbon filter, and the brand says it captures ninety‑nine point nine seven percent of particles down to one‑tenth of a micron. The recommended room size is two hundred thirty‑seven square feet at four point eight air changes per hour, giving a steady breeze without sounding like a fan. The main filter will need replacement after a few months of continuous use, and the device doesn’t include a humidifying function. | product: 3 | assets: P3-A05,P3-A09 | p: 2
 
 ## item_2
-[6] Runner-up is the WINIX 5510, which combines a washable pre-filter, AOC carbon filter, True HEPA and PlasmaWave technology. The brand lists a 392-square-foot AHAM-verified room size and solid CADR numbers for dust, pollen, and smoke. It’s a solid pick for office or quiet spaces, though you’ll still need to replace the HEPA and carbon filters periodically. | product: 2 | assets: P2-A11,P2-A18,P2-A02 | p: 1
+[6] Runner-up is the WINIX air purifier, which combines a washable pre-filter, AOC carbon filter, True HEPA and PlasmaWave technology. The brand lists a 392-square-foot AHAM-verified room size and solid CADR numbers for dust, pollen, and smoke. It’s a solid pick for office or quiet spaces, though you’ll still need to replace the HEPA and carbon filters periodically. | product: 2 | assets: P2-A11,P2-A18,P2-A02 | p: 1
 
 ## item_1
 [7] At the top, the Coway Airmega Mighty delivers a four-stage system with a washable pre-filter, deodorization filter, True HEPA and a bipolar ionizer. It can cover 361 square feet with four-point-eight air changes per hour, and the auto mode tweaks fan speed as pollution rises. Ideal for home and office use, but the larger 874-square-foot claim only provides two air changes per hour, so it’s less intense in bigger areas. | product: 1 | assets: P1-A01,P1-A12,P1-A14 | p: 1
@@ -43,7 +43,7 @@
 [8] 5 – VOOPNU for tiny apartments; 4 – MOOKA for bedroom air quality; 3 – Blueair for small rooms; 2 – WINIX for offices; 1 – Coway for home and office. | assets: P5-A05,P4-A11,P3-A05 | p: 2
 
 ## verdict
-[9] If you need a versatile unit for both home and office, start with the Coway Airmega Mighty. For a compact, budget-friendly option in a small apartment, the VOOPNU DH-JH12 is a good first step. | assets: P1-A12,P5-A20 | p: 2
+[9] If you need a versatile unit for both home and office, start with the Coway Airmega Mighty. For a compact, budget-friendly option in a small apartment, the VOOPNU is a good first step. | assets: P1-A12,P5-A20 | p: 2
 
 ## outro
 [O1] If you enjoyed this, please like the video, subscribe, and share it with someone who could use it. And tell me in the comments what you think of the picks on this list. | p: 1
