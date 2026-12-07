@@ -188,7 +188,10 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
             continue
         h = sha1_file(p)
         fresh = False
-        if h in cache and (not vision or (cache[h].get("vision") and cache[h].get("vision_rules_version") == VISION_RULES_VERSION)):
+        if h in cache and (not vision or (
+                cache[h].get("vision") and cache[h].get("vision_rules_version") == VISION_RULES_VERSION
+                and (cache[h].get("vision_failed") or "shows_product" in cache[h])
+        )):
             e = dict(cache[h])
             e["file"], e["id"] = p.name, f"A{i:02d}"
         else:
@@ -212,15 +215,27 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
                 log(f"  describing {p.name} ...")
                 try:
                     v = describe(cfg, frames, kind)
-                except DailyLimitError as err:
-                    save()
-                    raise SystemExit(
-                        f"{err}\n"
-                        f"Your progress is saved: {len(entries)} of {n_todo} files in projects/{project.asin}/assets were already checked "
-                        "and will not be checked again.\n"
-                        "What you can do: (1) run again tomorrow, (2) add models under llm.vision_fallbacks in config.yaml (names from "
-                        "your Groq account's model list), (3) turn the AI photo check off with  llm: vision_check: false  in config.yaml "
-                        "(then check your own photos for faces and shop page elements (Amazon, AliExpress)), or (4) upgrade the Groq tier.")
+                except Exception as err:
+                    # A provider outage/quota failure is a completed screening outcome for
+                    # this asset: cache it as failed and excluded so reruns don't spend quota
+                    # repeatedly retrying the same image. A changed file hash or rules
+                    # version will naturally trigger a fresh check.
+                    e.update(
+                        description="Vision check failed; asset excluded.",
+                        shows_product=False,
+                        price_ui=False,
+                        logo_watermark=False,
+                        vision_failed=True,
+                        vision_error=str(err)[:500],
+                    )
+                    e["vision_rules_version"] = VISION_RULES_VERSION
+                    save_entry(e)
+                    log(f"  excluding {p.name}: vision check failed; failure cached ({str(err)[:160]}).")
+                    reasons = ["vision check failed"]
+                    e["usable"] = False
+                    e["reason"] = "; ".join(reasons)
+                    entries.append(e)
+                    continue
                 e["description"] = str(v.get("description", p.stem))
                 e["shows_product"] = as_bool(v.get("shows_product"), True)
                 e["price_ui"] = as_bool(v.get("has_price_or_rating_ui"), False)
