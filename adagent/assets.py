@@ -2,7 +2,8 @@
 
 Screening rules:
   * visible prices / star ratings / review text / buy buttons -> excluded
-  * not actually showing the product -> excluded
+  * neither the product nor a genuine product-specific component / feature detail -> excluded
+  * legitimate close-ups and internal views (for example filters, fan assemblies, motors, vents, control panels or other product parts) count as showing the product when they clearly belong to that product
 Override a false positive by listing the filename under assets_allow in facts.yaml.
 """
 from __future__ import annotations
@@ -84,11 +85,12 @@ VISION_SYSTEM = (
 )
 
 VISION_PROMPT = """Inspect {what}. Return JSON with exactly these keys:
-{{"description": "<=25 words, literal description of what is visible: product, angle, setting, notable details>",
+{{"description": "<=25 words, literal description of what is visible: product, component, feature detail, angle, setting, notable details>",
   "shows_product": true/false,
   "has_price_or_rating_ui": true/false,  // visible price, star rating, review text, Amazon/AliExpress page UI, buy button, badge like 'Best Seller', 'Choice' or 'Free shipping'
   "has_third_party_logo_or_watermark": true/false}}
-Do not guess about things you cannot see."""
+For "shows_product", answer true when the image/frame shows either the complete product OR a genuine close-up, internal view, component, or feature detail that belongs to the product. Examples that MUST count as showing the product include an air purifier's filter, fan, motor, internal filter compartment, air outlet/vent, control panel, sensor, or other identifiable product part. These detail shots are useful footage for explaining features during narration; do not reject them just because the whole appliance is not visible. Answer false only when the visible content is unrelated to the product, is merely a generic object that cannot reasonably be tied to it, or does not show the product or any product-specific component.
+Keep the price/rating/shop-page UI check independent: a genuine product or component image must still be flagged when it also visibly contains price, star-rating, review, buy-button, or shopping-page UI. Do not guess about things you cannot see."""
 
 
 def describe(cfg: dict, frames: list[np.ndarray], kind: str) -> dict:
