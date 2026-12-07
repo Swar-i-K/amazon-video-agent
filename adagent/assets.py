@@ -251,7 +251,9 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
         reasons = []
         if e.get("price_ui") and p.name.lower() not in allow:
             reasons.append("shows price/rating/shop page UI")
-        if not e.get("shows_product", True) and p.name.lower() not in allow and not p.name.lower().startswith("ai_"):
+        if e.get("vision_failed"):
+            reasons.append("vision check failed")
+        elif not e.get("shows_product", True) and p.name.lower() not in allow and not p.name.lower().startswith("ai_"):
             reasons.append("does not show the product")
         e["usable"] = not reasons
         e["reason"] = "; ".join(reasons)
