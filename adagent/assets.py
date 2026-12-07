@@ -162,10 +162,24 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
         if report is not None:
             report.append((label or project.asin, sorted(chosen), skipped, scan))
 
+    def write_cache() -> None:
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        tmp_file = cache_file.with_suffix(".json.tmp")
+        tmp_file.write_text(json.dumps(list(cache.values()), indent=1))
+        tmp_file.replace(cache_file)
+
+    def save_entry(e: dict) -> None:
+        # Persist each completed vision result immediately, before processing another asset.
+        # Atomic replacement prevents a failed/interrupted write from corrupting the cache.
+        if "hash" in e:
+            cache[e["hash"]] = {k: v for k, v in e.items() if k not in ("windows", "quality")}
+            write_cache()
+
     def save() -> None:
-        merged = dict(cache)
-        merged.update({x["hash"]: {k: v for k, v in x.items() if k not in ("windows", "quality")} for x in entries if "hash" in x})
-        cache_file.write_text(json.dumps(list(merged.values()), indent=1))
+        for x in entries:
+            if "hash" in x:
+                cache[x["hash"]] = {k: v for k, v in x.items() if k not in ("windows", "quality")}
+        write_cache()
 
     n_new = 0
     n_todo = len(chosen) if chosen is not None else len(files)
@@ -215,6 +229,10 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
                 e.update(description=p.stem.replace("_", " ").replace("-", " "), shows_product=True,
                          price_ui=False, logo_watermark=False)
         e["vision_rules_version"] = VISION_RULES_VERSION if vision else 0
+        # Save the description and model decisions as soon as they exist. If any later
+        # asset/provider fails, this asset will be reused from cache on the next run.
+        if fresh and vision and e.get("vision"):
+            save_entry(e)
         reasons = []
         if e.get("price_ui") and p.name.lower() not in allow:
             reasons.append("shows price/rating/shop page UI")
