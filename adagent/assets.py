@@ -21,6 +21,7 @@ from .project import Project
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 VID_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"}
+VISION_RULES_VERSION = 2
 
 
 def load_image_bgr(path) -> np.ndarray:
@@ -173,7 +174,7 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
             continue
         h = sha1_file(p)
         fresh = False
-        if h in cache and (cache[h].get("vision") or not vision):
+        if h in cache and (not vision or (cache[h].get("vision") and cache[h].get("vision_rules_version") == VISION_RULES_VERSION)):
             e = dict(cache[h])
             e["file"], e["id"] = p.name, f"A{i:02d}"
         else:
@@ -213,6 +214,7 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
             else:
                 e.update(description=p.stem.replace("_", " ").replace("-", " "), shows_product=True,
                          price_ui=False, logo_watermark=False)
+        e["vision_rules_version"] = VISION_RULES_VERSION if vision else 0
         reasons = []
         if e.get("price_ui") and p.name.lower() not in allow:
             reasons.append("shows price/rating/shop page UI")
