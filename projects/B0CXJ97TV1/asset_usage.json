@@ -137,6 +137,60 @@
      "starts": []
     }
    }
+  },
+  {
+   "key": "115a109553",
+   "date": "2026-12-07",
+   "project": "Top-5-purifier",
+   "angle": "list",
+   "files": {
+    "2026-12-03 10-52-31 - Trim9.mp4": {
+     "shots": 3,
+     "starts": [
+      2.0,
+      15.0,
+      23.0
+     ]
+    },
+    "White_11.jpg": {
+     "shots": 1,
+     "starts": []
+    },
+    "2026-12-03 10-52-31 - Trim5.mp4": {
+     "shots": 3,
+     "starts": [
+      13.0,
+      17.0,
+      23.0
+     ]
+    },
+    "White_21.jpg": {
+     "shots": 2,
+     "starts": []
+    },
+    "2026-12-03 11-14-57 - Trim3.mp4": {
+     "shots": 3,
+     "starts": [
+      2.0,
+      6.0,
+      15.0
+     ]
+    },
+    "Black_01.jpg": {
+     "shots": 1,
+     "starts": []
+    },
+    "2026-12-03 11-14-57 - Trim8.mp4": {
+     "shots": 1,
+     "starts": [
+      7.0
+     ]
+    },
+    "White_71.jpg": {
+     "shots": 1,
+     "starts": []
+    }
+   }
   }
  ]
 }
