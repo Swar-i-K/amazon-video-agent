@@ -60,15 +60,20 @@ class ListShowcase:
         self.labels = labels
         self.rank_labels = rank_labels or []
         self.best_for = best_for or []
+        # Show the product information panel only at the start of each product section.
+        # The footage then plays cleanly, without a persistent card or viewing-frame overlay.
         self.spans = []
+        introduced = set()
+        intro_seconds = 4.2
         for row in rows:
             p = str(row.seg.get("product", "all"))
-            if p.isdigit() and 1 <= int(p) <= len(labels):
+            if p.isdigit() and 1 <= int(p) <= len(labels) and p not in introduced:
+                introduced.add(p)
                 idx = int(p) - 1
-                start, end = float(row.start), float(row.start + row.dur + row.pad * 0.6)
-                if self.spans and self.spans[-1][0] == idx and start - self.spans[-1][2] < 1.5:
-                    self.spans[-1] = (idx, self.spans[-1][1], end)
-                else:
+                start = float(row.start)
+                section_end = float(row.start + row.dur + row.pad * 0.6)
+                end = min(section_end, start + intro_seconds)
+                if end > start:
                     self.spans.append((idx, start, end))
         self.recap_start = max(0.0, float(total) - min(7.0, max(4.5, total * 0.08)))
         self.total = float(total)
