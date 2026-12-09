@@ -235,15 +235,23 @@ def facts_yaml(project: Project) -> str:
 
 
 def assets_block(entries: list[dict]) -> str:
-    """Keep the script prompt compact while preserving useful footage choices per product."""
-    lines, counts = [], {}
-    for e in entries:
-        if not e.get("usable"):
-            continue
+    """Keep the script prompt compact while preserving useful footage choices per product.
+    How many assets per product the writer sees depends on the video: a single product shows up to 40 (so the picked footage can
+    really be chosen line by line), 2-3 products up to 10 each, longer lists 4 each (keeps the request under the per-minute limits)."""
+    usable = [e for e in entries if e.get("usable")]
+    n_products = len({str(e.get("product", "1")) for e in usable}) or 1
+    cap = 40 if n_products <= 1 else 10 if n_products <= 3 else 4
+    keep, counts = set(), {}
+    for e in sorted(usable, key=lambda x: -float(x.get("quality") or 0.0)):      # best-looking footage first when there is a limit
         product = str(e.get("product", "1"))
-        if counts.get(product, 0) >= 3:
+        if counts.get(product, 0) >= cap:
             continue
         counts[product] = counts.get(product, 0) + 1
+        keep.add(e["id"])
+    lines = []
+    for e in usable:                                                              # the prompt keeps the original file order
+        if e["id"] not in keep:
+            continue
         extra = f", {e['duration']:.0f}s" if e["kind"] == "clip" else ""
         who = f" ({e['label']})" if e.get("label") else ""
         description = re.sub(r"\s+", " ", str(e.get("description") or "")).strip()

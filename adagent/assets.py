@@ -190,7 +190,8 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
         fresh = False
         if h in cache and (not vision or (
                 cache[h].get("vision") and cache[h].get("vision_rules_version") == VISION_RULES_VERSION
-                and (cache[h].get("vision_failed") or "shows_product" in cache[h])
+                and not cache[h].get("vision_failed")      # failed checks are retried next run (limit/outage may have passed)
+                and "shows_product" in cache[h]
         )):
             e = dict(cache[h])
             e["file"], e["id"] = p.name, f"A{i:02d}"
