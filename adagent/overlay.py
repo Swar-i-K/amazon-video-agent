@@ -265,14 +265,29 @@ def build_overlays(rows, tl_total, cfg, W, H, product_title, extra_lines, ai_spa
                                 big=big, mid=mid, small=small, tpl=tpl))
     if product_labels:  # comparison / list videos: a chip while a line is about one product
         spans: list[list] = []
-        for r in rows:
-            pr = str(r.seg.get("product", "all"))
-            if pr.isdigit() and 1 <= int(pr) <= len(product_labels):
-                a, b = r.start, r.start + r.dur + r.pad * 0.6
-                if spans and spans[-1][2] == pr and a - spans[-1][1] < 1.2:
-                    spans[-1][1] = b
-                else:
-                    spans.append([a, b, pr])
+        if kind == "list":
+            # List product chip and rank callout are an intro, not a persistent label.
+            # Show them once at the beginning of each ranked product section.
+            introduced = set()
+            for r in rows:
+                pr = str(r.seg.get("product", "all"))
+                if pr.isdigit() and 1 <= int(pr) <= len(product_labels) and pr not in introduced:
+                    introduced.add(pr)
+                    a = float(r.start)
+                    section_end = float(r.start + r.dur + r.pad * 0.6)
+                    b = min(section_end, a + 4.2)
+                    if b > a:
+                        spans.append([a, b, pr])
+        else:
+            # Keep comparison-video product labels unchanged.
+            for r in rows:
+                pr = str(r.seg.get("product", "all"))
+                if pr.isdigit() and 1 <= int(pr) <= len(product_labels):
+                    a, b = r.start, r.start + r.dur + r.pad * 0.6
+                    if spans and spans[-1][2] == pr and a - spans[-1][1] < 1.2:
+                        spans[-1][1] = b
+                    else:
+                        spans.append([a, b, pr])
         chip_font = load_font(cfg, int(H * 0.036))
         badge_fonts = (load_font(cfg, int(H * 0.17)), load_font(cfg, int(H * 0.034)))
         for a, b, pr in spans:
