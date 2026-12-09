@@ -99,7 +99,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          lfs: true
+          # Do not download every LFS video/photo in this multi-GB repository.
+          # The selected project's media is fetched after ASIN validation below.
+          lfs: false
 
       - name: Validate ASIN
         run: |
@@ -111,6 +113,11 @@ jobs:
           if [ ! -d "projects/$ASIN" ]; then UP=$(echo "$ASIN" | tr a-z A-Z); if [ -d "projects/$UP" ]; then ASIN="$UP"; fi; fi
           echo "ASIN=$ASIN" >> "$GITHUB_ENV"
           [ -d "projects/$ASIN" ] || { echo "Folder projects/$ASIN not found. Check the spelling against the folders in your repo."; exit 1; }
+
+      - name: Download only this project's LFS media
+        run: |
+          git lfs install --local
+          git lfs pull --include="projects/$ASIN/**" --exclude=""
 
       - uses: actions/setup-python@v5
         with:
