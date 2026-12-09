@@ -17,6 +17,7 @@ from adagent import timeline as T
 from adagent import tts as V
 from adagent.common import load_config
 from adagent.overlay import build_overlays
+from adagent.list_visuals import ListShowcase
 from adagent.project import load_project, validate_facts
 
 cfg = load_config()
@@ -156,6 +157,28 @@ def badge_visible(t):
 assert badge_visible(first4.start + 1.2), "the big rank badge shows when an item starts"
 assert not badge_visible(first4.start - 5.0), "...and not before it"
 assert not badge_visible(first4.start + 6.0), "...and it leaves after a few seconds"
+
+# The full Neon Purple panel and the small top-left product chip must also disappear.
+showcase = ListShowcase(tl.rows, tl.total, c["products"], c["labels"], c["rank_labels"], c["best_for"], cfg)
+span = next(x for x in showcase.spans if x[0] == 3)
+assert span[1] == first4.start and span[2] <= first4.start + 4.21, span
+after_intro = first4.start + 5.0
+assert not any(x[0] == 3 and x[1] <= after_intro <= x[2] for x in showcase.spans), showcase.spans
+chip_zone = (slice(int(H * 0.02), int(H * 0.11)), slice(int(W * 0.02), int(W * 0.43)))
+
+
+def chip_visible(t):
+    fr = blank.copy()
+    for o in ovs:
+        o.apply(fr, t)
+    return not np.array_equal(fr[chip_zone], blank[chip_zone])
+
+
+assert chip_visible(first4.start + 1.2), "the product chip appears during the intro"
+assert not chip_visible(after_intro), "the product chip must disappear during product footage"
+panel_frame = blank.copy()
+showcase.apply(panel_frame, after_intro)
+assert np.array_equal(panel_frame, blank), "the full product panel must disappear during product footage"
 
 # ---- description, pinned comment, checklist
 out = p.out_dir
