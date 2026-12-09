@@ -171,6 +171,7 @@ class CompareShowcase:
             return
         idx, start, end = active
         rgba = self._panel(idx)
+        W, H = self.W, self.H
         fade = min(1.0, max(0.0, (t-start)/.42), max(0.0, (end-t)/.42))
         # A subtle animated gold sweep across the upper edge.
         sweep = int((t-start)*W*.42) % max(1, int(W*.42))
