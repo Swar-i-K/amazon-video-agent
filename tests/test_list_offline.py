@@ -18,12 +18,12 @@ from adagent import tts as V
 from adagent.common import load_config
 from adagent.overlay import build_overlays
 from adagent.list_visuals import ListShowcase
-from adagent.project import load_project, validate_facts
+from adagent.project import load_project, validate_facts, LIMITS
 
 cfg = load_config()
 p = load_project("LISTTEST01")
 c = p.compare
-assert c["kind"] == "list" and c["labels"] == ["TestCo", "OtherCo", "ThirdCo", "FourthCo"], c["labels"]
+assert c["kind"] == "list" and c["labels"] == ["TestCo", "OtherCo", "ThirdCo", "FourthCo"], c["labels"]\nassert LIMITS["list"] == (3, 10) and S._product_tag("10") == "10"
 assert c["ranks"] == [1, 2, 3, 4] and c["order"] == "countdown" and "commute" in c["criteria"]
 assert c["rank_labels"] == ["Best all-round", "", "", "Best for small bags"] and c["best_for"][0] == "daily commuting"
 assert p.facts["keywords"][0] == "insulated water bottle" and p.facts["angle"] == "list"
@@ -38,7 +38,7 @@ lf.write_text(re.sub(r"products:.*?order:", "products: [TEST000001, TEST000002]\
 try:
     load_project("LISTTEST01"); raise AssertionError("a list needs at least 3 products")
 except SystemExit as e:
-    assert "3 to 9" in str(e)
+    assert "3 to 10" in str(e)
 lf.write_text(orig.replace("order: countdown", "order: sideways"))
 try:
     load_project("LISTTEST01"); raise AssertionError("bad order")
@@ -71,7 +71,7 @@ def fake_ask(model, system, user, **kw):
     assert system == S.LIST_SYSTEM, "list projects must use the list writer"
     if "CURRENT SCRIPT" in user:
         seen["expand"] += 1
-        assert '"product": "1-9|all"' in user
+        assert '"product": "1-10|all"' in user
         words = int(re.search(r"about (\d+) words of NEW", user).group(1))
         new = [{"after_id": "5", "section": "item_4", "product": "4", "text": f"Extra detail {seen['expand']}-{i} about the fourth pick in plain spoken words.",
                 "onscreen": "", "asset_ids": ["P4-A01"], "source": "product", "priority": 3} for i in range(max(4, words // 24))]
