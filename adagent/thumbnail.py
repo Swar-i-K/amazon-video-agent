@@ -114,8 +114,8 @@ def _rounded_photo(canvas: Image.Image, path: Path, rect: tuple[int, int, int, i
         cd.text(((w - (box[2] - box[0])) / 2, h - 52), txt, font=f, fill=(255, 255, 255))
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=28, fill=255)
+    card.putalpha(mask)
     canvas.alpha_composite(card, (x, y))
-    canvas.putalpha(canvas.getchannel("A"))
 
 
 def _frame_from_video(video_path: Path, destination: Path) -> Path | None:
