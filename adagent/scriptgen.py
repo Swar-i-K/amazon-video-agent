@@ -14,7 +14,7 @@ from .project import Project, check_text, store_name, store_of, stores_of
 
 ANGLES = {
     "comparison": "A fair side-by-side comparison of 2-3 products for one kind of buyer (used automatically for comparison projects).",
-    "list": "A Top-N list of 3-9 products ranked by the creator, each presented as the creator's pick with honest limits (used automatically for list projects).",
+    "list": "A Top-N list of 3-10 products ranked by the creator, each presented as the creator's pick with honest limits (used automatically for list projects).",
     "first_impressions": "A hands-on first look: what it is, what stands out, and what a buyer should know before deciding.",
     "who_its_for": "A decision guide: who this suits, who should skip it, and how to decide for yourself.",
     "problem_solution": "Open with the everyday problem this product addresses, then walk through how each feature deals with it.",
@@ -105,7 +105,7 @@ COMPARE_SCHEMA = """{
 priority: 1 = essential, 2 = useful, 3 = nice to have (cut first if the video runs long)."""
 
 
-LIST_SYSTEM = """You write narration for a faceless TOP-LIST video ("Top N ...") that presents 3 to 9 products the creator chose and ranked. A human creator reviews every script, an AI voice reads it, and the creator posts it.
+LIST_SYSTEM = """You write narration for a faceless TOP-LIST video ("Top N ...") that presents 3 to 10 products the creator chose and ranked. A human creator reviews every script, an AI voice reads it, and the creator posts it.
 Your narration must sound like one real person talking to one viewer: contractions, varied sentence length (some very short), concrete detail, natural transitions, honest asides. No sales-pitch voice.
 
 HARD RULES
@@ -119,7 +119,7 @@ HARD RULES
 8. Avoid: game-changer, revolutionary, must-have, life-changing, perfect for everyone, "in today's video". No hype.
 9. Write for the ear. Each segment is 1-3 sentences, 14-32 words. Spell out units. No emojis, markdown or abbreviations a voice would mispronounce.
 10. onscreen is optional: at most 4 words, only a fact from FACTS (e.g. "Pack of 4"). Otherwise "".
-11. product = the item's RANK NUMBER as a string ("1" to "9") for a line about that one product; "all" for the intro, criteria, recap and verdict lines. asset_ids: 1-3 ids from AVAILABLE FOOTAGE that belong to the product the line is about (ids start with P1-, P2- ... ; X- is shared footage). Never describe something the footage does not show.
+11. product = the item's RANK NUMBER as a string ("1" to "10") for a line about that one product; "all" for the intro, criteria, recap and verdict lines. asset_ids: 1-3 ids from AVAILABLE FOOTAGE that belong to the product the line is about (ids start with P1-, P2- ... ; X- is shared footage). Never describe something the footage does not show.
 12. Do not write a disclosure line or a sign-off; both are added automatically.
 13. KEYWORDS, if present in FACTS, are phrases viewers search for. Work 2 to 4 of them naturally into the title and description_intro (the title should contain the first keyword). Never stuff or repeat them, and never let a keyword imply a claim FACTS do not support.
 14. Output ONLY JSON, no commentary."""
@@ -137,7 +137,7 @@ LIST_SCHEMA = """{
  "tags": ["8-12 relevant tags"],
  "segments": [
   {"id": 1, "section": "hook|criteria|item_<rank>|recap|verdict",
-   "product": "1-9|all", "text": "narration", "onscreen": "", "asset_ids": ["P1-A01"], "source": "product|handson|general", "priority": 1}
+   "product": "1-10|all", "text": "narration", "onscreen": "", "asset_ids": ["P1-A01"], "source": "product|handson|general", "priority": 1}
  ]
 }
 priority: 1 = essential, 2 = useful, 3 = nice to have (cut first if the video runs long)."""
@@ -344,7 +344,7 @@ def _norm(t: str) -> str:
 
 def _product_tag(v) -> str:
     t = str(v or "all").strip().lower()
-    m = re.search(r"[1-9]", t)
+    m = re.search(r"(10|[1-9])", t)
     return m.group(0) if m and t != "all" else "all"
 
 
@@ -525,7 +525,7 @@ def expand(project: Project, cfg: dict, entries: list[dict], script: dict, need_
             "(4) honest limits and who it does or does not suit. Do not invent specs, results or experiences. "
             'Return {"segments": [{"after_id": "<id of the existing segment this follows>", "section": "...", "text": "...", '
             '"onscreen": "", "asset_ids": [], "source": "product|handson|general", "priority": 2'
-            + ((', "product": "1-9|all"' if _kind(project) == "list" else ', "product": "1|2|3|all"') if project.compare else "") + "}]}"
+            + ((', "product": "1-10|all"' if _kind(project) == "list" else ', "product": "1|2|3|all"') if project.compare else "") + "}]}"
             + (" Keep every fact with its own product, and never compare a point unless every compared product has a fact for it."
                if project.compare else ""))
     txt = ask(cfg["llm"]["model"], _system(project), user, max_tokens=6500, temperature=0.8)
@@ -730,7 +730,7 @@ def script_to_md(script: dict, project: Project) -> str:
         if project.compare["kind"] == "list":
             L.append(f"# ORDER: {project.compare['order']} (1 = your best pick; sections run in presentation order)")
     L += ["#", "# HOW TO EDIT: change any wording, delete a line to cut it, add a line with a new id (e.g. [n1]).",
-         "# Format:  [id] narration | product: 1-9/all | callout: up to 4 words | assets: A01,A02 | p: 1-3",
+         "# Format:  [id] narration | product: 1-10/all | callout: up to 4 words | assets: A01,A02 | p: 1-3",
          "# The subscribe intro (end of ## hook) and the ## outro lines are part of this file: edit or delete them (delete the whole outro and a standard one is added when rendering).",
          "# Where the affiliate disclosure appears is set in config.yaml (disclosure: mode). Do not add prices, ratings or review quotes.",
          "# Edit this file in place (projects/%s/script.md), commit, then run the render step." % project.asin, ""]
