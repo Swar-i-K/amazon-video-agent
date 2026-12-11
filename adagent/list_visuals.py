@@ -187,22 +187,28 @@ class ListShowcase:
         x0, y0 = int(W*.055), int(H*.25)
         cw = int((W*.89 - gap*(cols-1))/cols)
         ch = int((H*.62 - gap*(rows-1))/rows)
+        compact = n > 6
+        rank_size = int(H*(.042 if compact else .06))
+        title_size = int(H*(.024 if compact else .031))
+        title_advance = int(H*(.029 if compact else .04))
+        best_size = int(H*(.018 if compact else .022))
+        best_advance = int(H*(.022 if compact else .03))
         for i, label in enumerate(self.labels):
             row, col = divmod(i, cols)
             x, y = x0+col*(cw+gap), y0+row*(ch+gap)
             _rounded(d,(x,y,x+cw,y+ch),int(H*.025),self._color((39, 34, 26, 255)),self._color((190, 157, 91, 255)),3)
-            d.text((x+int(cw*.06),y+int(ch*.08)),f"#{i+1}",font=_font(int(H*.06),True),fill=self._color((224, 194, 133, 255)))
-            title_y = y+int(ch*.36)
-            for line in _fit_lines(d,label,_font(int(H*.031),True),int(cw*.86),2):
-                d.text((x+int(cw*.06),title_y),line,font=_font(int(H*.031),True),fill=self._color((250, 244, 230, 255)))
-                title_y += int(H*.04)
+            d.text((x+int(cw*.06),y+int(ch*.07)),f"#{i+1}",font=_font(rank_size,True),fill=self._color((224, 194, 133, 255)))
+            title_y = y+int(ch*(.30 if compact else .36))
+            for line in _fit_lines(d,label,_font(title_size,True),int(cw*.86),2):
+                d.text((x+int(cw*.06),title_y),line,font=_font(title_size,True),fill=self._color((250, 244, 230, 255)))
+                title_y += title_advance
             best = self.best_for[i] if i < len(self.best_for) else ""
             if best:
-                lines = _fit_lines(d,best,_font(int(H*.022)),int(cw*.86),2)
-                by = y+int(ch*.72)
+                lines = _fit_lines(d,best,_font(best_size),int(cw*.86),2)
+                by = y+int(ch*(.65 if compact else .72))
                 for line in lines:
-                    d.text((x+int(cw*.06),by),line,font=_font(int(H*.022)),fill=self._color((225, 215, 193, 255)))
-                    by += int(H*.03)
+                    d.text((x+int(cw*.06),by),line,font=_font(best_size),fill=self._color((225, 215, 193, 255)))
+                    by += best_advance
         d.text((int(W*.07),int(H*.92)),"PRODUCT LINKS IN THE DESCRIPTION",font=_font(int(H*.026),True),
                fill=self._color((224, 194, 133, 255)))
         self._cache[key] = np.asarray(im)
