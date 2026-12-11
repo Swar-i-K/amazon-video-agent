@@ -29,7 +29,7 @@ length:              # defaults = a single-product review; comparison and list v
 length_presets:      # picked automatically by video type; 'short' can be chosen in the workflow for any type
   review:  {min_minutes: 3.5, max_minutes: 8.0, target_minutes: 5.0}    # single product
   compare: {min_minutes: 5.5, max_minutes: 8.8, target_minutes: 7.5}    # 2-3 products
-  list:    {min_minutes: 5.5, max_minutes: 8.8, target_minutes: 7.5}    # Top N (3-9 products)
+  list:    {min_minutes: 5.5, max_minutes: 8.8, target_minutes: 7.5}    # Top N (3-10 products)
   short:   {min_minutes: 1.5, max_minutes: 4.8, target_minutes: 3.0}
   # every video stays under 9 minutes
 
