@@ -176,7 +176,7 @@ _FACT_KEYS = ["product_name", "brand", "category", "audience", "keywords", "manu
 def _facts_one(f: dict, compact: bool = False) -> str:
     d = {k: f[k] for k in _FACT_KEYS if f.get(k)}
     if compact:
-        # Top-N prompts combine 3-9 product sheets. Keep the facts needed to
+        # Top-N prompts combine 3-10 product sheets. Keep the facts needed to
         # describe and rank each item, but omit long editorial/SEO notes that
         # otherwise push the whole request beyond smaller model TPM limits.
         limits = {
