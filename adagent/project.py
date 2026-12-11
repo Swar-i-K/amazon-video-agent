@@ -164,7 +164,7 @@ def _keywords(v) -> list[str]:
     return out
 
 
-LIMITS = {"compare": (2, 3), "list": (3, 9)}
+LIMITS = {"compare": (2, 3), "list": (3, 10)}
 
 
 def _load_compare(asin: str, pdir: Path, cfile: Path) -> "Project":
