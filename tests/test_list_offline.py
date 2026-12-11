@@ -24,6 +24,11 @@ cfg = load_config()
 p = load_project("LISTTEST01")
 c = p.compare
 assert c["kind"] == "list" and c["labels"] == ["TestCo", "OtherCo", "ThirdCo", "FourthCo"], c["labels"]\nassert LIMITS["list"] == (3, 10) and S._product_tag("10") == "10"
+# A 10-item recap must render at the configured frame size without overflowing its compact layout.
+ten_showcase = ListShowcase([], 60, [None] * 10, [f"Product {i}" for i in range(1, 11)],
+                            [], ["compact use case"] * 10, cfg)
+ten_recap = ten_showcase._recap()
+assert ten_recap.shape == (cfg["video"]["height"], cfg["video"]["width"], 4), ten_recap.shape
 assert c["ranks"] == [1, 2, 3, 4] and c["order"] == "countdown" and "commute" in c["criteria"]
 assert c["rank_labels"] == ["Best all-round", "", "", "Best for small bags"] and c["best_for"][0] == "daily commuting"
 assert p.facts["keywords"][0] == "insulated water bottle" and p.facts["angle"] == "list"
