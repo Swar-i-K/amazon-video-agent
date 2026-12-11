@@ -10,6 +10,7 @@ from . import assets as A
 from . import finish as F
 from . import render as R
 from . import scenes as SC
+from . import thumbnail as TH
 from . import scriptgen as S
 from . import timeline as T
 from . import tts as V
@@ -243,6 +244,8 @@ def run_render(args, cfg, project, entries, warns, script):
     log(f"Background music: {music.name if music else 'none'}")
     F.mux(silent, voice_wav, final, args.max_seconds or tl.total, music)
     silent.unlink(missing_ok=True)
+    thumbnail = TH.generate_thumbnail(project, cfg, script, entries, final)
+    log(f"YouTube thumbnail: {thumbnail}")
     F.write_description(project, cfg, script, tl, vinfo, out / "description.txt")
     F.write_review(project, script, entries, cov_notes, warns, tl, final, voice_key, out / "REVIEW_CHECKLIST.md",
                    disclosure_mode=cfg["disclosure"].get("mode", "full"))
