@@ -165,14 +165,20 @@ def generate_thumbnail(project, cfg: dict, script: dict, entries: list[dict], vi
 
     # Decorative accent geometry keeps the title area visually distinct.
     draw.rounded_rectangle((58, 58, 68, 650), radius=5, fill=accent)
-    draw.ellipse((1010, -180, 1430, 240), fill=(*accent, 30))
-    draw.ellipse((1080, 500, 1400, 820), fill=(255, 255, 255, 10))
+    deco = Image.new("RGBA", SIZE, (0, 0, 0, 0))             # translucent shapes need their own layer: drawing straight onto
+    dd = ImageDraw.Draw(deco)                                  # the RGBA canvas would overwrite pixels and look solid
+    dd.ellipse((1010, -180, 1430, 240), fill=(*accent, 30))
+    dd.ellipse((1080, 500, 1400, 820), fill=(255, 255, 255, 10))
+    canvas.alpha_composite(deco)
+    draw = ImageDraw.Draw(canvas)
 
     is_list = bool(project.compare and project.compare.get("kind") == "list")
     is_compare = bool(project.compare and project.compare.get("kind") == "compare")
     kicker = "TOP PICKS" if is_list else "SIDE-BY-SIDE COMPARISON" if is_compare else "PRODUCT REVIEW"
-    draw.rounded_rectangle((100, 86, 430, 136), radius=22, fill=(*accent, 255))
-    draw.text((122, 97), kicker, font=_font(22), fill=(14, 17, 25))
+    kicker_font = _font(22)
+    kicker_w = draw.textbbox((0, 0), kicker, font=kicker_font)[2]
+    draw.rounded_rectangle((100, 86, 100 + kicker_w + 44, 136), radius=22, fill=(*accent, 255))   # fits the longest label
+    draw.text((122, 97), kicker, font=kicker_font, fill=(14, 17, 25))
 
     title = str(script.get("title") or project.facts.get("product_name") or project.asin).strip()
     title = re.sub(r"\s+", " ", title)
@@ -206,4 +212,5 @@ def generate_thumbnail(project, cfg: dict, script: dict, entries: list[dict], vi
     draw = ImageDraw.Draw(canvas)
     draw.text((100, 640), "SUMMER SECTION", font=_font(18), fill=(143, 157, 178))
     canvas.convert("RGB").save(out, format="PNG", optimize=True)
+    (project.out_dir / "_thumbnail_frame.jpg").unlink(missing_ok=True)
     return out
