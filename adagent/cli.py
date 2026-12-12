@@ -244,8 +244,11 @@ def run_render(args, cfg, project, entries, warns, script):
     log(f"Background music: {music.name if music else 'none'}")
     F.mux(silent, voice_wav, final, args.max_seconds or tl.total, music)
     silent.unlink(missing_ok=True)
-    thumbnail = TH.generate_thumbnail(project, cfg, script, entries, final)
-    log(f"YouTube thumbnail: {thumbnail}")
+    if not args.max_seconds:                       # previews (--max-seconds) get no thumbnail
+        try:
+            log(f"YouTube thumbnail: {TH.generate_thumbnail(project, cfg, script, entries, final)}")
+        except Exception as exc:                   # a thumbnail problem must never lose the finished video
+            log(f"WARNING: thumbnail skipped ({exc}).")
     F.write_description(project, cfg, script, tl, vinfo, out / "description.txt")
     F.write_review(project, script, entries, cov_notes, warns, tl, final, voice_key, out / "REVIEW_CHECKLIST.md",
                    disclosure_mode=cfg["disclosure"].get("mode", "full"))
