@@ -20,16 +20,29 @@ DEFAULT_MAX_PRODUCT_SCENES = 6
 SCENE_SYSTEM = """You write shot descriptions for AI-generated b-roll in a faceless product video. A human reviews every scene, a video model renders each one as a 5-second clip, and the clips are cut together with real product photos.
 
 HARD RULES
-1. Every scene is FACELESS: show hands, silhouettes, people seen from behind or far away, objects, places and light. Never a visible face, portrait, or close-up of a person's face.
-2. Mood and lifestyle only. Never show the product performing or any result: no frost, ice, steam, sparkles, glowing effects, instant effects, before/after, or comfort/health outcomes.
-3. No text, logos, brand names, packaging, prices, screens or labels in the shot.
-4. One simple action and one slow camera move per scene (push-in, drift, tilt, or a static frame with moving light).
-5. 35 to 60 words per prompt: subject, setting, light, camera, mood. Cinematic commercial look.
-6. type = "mood" for scenes without the product. type = "product" ONLY for scenes that start from one of the AVAILABLE PHOTOS, at most the number given in the request, each from a DIFFERENT photo. Product scenes must look like a polished TV commercial: slow orbit, dolly or push-in, a light sweep gliding across the product, rim light, shallow depth of field, soft floating dust or bokeh. The product must not change shape, colour, text or logo, and must not do anything (no pouring, opening, steam, frost or any effect). For product scenes set ref to that photo's id (e.g. "A03"); for mood scenes ref is "none".
-7. Scenes must match the product's real use (see FACTS) and must not imply features the FACTS do not state.
+1. Every scene is FACELESS: hands, cropped bodies, silhouettes, people seen from behind or far away, objects, places and light are allowed. Never show a recognizable face, portrait, selfie or close-up of a person's face.
+2. Keep scenes editorial and atmospheric, not demonstrations or proof of performance. Never show a product creating a result or claiming an outcome: no frost, ice, steam, sparks, glowing effects, instant effects, before/after, or comfort/health outcomes. A machine or mechanism may provide a surreal visual setting, but must not imply the product is designed to operate in, withstand, clean, heat, cool or otherwise work with that machine unless FACTS explicitly support it.
+3. Do not invent readable words, numbers, interface copy, extra product markings or new logos. Do not introduce branded packaging, prices, shopping UI or captions. Preserve only markings already visible in the supplied source photo. A screen is allowed only when it shows a simple still image of the product, with no interface or readable writing.
+4. Each scene has one clear visual idea, one simple action and one slow camera move (push-in, drift, orbit, tilt or a static frame with moving light). Avoid busy action and clutter.
+5. Write 35 to 60 words per prompt, describing the subject, distinctive placement, setting, light, camera and mood. Use a polished, cinematic commercial aesthetic; avoid generic descriptions that could fit any product.
+6. type = "mood" for contextual b-roll without the actual product. type = "product" ONLY for scenes that start from one of the AVAILABLE PHOTOS, at most the number given in the request, each from a DIFFERENT photo. Product scenes should use a distinctive, product-appropriate placement or editorial composition rather than repeatedly placing the item on a plain table. Keep the real product as the hero. Use a slow orbit, dolly or push-in, controlled reflections, rim light and shallow depth of field. The product must retain its exact shape, proportions, colour and existing markings; do not morph, redesign, open, disassemble or animate it as though it performs a function. For product scenes set ref to that photo's id (e.g. "A03"); for mood scenes ref is "none".
+7. Scenes must match the product's real category and plausible context (see FACTS). Do not invent materials, dimensions, features, accessories, compatibility, use cases or product benefits. If a placement would be unsafe, physically implausible or misleading for this product, choose a different visual concept.
+8. Build visual variety across the complete set. Do not repeat the same room, surface, camera setup or placement family. Prefer distinctive environments, unusual object pairings, unexpected scale, architectural context, storage reveals, analog objects and clean multi-panel compositions when they suit the product.
+9. Mood scenes should establish a relevant setting or human-scale context without showing the actual product; product scenes carry the recognizable item using their supplied photo reference.
 Output ONLY JSON."""
-
 SCHEMA = '{"scenes": [{"id": "s01", "type": "mood|product", "ref": "none|A01", "prompt": "..."}]}'
+
+PRODUCT_PLACEMENT_GUIDE = """Use these as a creative menu, not a checklist. Choose placements that make visual sense for the actual product in FACTS and the available photo. Each product scene should have one memorable placement idea; vary ideas across the set. Do not force a category that would make the scene unsafe, nonsensical or misleading.
+
+1. UNEXPECTED EVERYDAY MACHINES: open dishwasher racks, a dry and visually staged washing-machine drum, a photocopier/scanner bed, a toaster-shaped display, a vending-machine slot or a checkout scanner. Treat machinery as an editorial set or visual metaphor, never as proof that the product can be washed, heated, scanned, cleaned or used in it. Avoid heat, water or damaging contact for electronics, delicate items and anything not suited to that environment.
+2. RETRO AND ANALOG PAIRINGS: a vintage typewriter and stacked paper, landline phone or handset, keypad-era mobile phone with a product-only still image on its display, vinyl turntable, reel-to-reel deck, split-flap board or compact desktop printer. Keep the product prominent and the analog object as framing or contrast.
+3. HUGE SCALE AND ABUNDANCE: one monumental oversized hero object in a plaza or gallery, a dramatic but orderly abundance arrangement, or a vehicle interior/trunk art-directed as a product display. Do not multiply or alter the product unless a multi-pack or multiple units are supported by the source photo or FACTS.
+4. ARCHITECTURE, STREET AND STORAGE: a glossy car hood with a vintage camera, stone pavement, storefront or illuminated kiosk, subway/urban ledge, open wooden filing cabinet or library card-catalog drawer, architectural pedestal or courtyard. Make the environment distinctive without implying an unsupported use.
+5. OFFICE, WORKSTATION AND SKETCH PAIRINGS: a product resting on a vintage typewriter, drafting table, sketchbook or printed product-only lookbook sheet. Drawings may show only the visible exterior silhouette; do not invent internal components, technical diagrams or unverified features.
+6. STREET-LEVEL HUMAN SCALE: a cropped, faceless person carrying oversized product-photo boards or prints, or a product staged at pedestrian scale against urban architecture. Keep people secondary and unidentifiable.
+7. GRID, COLLAGE AND MULTI-ANGLE SHOWCASES: a clean 2x2 or 3x3 contact-sheet grid, split-screen macro-and-wide composition, or synchronized angle showcase. Keep panels visually coherent, with no captions or interface text.
+
+For a set with 4 or more product scenes, aim for at least 3 different placement families; with 6 product scenes, aim for 4 or more. Do not repeat one family more than twice. Across all scenes, avoid defaulting to plain tabletop packshots. Keep every concept visually clear enough to understand in a five-second clip. A placement is an editorial visual, not a claim about product function or compatibility."""
 
 FACE_WORDS = r"\b(face|faces|facial|smile|smiling|smiles|portrait|selfie|eyes?|lips|beaming|grinning|looking at (the )?camera)\b"
 CLAIM_WORDS = (r"\b(frost|frosty|icy|ice|ice[- ]cold|steam|steaming|sparkl\w*|magic\w*|miracle|instant\w*|before and after|"
@@ -52,7 +65,10 @@ def generate_scenes(project: Project, cfg: dict, entries: list[dict], n: int = 1
     photos = [e for e in entries if e["usable"] and e["kind"] == "image"]
     max_prod = int(cfg.get("scenes", {}).get("max_product_scenes", DEFAULT_MAX_PRODUCT_SCENES))
     user = (f"FACTS:\n{facts_yaml(project)}\n\nAVAILABLE PHOTOS:\n{assets_block(photos)}\n\n"
-            f"Write {n} scenes (at most {max_prod} of type product, each from a different photo). Return JSON in this shape:\n{SCHEMA}")
+            f"PRODUCT PLACEMENT DIRECTION:\n{PRODUCT_PLACEMENT_GUIDE}\n\n"
+            f"Write {n} scenes. Use up to {max_prod} product scenes, each anchored to a different available photo. "
+            f"Make product scenes visually distinctive and varied; mood scenes provide relevant context without showing the actual product. "
+            f"Respect all FACTS and safety constraints. Return JSON in this shape:\n{SCHEMA}")
     data = None
     for attempt in range(3):
         try:
@@ -95,7 +111,7 @@ def generate_scenes(project: Project, cfg: dict, entries: list[dict], n: int = 1
 def scenes_to_md(scenes: list[dict], project: Project) -> str:
     L = [f"# SCENES for {project.asin}  (AI-generated clips, about 5 seconds each)",
          "# Next: run notebooks/make_ai_clips.ipynb on a free GPU (Kaggle or Colab). It writes ai_s01.mp4 ... into assets/.",
-         "# Edit prompts freely. Keep every scene faceless and free of product-performance claims. Delete a line to skip a scene.",
+         "# Edit prompts freely. Keep scenes faceless and fact-safe; vary product placements and avoid unsupported product-use demonstrations. Delete a line to skip a scene.",
          "# Format:  [id] type: mood|product | ref: none|photo file name | prompt: ...",
          ""]
     for s in scenes:
