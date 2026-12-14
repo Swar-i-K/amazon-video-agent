@@ -103,8 +103,8 @@ assets:
 
 # ---- AI ad-clip scenes (see notebooks/make_ai_clips.ipynb)
 scenes:
-  count: 10               # scenes planned per product
-  max_product_scenes: 6   # clips animated from YOUR product photos (commercial camera/light moves only); the rest are faceless mood scenes
+  count: 10               # scenes planned per product, with varied product-placement concepts
+  max_product_scenes: 6   # photo-anchored product scenes; the rest are faceless contextual mood scenes
 
 llm:
   provider: groq                                   # groq (free tier available) or anthropic (paid)
