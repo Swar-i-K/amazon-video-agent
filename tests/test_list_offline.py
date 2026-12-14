@@ -23,7 +23,8 @@ from adagent.project import load_project, validate_facts, LIMITS
 cfg = load_config()
 p = load_project("LISTTEST01")
 c = p.compare
-assert c["kind"] == "list" and c["labels"] == ["TestCo", "OtherCo", "ThirdCo", "FourthCo"], c["labels"]\nassert LIMITS["list"] == (3, 10) and S._product_tag("10") == "10"
+assert c["kind"] == "list" and c["labels"] == ["TestCo", "OtherCo", "ThirdCo", "FourthCo"], c["labels"]
+assert LIMITS["list"] == (3, 10) and S._product_tag("10") == "10"
 # A 10-item recap must render at the configured frame size without overflowing its compact layout.
 ten_showcase = ListShowcase([], 60, [None] * 10, [f"Product {i}" for i in range(1, 11)],
                             [], ["compact use case"] * 10, cfg)
