@@ -123,7 +123,8 @@ llm:
   vision_provider_models:
     groq: qwen/qwen3.8-27b
     gemini: gemini-3.8-flash
-    openrouter: openrouter/free # only use OpenRouter free-routed vision-capable models\n    mistral: mistral-small-latest # Mistral vision fallback; check current API pricing
+    openrouter: openrouter/free # only use OpenRouter free-routed vision-capable models
+    mistral: mistral-small-latest # Mistral vision fallback; check current API pricing
   text_providers: [gemini, openrouter, sambanova, cloudflare, nvidia, zai] # only free API tiers; missing keys are skipped
   text_provider_models:
     gemini: gemini-3.8-flash
