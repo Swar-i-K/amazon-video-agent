@@ -16,6 +16,11 @@ cfg["scenes"]["max_product_scenes"] = 2          # the shipped default is higher
 p = load_project("TEST000001")
 
 # --- prompt rules
+# The generator must have a varied product-placement vocabulary, not only generic tabletop/lifestyle shots.
+placement_guide = SC.PRODUCT_PLACEMENT_GUIDE.lower()
+for concept in ("washing-machine", "typewriter", "turntable", "filing cabinet", "storefront", "oversized", "contact-sheet"):
+    assert concept in placement_guide, concept
+assert "different placement families" in placement_guide
 assert SC.check_prompt("A smiling woman looks at the camera")                  # face
 assert SC.check_prompt("Frost spreads across the towel instantly")             # product effect
 assert SC.check_prompt("A box with the brand logo and a $19 price")            # brand/price/text
