@@ -58,7 +58,7 @@ You can also write your own `script.md` (one line per sentence: `[id] text | pro
 Product shots now aim for varied, product-appropriate editorial placements: unexpected everyday machines, retro/analog objects, oversized hero displays,
 street and architectural settings, storage reveals, workstation/sketch pairings, and clean grids or multi-angle compositions. The generator chooses
 only concepts that fit the product facts and avoids implying unsupported use, performance or compatibility; it should not repeat plain-tabletop packshots.
-Unsafe prompts (faces, frost/steam/instant effects, invented writing/branding, prices) are dropped. Then run `notebooks/make_ai_clips.ipynb` in Kaggle or Colab; it saves
+The prompt instructs the model not to invent writing or branding; the existing validator drops obvious face, product-effect, price and prohibited-term matches. Then run `notebooks/make_ai_clips.ipynb` in Kaggle or Colab; it saves
 `ai_*.mp4` into `assets/`. Renders use them automatically, add an on-screen "AI-generated scene" tag, an AI note in the description, and a
 reminder to answer YES to YouTube's synthetic-content question. Your own video clips are graded and styled by the template but are not
 AI-converted. Always check AI clips for distorted products or hands.
