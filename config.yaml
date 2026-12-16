@@ -38,15 +38,15 @@ length_presets:      # picked automatically by video type; 'short' can be chosen
 # transition kinds: fade | slide | dip.  backdrop (cinematic product shots): studio | light | vivid | dark | pastel
 templates:
   one:
-    label: "Clean & minimal"
-    accent: [47, 111, 237]
-    caption: {style: light}
-    grade: {contrast: 1.00, brightness: 0, saturation: 1.00, tint: [0, 0, 0], vignette: 0.06, grain: 0.0}
+    label: "Neon Purple"
+    accent: [190, 80, 255]
+    caption: {style: glass}
+    grade: {contrast: 1.08, brightness: -3, saturation: 1.12, tint: [12, -5, 18], vignette: 0.18, grain: 0.0}
     letterbox: 0.0
     transition: {kind: fade, seconds: 0.40}
-    backdrop: light
-    badge: outline
-    endcard: {bg: [246, 247, 250, 238], text: [24, 26, 31]}
+    backdrop: dark
+    badge: glow
+    endcard: {bg: [25, 8, 42, 238], text: [255, 255, 255]}
   two:
     label: "Bold & vibrant"
     accent: [255, 61, 127]
