@@ -91,7 +91,7 @@ def write_captions(tl: Timeline, path: Path) -> None:
         if not text:
             continue
         lines += [str(index), f"{stamp(row.start)} --> {stamp(row.start + row.dur)}", text, ""]
-    path.write_text("\\n".join(lines), encoding="utf-8")
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_review(project: Project, script: dict, entries: list[dict], cov_notes: list[str], warnings: list[str],
