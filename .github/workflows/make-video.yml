@@ -124,10 +124,32 @@ jobs:
           echo "ASIN=$ASIN" >> "$GITHUB_ENV"
           [ -d "projects/$ASIN" ] || { echo "Folder projects/$ASIN not found. Check the spelling against the folders in your repo."; exit 1; }
 
-      - name: Download only this project's LFS media
+      - name: Download selected project and linked product LFS media
         run: |
           git lfs install --local
-          git lfs pull --include="projects/$ASIN/**" --exclude=""
+          INCLUDES="$(python - "$ASIN" <<'PY'
+          import re, sys
+          from pathlib import Path
+          name = sys.argv[1]
+          paths = [f"projects/{name}/**"]
+          folder = Path("projects") / name
+          for config_name in ("compare.yaml", "list.yaml"):
+              config = folder / config_name
+              if not config.exists():
+                  continue
+              ids = []
+              for line in config.read_text(encoding="utf-8").splitlines():
+                  match = re.search(r"(?:id|asin)\\s*:\\s*[\"']?([A-Za-z0-9_-]{3,40})", line, re.I)
+                  if not match:
+                      match = re.match(r"\\s*-\\s*[\"']?([A-Za-z0-9_-]{3,40})", line)
+                  if match:
+                      ids.append(match.group(1))
+              paths.extend(f"projects/{asin}/**" for asin in dict.fromkeys(ids))
+              break
+          print(",".join(paths))
+          PY
+          )"
+          git lfs pull --include="$INCLUDES" --exclude=""
 
       - name: Select generated Shorts script without changing the long-form script
         if: inputs.shorts_script
