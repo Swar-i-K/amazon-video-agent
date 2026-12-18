@@ -12,7 +12,7 @@ on:
         default: script
         options: [script, render, all, scenes, preview]
       length:
-        description: "auto = by video type (review ~5 min, comparison/list ~7.5 min, always under 9) | short = 1.5-4.8 min"
+        description: "auto = by video type | short = 1.5-4.8 min | shorts = 15-57 seconds"
         type: choice
         default: auto
         options: [auto, short, shorts]
@@ -20,7 +20,7 @@ on:
         description: "Visual template (render/all): for List videos, one = Neon Purple, two = Black & Champagne; three/four unchanged. best remains unchanged."
         type: choice
         default: best
-        options: [best, one, two, three, four]
+        options: [best, one, two, three, four, five]
       voice:
         description: "Narration voice"
         type: choice
