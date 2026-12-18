@@ -77,6 +77,16 @@ templates:
     backdrop: studio
     badge: solid
     endcard: {bg: [8, 10, 14, 245], text: [255, 255, 255]}
+  five:
+    label: "Cosmic Editorial Comparison"
+    accent: [180, 132, 255]
+    caption: {style: pill}
+    grade: {contrast: 1.08, brightness: -2, saturation: 1.12, tint: [5, -3, 12], vignette: 0.16, grain: 0.0}
+    letterbox: 0.0
+    transition: {kind: diagonal_wipe, seconds: 0.52}
+    backdrop: dark
+    badge: glow
+    endcard: {bg: [20, 12, 39, 245], text: [255, 255, 255]}
   best:
     label: "Modern (default)"
     accent: [255, 176, 0]
