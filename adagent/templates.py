@@ -1,4 +1,4 @@
-"""Visual templates: one, two, three, four, best.
+"""Visual templates: one, two, three, four, five, best.
 
 A template sets the caption style, accent colour, colour grade, letterbox bars, film grain, shot transitions and the
 backdrop look used by the cinematic product shots. Templates are defined in config.yaml (templates:), so you can tweak them.
