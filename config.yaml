@@ -9,7 +9,7 @@ video:
   preset: medium     # slower = smaller file. medium is fine.
   shot_seconds: 5.0  # average length of one shot
   crossfade: 0.35    # set per template (templates: ... transition)
-  template: best     # one | two | three | four | best   (see templates: below; choose in the workflow dropdown)
+  template: best     # one | two | three | four | five | best   (see templates: below; choose in the workflow dropdown)
   accent_color: [255, 176, 0]   # callout accent bar (R,G,B)
   cinematic: true         # TV-commercial style product shots from clean studio photos (free, no AI model)
   cinematic_share: 0.6    # share of eligible photo shots that use it (the rest use normal pan/zoom)
