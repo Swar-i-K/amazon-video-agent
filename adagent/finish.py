@@ -78,6 +78,23 @@ def write_description(project: Project, cfg: dict, script: dict, tl: Timeline, v
     (path.parent / "pinned_comment.txt").write_text(f"{d['on_screen']} {links_line}\n", encoding="utf-8")
 
 
+def write_captions(tl: Timeline, path: Path) -> None:
+    """Export narration-aligned SubRip captions alongside the burned-in video captions."""
+    def stamp(seconds: float) -> str:
+        ms = max(0, int(round(seconds * 1000)))
+        h, rem = divmod(ms, 3600000)
+        m, rem = divmod(rem, 60000)
+        sec, milli = divmod(rem, 1000)
+        return f"{h:02d}:{m:02d}:{sec:02d},{milli:03d}"
+    lines = []
+    for index, row in enumerate(tl.rows, 1):
+        text = str(row.seg.get("text") or "").strip()
+        if not text:
+            continue
+        lines += [str(index), f"{stamp(row.start)} --> {stamp(row.start + row.dur)}", text, ""]
+    path.write_text("\\n".join(lines), encoding="utf-8")
+
+
 def write_review(project: Project, script: dict, entries: list[dict], cov_notes: list[str], warnings: list[str],
                  tl: Timeline, final_path: Path, voice_key: str, path: Path, disclosure_mode: str = "full") -> None:
     rv = script.get("review") or {}
