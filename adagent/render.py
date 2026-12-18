@@ -243,6 +243,9 @@ def plan_shots(rows, total: float, entries: list[dict], project_assets: Path, cf
     recent: deque = deque(maxlen=3)
     last_kind = None
     shots: list[Shot] = []
+    # First-use coverage: every eligible product photo gets a shot before any
+    # already-shown photo is reused. This is shared by every visual template.
+    image_used: set[str] = set()
     target = v["shot_seconds"]
 
     def tokens(s):
@@ -274,7 +277,17 @@ def plan_shots(rows, total: float, entries: list[dict], project_assets: Path, cf
                     sc += 0.3
                 return sc + rng.random() * 0.05
 
-            e = max(usable, key=score)
+            if seg_product.isdigit():
+                image_pool = [x for x in usable if x["kind"] == "image"
+                              and str(x.get("product", "")) in {seg_product, "all"}]
+            else:
+                image_pool = [x for x in usable if x["kind"] == "image"]
+            unseen_images = [x for x in image_pool if x["id"] not in image_used]
+            # Prioritize an image not yet shown for this product. Once its photo
+            # library has been covered, normal relevance/freshness scoring resumes.
+            e = max(unseen_images, key=score) if unseen_images else max(usable, key=score)
+            if e["kind"] == "image":
+                image_used.add(e["id"])
             path = asset_path(e)
             shot = Shot(start=bounds[i] + k * per, dur=per, asset=e, path=path, W=W, H=H)
             if e["kind"] == "image" and cine_eligible(e) and rng.random() < share:
@@ -307,6 +320,13 @@ def plan_shots(rows, total: float, entries: list[dict], project_assets: Path, cf
             recent.append(e["id"])
             last_kind = e["kind"]
             shots.append(shot)
+    unshown_images = [e["file"] for e in usable if e["kind"] == "image" and e["id"] not in image_used]
+    if unshown_images:
+        log(f"  WARNING: {len(unshown_images)} eligible product photo(s) could not fit into the available shot slots: "
+            + ", ".join(unshown_images))
+    else:
+        image_total = sum(1 for e in usable if e["kind"] == "image")
+        log(f"  image coverage: all {image_total} eligible product photo(s) scheduled at least once")
     return shots
 
 
