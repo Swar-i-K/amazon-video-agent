@@ -13,6 +13,7 @@ import numpy as np
 
 from adagent import assets as A
 from adagent import selection as SEL
+from adagent import render as R
 from adagent.common import load_config
 from adagent.project import load_project
 
@@ -74,23 +75,23 @@ A.describe = lambda cfg, frames, kind: (ai.append(1), {"description": "x", "show
 ents = A.build_index_for(p, cfg, vision=True, lock="write")
 names = [e["file"] for e in ents]
 imgs = [n for n in names if n.endswith(".jpg")]
-assert len(imgs) == 6 and [n for n in names if n.endswith(".mp4")] == ["clip_sharp.mp4"], names
+assert len(imgs) == 13 and [n for n in names if n.endswith(".mp4")] == ["clip_sharp.mp4"], names
 assert not any(n.startswith(("blurry", "tiny", "blank")) for n in names), names
 assert sum(1 for n in names if n in ("good_00.jpg",) or n.startswith("dup_")) <= 1, "one of each look-alike group"
-assert len(ai) == len(names) == 7, f"AI checked only the pick, not all {len(files)} files: {len(ai)}"
+assert len(ai) == len(names) == 14, f"AI checks should cover every eligible photo plus the selected clip: {len(ai)}"
 all_ids = {n: f"A{i:02d}" for i, n in enumerate(files, 1)}
 assert all(e["id"] == all_ids[e["file"]] for e in ents), "ids stay tied to the file, whatever is picked"
 sel = json.loads((D / "selection.json").read_text())
 assert sorted(sel["products"]["TESTSEL01"]) == sorted(names)
 rep = (D / "out" / "footage_selection.md").read_text()
-for why in ("too blurry", "too small", "almost blank", "near-duplicate of", "not needed for this video"):
+for why in ("too blurry", "too small", "almost blank", "near-duplicate of"):
     assert why in rep, why
-print(f"  picked {len(imgs)} photos + 1 clip out of {len(files)} files; AI-checked only {len(ai)}; junk skipped with reasons: OK")
+print(f"  retained all {len(imgs)} eligible distinct photos + 1 clip out of {len(files)} files; junk skipped with reasons: OK")
 
 # ---- 2. the saved pick is used by 'render' even when new files arrive; --reselect / script pick again
 cv2.imwrite(str(D / "assets" / "good_new.jpg"), good(12))
 again = [e["file"] for e in A.build_index_for(p, cfg, vision=True, lock="read")]
-assert sorted(again) == sorted(names), "saved pick is reused (script and render see the same files)"
+assert set(names).issubset(again) and "good_new.jpg" in again, "saved selection expands to include newly downloaded product photos"
 assert json.loads((D / "selection.json").read_text()) == sel, "read mode never rewrites selection.json"
 ai.clear()
 A.build_index_for(p, cfg, vision=True, lock="read")
@@ -105,9 +106,9 @@ SEL.record_usage(proj_stub, shots, "honest_pros_cons", "Video one")      # re-re
 u = json.loads((D / "asset_usage.json").read_text())
 assert len(u["videos"]) == 1 and u["videos"][0]["files"]["clip_sharp.mp4"]["starts"] == [3.0]
 nxt = [e["file"] for e in A.build_index_for(p, cfg, vision=True, lock="write", reselect=True) if e["file"].endswith(".jpg")]
-assert len(set(nxt) & set(imgs)) <= 1, f"second video overlaps the first on {set(nxt) & set(imgs)}"
+assert set(imgs).issubset(nxt) and "good_new.jpg" in nxt, "every eligible image remains available on later videos"
 cfg_nopen = copy.deepcopy(cfg); cfg_nopen["assets"]["reuse_penalty"] = 0
-print(f"  second video reuses {len(set(nxt) & set(imgs))} of 6 photos from the first: OK")
+print(f"  second video retains all {len(imgs)} original eligible photos plus the newly added photo: OK")
 
 # ---- 4. clip moments: best first, moments an earlier video used last
 ft = json.loads((D / ".cache" / "prescan.json").read_text())
@@ -124,7 +125,7 @@ print("  clip best moments (moving + sharp first, used ones last): OK")
 c2 = copy.deepcopy(cfg); c2["assets"].update(images_per_video=50, clips_per_video=5)
 every = [e["file"] for e in A.build_index_for(p, c2, vision=True, lock="read", reselect=True)]
 assert not any(n.startswith(("blurry", "tiny", "blank")) for n in every)
-assert sum(1 for n in every if n.endswith(".jpg")) == 14 + 0 or sum(1 for n in every if n.endswith(".jpg")) >= 13, every
+assert sum(1 for n in every if n.endswith(".jpg")) == 14, every
 (D / "facts.yaml").write_text((D / "facts.yaml").read_text() + "assets_pin: [blurry_0.jpg]\n")
 p2 = load_project("TESTSEL01")
 assert "blurry_0.jpg" in [e["file"] for e in A.build_index_for(p2, cfg, vision=True, lock="read", reselect=True)], "pinned file is always used"
@@ -139,6 +140,17 @@ bi0, bc0 = SEL.budgets(auto, None)
 assert 8 <= bi0 <= 36 and 3 <= bc0 <= 12, (bi0, bc0)
 bi, bc = SEL.budgets(auto, "list", 5)
 assert 5 <= bi <= 14 and 2 <= bc <= 5
-print("  few files use all good ones; pins; select_all; select: false; auto budgets: OK")
+# Every eligible image is scheduled at least once before any image is reused.
+cfg_render = copy.deepcopy(cfg)
+cfg_render["video"].update(cinematic=False, shot_seconds=4.5, width=320, height=180)
+photo_rows = [SimpleNamespace(start=i * 4.5, dur=4.5, pad=0.0,
+                              seg={"asset_ids": [], "product": "all", "text": "product detail"})
+              for i in range(len(imgs))]
+shots = R.plan_shots(photo_rows, len(imgs) * 4.5, ents, D / "assets", cfg_render, "coverage-test",
+                     facts={"cinematic": False})
+scheduled = {shot.asset["file"] for shot in shots if shot.asset["kind"] == "image"}
+assert set(imgs).issubset(scheduled), f"planner left eligible photos unused: {set(imgs) - scheduled}"
+print("  all eligible images retained, including after new downloads, and every image gets a first-use shot: OK")
+print("  few files; pins; select_all; select: false; auto budgets: OK")
 shutil.rmtree(D, ignore_errors=True)
-print("OK - selection: free pre-scan, varied/fresh pick, saved choice, usage memory, clip moments, AI checks only for the pick")
+print("OK - selection: all eligible image coverage, quality screening, saved choice, usage memory, clip moments")
