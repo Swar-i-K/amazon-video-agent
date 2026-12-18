@@ -35,7 +35,7 @@ length_presets:      # picked automatically by video type; 'short' can be chosen
 
 # ---- visual templates (pick with the 'template' dropdown). caption styles: pill | light | solid | outline | glass
 # grade: contrast, brightness, saturation, tint [R,G,B offsets], vignette (0-0.5), grain (0-0.05). letterbox = black bar height share.
-# transition kinds: fade | slide | dip.  backdrop (cinematic product shots): studio | light | vivid | dark | pastel
+# transition kinds: fade | slide | dip | diagonal_wipe.  backdrop (cinematic product shots): studio | light | vivid | dark | pastel
 templates:
   one:
     label: "Neon Purple"
