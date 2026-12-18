@@ -66,6 +66,21 @@ def run() -> None:
     print("OK - thumbnail: 1280x720 PNG, single + comparison layouts, translucent decoration, badge fits text, clear error when empty")
 
 
+def test_shorts_thumbnail_is_portrait(monkeypatch):
+    import importlib
+    import adagent.thumbnail as thumb
+    monkeypatch.setenv("SHORTS_FORMAT", "true")
+    importlib.reload(thumb)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        single = _product(root, "S2", (235, 235, 235))
+        result = thumb.generate_thumbnail(single, CFG, {"title": "A Better Product for Everyday Use"}, [_entries()], root / "none.mp4")
+        with Image.open(result) as im:
+            assert im.size == (1080, 1920) and im.format == "PNG"
+    monkeypatch.delenv("SHORTS_FORMAT", raising=False)
+    importlib.reload(thumb)
+
+
 def test_thumbnail():          # pytest entry point
     run()
 
