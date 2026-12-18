@@ -255,7 +255,7 @@ class BroadcastHUD:
                 self.spans.append((int(raw)-1, float(row.start),
                                    max(float(row.start)+2.5, float(row.start+row.dur+row.pad*.6))))
         self.recap_start = max(0.0, self.total-min(8.0, max(5.0, self.total*.10)))
-        self.ticker = "     •     ".join(f"#{i+1} {str(v).upper()}" for i,v in enumerate(labels))
+        self.ticker = "     •     ".join(self._ticker_item(i, v) for i, v in enumerate(labels))
         self.fonts = {}
 
     def _f(self, size, bold=True):
@@ -273,12 +273,19 @@ class BroadcastHUD:
                         return float(str(value).replace("$","").replace(",","").strip())
                 except (TypeError,ValueError): pass
             return None
-        now=num("current_price","price")
+        now=num("current_price","price","price_snapshot")
         was=num("list_price","original_price","was_price")
         pct=num("discount_percent","discount")
         if pct is None and now is not None and was is not None and was>now>0:
             pct=round((was-now)/was*100)
         return now,was,pct
+
+    def _ticker_item(self, idx, label):
+        now, was, pct = self._price(idx)
+        bits = [f"#{idx+1} {str(label).upper()}"]
+        if now is not None: bits.append(f"${now:,.2f}")
+        if pct is not None and pct > 0: bits.append(f"{pct:.0f}% OFF")
+        return "  ".join(bits)
 
     def _draw(self, idx, t):
         W,H=self.W,self.H
