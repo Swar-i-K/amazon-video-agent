@@ -351,8 +351,21 @@ class BroadcastHUD:
                    font=self._f(int(H*.020),False),fill=(25,27,30,255))
             yy+=int(H*.075)
         d.line((x0+int(W*.025),yy,x1-int(W*.025),yy),fill=(20,22,26,255),width=2)
-        d.text((x0+int(W*.025),yy+int(H*.025)),"VERIFY CURRENT LISTING BEFORE BUYING",
-               font=self._f(int(H*.019)),fill=(195,35,66,255))
+        savings = []
+        for i in range(len(self.labels)):
+            now, was, _ = self._price(i)
+            if now is None or was is None or was <= now:
+                savings = []
+                break
+            savings.append(was-now)
+        if savings and len(savings) == len(self.labels):
+            d.rounded_rectangle((x0+int(W*.025), yy+int(H*.015), x1-int(W*.025), yy+int(H*.085)),
+                                10, fill=(229,38,112,255))
+            d.text((x0+int(W*.045), yy+int(H*.050)), f"TOTAL YOU'D SAVE  ${sum(savings):,.2f}",
+                   font=self._f(int(H*.023)), fill=self.WHITE, anchor="lm")
+        else:
+            d.text((x0+int(W*.025),yy+int(H*.025)),"VERIFY CURRENT LISTING BEFORE BUYING",
+                   font=self._f(int(H*.019)),fill=(195,35,66,255))
         d.rounded_rectangle((int(W*.33),int(H*.80),int(W*.67),int(H*.865)),18,fill=self.BLUE)
         d.text((int(W*.50),int(H*.833)),"WHICH ONE WOULD YOU CHOOSE?",font=self._f(int(H*.021)),
                fill=self.WHITE,anchor="mm")
