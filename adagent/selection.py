@@ -1,8 +1,7 @@
-"""Choose the footage for ONE video out of everything uploaded to a product's assets/ folder.
+"""Choose footage for ONE video from a product's assets/ folder.
 
-Free and local (uses the pre-scan, no AI). The pick is: good quality, no near-duplicates, varied (looks/colours/angles differ), and fresh
-(footage already used in earlier videos of the same product is avoided, so several videos of one product do not look alike). Only the picked
-files are then AI-checked, which keeps Groq usage small however many files you upload.
+The free local pre-scan retains every quality-approved, distinct product photo, regardless of the legacy image budget. Clips remain budgeted
+and freshness-aware. Only retained photos and selected clips are AI-checked; all retained photos are scheduled once before any is reused.
 The pick is saved in selection.json so 'script' and 'render' use exactly the same files; run 'script' again for a new pick.
 """
 from __future__ import annotations
