@@ -212,6 +212,7 @@ jobs:
             projects/${{ env.ASIN }}/out/*.mp4
             projects/${{ env.ASIN }}/out/*.png
             projects/${{ env.ASIN }}/out/*.txt
+            projects/${{ env.ASIN }}/out/*.srt
             projects/${{ env.ASIN }}/out/*.md
             run.log
           compression-level: 0       # mp4 is already compressed; storing it as-is makes the zip faster and easier to open
