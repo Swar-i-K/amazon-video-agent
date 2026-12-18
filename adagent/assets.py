@@ -142,7 +142,19 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
         saved = None if (reselect or store is None) else store.get(key)
         if saved and set(saved) <= names:
             chosen, skipped = set(saved), {n: "not in the saved pick (selection.json)" for n in names - set(saved)}
-            log(f"  footage: using the saved pick of {len(chosen)} file(s) (selection.json); run the script step again for a new pick")
+            # A saved selection may pre-date newly downloaded product photos. Expand it
+            # with every currently eligible, distinct image, while preserving its saved
+            # clip choices so script/render remain consistent.
+            image_pick, image_skips = SEL.choose(scan, cfg, len(files), 0, uses, pins, allow)
+            all_images = {n for n in image_pick if scan.get(n, {}).get("kind") == "image"}
+            chosen.update(all_images)
+            for n in all_images:
+                skipped.pop(n, None)
+            skipped.update({n: why for n, why in image_skips.items()
+                            if scan.get(n, {}).get("kind") == "image" and n not in all_images})
+            if store is not None and chosen != set(saved):
+                store.put(key, sorted(chosen))
+            log(f"  footage: using saved clips plus all {len(all_images)} eligible product photo(s) (selection.json)")
         else:
             if saved:
                 log("  the saved footage pick names files that no longer exist: picking again")
