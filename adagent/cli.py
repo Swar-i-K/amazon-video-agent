@@ -28,7 +28,7 @@ def _slug(s: str) -> str:
 
 
 def choose_length(cfg: dict, project, choice) -> str:
-    """Length preset by video type (review / compare / list), or 'short' for any type. Every preset stays under 9 minutes."""
+    """Length preset by video type, or short / shorts for short-form output."""
     presets = cfg.get("length_presets", {})
     if choice == "shorts":
         key = "shorts"
@@ -298,7 +298,7 @@ def main(argv=None):
         sp.add_argument("--reselect", action="store_true", help="pick the footage again instead of using the saved selection.json")
         sp.add_argument("--all-assets", action="store_true", help="no footage selection: AI-check and use every file (uses many Groq tokens)")
         if script or render:
-            sp.add_argument("--length", choices=["auto", "standard", "short", "shorts"], help="auto = by video type, always under 9 min (default); short = 1.5-4.8 min")
+            sp.add_argument("--length", choices=["auto", "standard", "short", "shorts"], help="auto = by video type; short = 1.5-4.8 min; shorts = 15-57 seconds")
         if script:
             sp.add_argument("--angle", choices=list(S.ANGLES), help="video angle (default: rotates automatically)")
             sp.add_argument("--force", action="store_true", help="overwrite script.md / ignore daily limit")
