@@ -30,12 +30,14 @@ def _slug(s: str) -> str:
 def choose_length(cfg: dict, project, choice) -> str:
     """Length preset by video type (review / compare / list), or 'short' for any type. Every preset stays under 9 minutes."""
     presets = cfg.get("length_presets", {})
-    if choice == "short":
+    if choice == "shorts":
+        key = "shorts"
+    elif choice == "short":
         key = "short"
     else:
         key = "list" if (project.compare and project.compare["kind"] == "list") else "compare" if project.compare else "review"
-    if choice not in (None, "auto", "standard", "short"):
-        raise SystemExit(f"Unknown length '{choice}'. Options: auto, short")
+    if choice not in (None, "auto", "standard", "short", "shorts"):
+        raise SystemExit(f"Unknown length '{choice}'. Options: auto, short, shorts")
     if presets.get(key):
         cfg["length"].update(presets[key])
     return key
@@ -43,6 +45,11 @@ def choose_length(cfg: dict, project, choice) -> str:
 
 def _prep(args, need_vision=True):
     cfg = load_config()
+    import os
+    if os.environ.get("SHORTS_FORMAT", "").lower() in ("1", "true", "yes"):
+        cfg["video"]["width"], cfg["video"]["height"] = 1080, 1920
+        cfg["cta"]["outro"] = False
+        cfg["disclosure"]["mode"] = "on_screen"
     for k in ("width", "height", "fps", "crf"):
         if getattr(args, k, None):
             cfg["video"][k] = getattr(args, k)
@@ -289,7 +296,7 @@ def main(argv=None):
         sp.add_argument("--reselect", action="store_true", help="pick the footage again instead of using the saved selection.json")
         sp.add_argument("--all-assets", action="store_true", help="no footage selection: AI-check and use every file (uses many Groq tokens)")
         if script or render:
-            sp.add_argument("--length", choices=["auto", "standard", "short"], help="auto = by video type, always under 9 min (default); short = 1.5-4.8 min")
+            sp.add_argument("--length", choices=["auto", "standard", "short", "shorts"], help="auto = by video type, always under 9 min (default); short = 1.5-4.8 min")
         if script:
             sp.add_argument("--angle", choices=list(S.ANGLES), help="video angle (default: rotates automatically)")
             sp.add_argument("--force", action="store_true", help="overwrite script.md / ignore daily limit")
