@@ -17,7 +17,7 @@ five visual templates, and a review checklist. It runs on GitHub Actions, **neve
 `length: short` in the workflow gives 1.5-4.8 minutes for any type. All presets are in `config.yaml` (`length_presets`).
 **Max 2 videos per day** (`safety.max_videos_per_day`), a brake against mass-production.
 
-## Five visual templates (workflow dropdown `template`, or `video.template` in `config.yaml`)
+## Six visual templates (workflow dropdown `template`, or `video.template` in `config.yaml`)
 
 | Key | Look |
 |---|---|
@@ -25,6 +25,7 @@ five visual templates, and a review checklist. It runs on GitHub Actions, **neve
 | `two` | Bold and vibrant: solid colour captions, vivid backdrops, push transitions |
 | `three` | Dark cinematic: letterbox bars, film grain, outlined captions, dip-to-black |
 | `four` | Live Deal-Room Broadcast HUD: persistent LIVE rail, countdown rank stepper, dark lower-third, verified price fields, scrolling ticker and receipt finale |
+| `five` | Cosmic Editorial Comparison: indigo countdown panels, tilted media framing, rank-coloured accents, and a lavender side-by-side recap; comparison videos only |
 | `best` | Modern default: dark pill captions, amber accent |
 
 Run **mode: preview** to get `template_preview.png`, one sample picture per template on one of your own photos. Templates are plain settings in
@@ -44,7 +45,7 @@ projects/_template*/        blank copies to start from
 1. Product folder: copy `projects/_template/` to `projects/<ASIN>/`, fill `facts.yaml` (true notes; **3+ hands_on_notes** from real use), add 8+ photos and some clips to `assets/`.
 2. For a comparison or list: copy `projects/_template_compare/` or `projects/_template_list/` to `projects/<NAME>/` and fill it in.
 3. **Actions -> Make video -> Run workflow**: project name, **mode: script** (tick **force** only to overwrite an existing script). Edit `projects/<NAME>/script.md`.
-4. Optional: **mode: preview** to compare the five templates.
+4. Optional: **mode: preview** to compare all six templates.
 5. **mode: render** with `preview_seconds: 60` and an `edge_*` voice first; then again with `0`. Download the zip from the run's **Artifacts**:
    the `.mp4`, `title.txt`, `description.txt`, `pinned_comment.txt` and `REVIEW_CHECKLIST.md`.
 6. Watch the whole video with sound before posting.
