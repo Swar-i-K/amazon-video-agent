@@ -55,6 +55,10 @@ on:
       preview_seconds:
         description: "Render only the first N seconds as a quick preview (0 = full video)"
         default: "0"
+      shorts_script:
+        description: "Render the committed shorts_script.md without overwriting the long-form script.md"
+        type: boolean
+        default: false
       shorts_format:
         description: "Render vertical 9:16 Shorts (1080x1920), disable long-form outro, and show affiliate disclosure on-screen"
         type: boolean
@@ -85,6 +89,7 @@ jobs:
       ANGLE: ${{ inputs.angle }}
       PREVIEW: ${{ inputs.preview_seconds }}
       SHORTS_FORMAT: ${{ inputs.shorts_format }}
+      SHORTS_SCRIPT: ${{ inputs.shorts_script }}
       FORCE: ${{ inputs.force }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -123,6 +128,12 @@ jobs:
         run: |
           git lfs install --local
           git lfs pull --include="projects/$ASIN/**" --exclude=""
+
+      - name: Select generated Shorts script without changing the long-form script
+        if: inputs.shorts_script
+        run: |
+          test -s "projects/$ASIN/shorts_script.md" || { echo "::error::projects/$ASIN/shorts_script.md is missing"; exit 1; }
+          cp "projects/$ASIN/shorts_script.md" "projects/$ASIN/script.md"
 
       - uses: actions/setup-python@v5
         with:
