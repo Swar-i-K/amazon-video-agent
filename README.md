@@ -24,7 +24,7 @@ five visual templates, and a review checklist. It runs on GitHub Actions, **neve
 | `one` | Clean and minimal: white panels, blue accent, soft fades |
 | `two` | Bold and vibrant: solid colour captions, vivid backdrops, push transitions |
 | `three` | Dark cinematic: letterbox bars, film grain, outlined captions, dip-to-black |
-| `four` | Modern glass: real frosted-glass panels, pastel bokeh |
+| `four` | Live Deal-Room Broadcast HUD: persistent LIVE rail, countdown rank stepper, dark lower-third, verified price fields, scrolling ticker and receipt finale |
 | `best` | Modern default: dark pill captions, amber accent |
 
 Run **mode: preview** to get `template_preview.png`, one sample picture per template on one of your own photos. Templates are plain settings in
