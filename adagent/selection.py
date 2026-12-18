@@ -208,8 +208,8 @@ def choose(files: dict[str, dict], cfg: dict, n_img: int, n_clip: int, uses: Cou
 def write_report(path: Path, project_name: str, rows: list) -> None:
     """rows: (label, chosen, skipped, files) per product; a plain-language list of what was picked and why the rest was not."""
     L = [f"# Footage selection for {project_name}", "",
-         "Picked automatically from everything in assets/ (free local scan, no AI). Run the script step again for a different pick.",
-         "To force a file in, list it under  assets_pin:  in facts.yaml. To change the saved pick by hand, edit selection.json.", ""]
+         "Every eligible, distinct product photo is retained; clips are selected within the video budget. The free local scan uses no AI.",
+         "To force a file past the local quality gate, list it under assets_pin: in facts.yaml. New eligible photos are added to saved selections.", ""]
     for label, chosen, skipped, files in rows:
         L.append(f"## {label}: {len(chosen)} picked, {len(skipped)} not used")
         for n in chosen:
