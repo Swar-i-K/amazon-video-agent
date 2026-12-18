@@ -319,11 +319,29 @@ class CosmicCompareShowcase(CompareShowcase):
     def apply(self, frame: np.ndarray, t: float) -> None:
         if t >= self.recap_start:
             rgba = self._recap()
-            p = min(1.0, max(0.0, (t-self.recap_start)/.75))
-            rgb = rgba[:,:,:3].astype(np.float32)
-            alpha = (rgba[:,:,3:4].astype(np.float32)/255.0)*p
-            # Each recap card settles in sequence; reveal the comparison board as a single clean finale.
-            frame[:] = np.clip(frame.astype(np.float32)*(1-alpha)+rgb[:,:,::-1]*alpha,0,255).astype(np.uint8)
+            elapsed = t - self.recap_start
+            W, H = self.W, self.H
+            n = len(self.labels)
+            gap = int(W*.012)
+            x0, y0 = int(W*.035), int(H*.23)
+            cw = int((W*.93-gap*(n-1))/max(1,n))
+            ch = int(H*.59)
+            # Lavender board and headline appear first; each card then slides up into place.
+            frame[:] = (210, 194, 229)
+            header = rgba[:y0, :, :3][:, :, ::-1]
+            frame[:y0] = header
+            for i in range(n):
+                x = x0 + i*(cw+gap)
+                sx, ex = max(0, x-10), min(W, x+cw+11)
+                sy, ey = max(0, y0-10), min(H, y0+ch+11)
+                card = rgba[sy:ey, sx:ex, :3][:, :, ::-1]
+                progress = min(1.0, max(0.0, (elapsed-i*.13)/.48))
+                if progress <= 0:
+                    continue
+                eased = progress*progress*(3-2*progress)
+                shift = int((1-eased)*H*.075)
+                dy = min(H-card.shape[0], sy+shift)
+                frame[dy:dy+card.shape[0], sx:ex] = card
             return
         active = next((s for s in self.spans if s[1] <= t <= s[2]), None)
         if not active:
