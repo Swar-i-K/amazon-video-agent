@@ -17,7 +17,7 @@ from . import tts as V
 from .common import load_config, log
 from .llm import DailyLimitError
 from .overlay import build_overlays
-from .list_visuals import ListShowcase
+from .list_visuals import ListShowcase, BroadcastHUD
 from .compare_visuals import CompareShowcase
 from .templates import apply_template, tpl_of
 from .project import POLICY_RULES, apply_disclosure, check_text, load_project, stores_of, strip_allowed_stores, validate_facts
@@ -229,9 +229,10 @@ def run_render(args, cfg, project, entries, warns, script):
                          endcard_line={"list": "Links to every product in the description",
                                        "compare": "Links to each product in the description"}.get(kind, "Link in the description"))
     if kind == "list" and project.compare:
-        ovs.append(ListShowcase(tl.rows, tl.total, project.compare["products"],
-                                   project.compare["labels"], project.compare.get("rank_labels"),
-                                   project.compare.get("best_for"), cfg))
+        showcase = BroadcastHUD if tpl_of(cfg).get("key") == "four" else ListShowcase
+        ovs.append(showcase(tl.rows, tl.total, project.compare["products"],
+                            project.compare["labels"], project.compare.get("rank_labels"),
+                            project.compare.get("best_for"), cfg))
     elif kind == "compare" and project.compare:
         ovs.append(CompareShowcase(tl.rows, tl.total, project.compare["products"],
                                    project.compare["labels"], project.compare["config"].get("compare_points"), cfg))
