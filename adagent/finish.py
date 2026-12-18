@@ -34,7 +34,7 @@ def mux(video: Path, voice_wav: Path, out: Path, total: float, music: Path | Non
 
 
 def write_description(project: Project, cfg: dict, script: dict, tl: Timeline, voice_info: dict, path: Path) -> None:
-    """Writes title.txt, description.txt (disclosure on the first line) and pinned_comment.txt next to `path`."""
+    (path.parent / "pinned_comment.txt").write_text(f"{d['on_screen']} {links_line}" + (" URLs in Shorts comments are not clickable; use the channel profile link." if shorts_mode else "") + "\n", encoding="utf-8")
     f, d = project.facts, cfg["disclosure"]
     title = script.get("title") or f["product_name"]
     disc = d.get("description_line") or (d["on_screen"] + " This description and video contain affiliate links.")
@@ -64,6 +64,10 @@ def write_description(project: Project, cfg: dict, script: dict, tl: Timeline, v
     if voice_info.get("attribution"):
         note.append(voice_info["attribution"] + ".")
     L += [" ".join(note), ""]
+    import os
+    shorts_mode = os.environ.get("SHORTS_FORMAT", "").lower() in ("1", "true", "yes")
+    if shorts_mode:
+        L += ["Shorts note: URLs in Shorts descriptions and comments are not clickable. Use a clickable channel-profile link or attach a related long-form video.", ""]
     ch = chapters(tl, project.compare["labels"] if project.compare else None)
     if ch:
         L += ["Chapters"] + [f"{fmt_ts(t)} {name}" for t, name in ch] + [""]
