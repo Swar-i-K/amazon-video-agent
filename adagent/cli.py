@@ -233,8 +233,8 @@ def run_render(args, cfg, project, entries, warns, script):
     rank_notes = ([rl or bf for rl, bf in zip(project.compare["rank_labels"], project.compare["best_for"])] if kind == "list" else None)
     ovs = build_overlays(tl.rows, tl.total, cfg, W, H, project.facts["product_name"], extra, ai_spans=ai_spans,
                          product_labels=project.compare["labels"] if project.compare else None, kind=kind, rank_notes=rank_notes,
-                         endcard_line={"list": "Links to every product in the description",
-                                       "compare": "Links to each product in the description"}.get(kind, "Link in the description"))
+                         endcard_line=("Visit the channel profile for links" if __import__("os").environ.get("SHORTS_FORMAT", "").lower() in ("1", "true", "yes") else {"list": "Links to every product in the description",
+                                       "compare": "Links to each product in the description"}.get(kind, "Link in the description")))
     if kind == "list" and project.compare:
         showcase = BroadcastHUD if tpl_of(cfg).get("key") == "four" else ListShowcase
         ovs.append(showcase(tl.rows, tl.total, project.compare["products"],
