@@ -296,7 +296,7 @@ def main(argv=None):
         if voice:
             sp.add_argument("--voice", help="voice key from config.yaml (see 'voices')")
         if render:
-            sp.add_argument("--template", help="visual template: one, two, three, four or best (default from config.yaml)")
+            sp.add_argument("--template", help="visual template: one, two, three, four, five or best (default from config.yaml)")
             sp.add_argument("--no-length-check", action="store_true")
             sp.add_argument("--max-seconds", type=float, help="render only the first N seconds (preview)")
             for k in ("width", "height", "fps", "crf"):
