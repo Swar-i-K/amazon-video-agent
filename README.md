@@ -1,7 +1,7 @@
 # Amazon Ad Agent
 
 Builds faceless product videos (MP4, **always under 9 minutes**) from the photos and clips *you* supply, with a natural script, voice-over,
-five visual templates, and a review checklist. It runs on GitHub Actions, **never uploads anything**, and you review and post each video yourself.
+six visual templates, and a review checklist. It runs on GitHub Actions, **never uploads anything**, and you review and post each video yourself.
 
 > **No Amazon scraping.** Amazon's Associates licence prohibits bots/data-extraction tools, and without the Creators/PA API you may not pull
 > its images, ratings, reviews or prices. So the agent uses footage and facts you put in the project folders.
@@ -74,11 +74,12 @@ and order counts are never said. For comparison/list videos list the folders in 
 Check your Amazon Associates and AliExpress affiliate rules for videos that feature both shops: I could not verify them.
 
 ## Footage selection (upload as many photos and clips as you like)
-A free local scan (no AI, no Groq tokens) measures every file: sharpness, size, look-alikes, colours, faces, and the best moments of each clip.
-For each video the agent picks a varied, good-quality set sized to the video (a 5 min review: about 27 photos and 13 clips), avoids footage used in
-earlier videos of the same product, and AI-checks only that set. The pick is saved in `selection.json` (the script step makes it, the render step
-reuses it); run the script step again for a new pick. `out/footage_selection.md` lists what was picked and why each other file was not.
-Force a file in with `assets_pin:` in `facts.yaml`. Settings: `assets:` in `config.yaml` (`select: false` uses everything, as before).
+A free local scan measures every file: sharpness, size, look-alikes, colours and the best moments of each clip. Every eligible, distinct product
+photo is retained for every video; the old per-video image budget no longer drops usable photos. The renderer schedules each product photo at
+least once before reusing one, across all visual templates. If the narration does not provide enough shot slots to show every photo, the log
+names the photos that could not fit. Exact/near-duplicate, unreadable, undersized, blurry or unrelated/shop-UI images can still be excluded.
+Clip selection remains budgeted and freshness-aware, because a clip can provide many different moments. The saved `selection.json` is expanded
+when new product photos arrive, so old saved picks cannot hide newly downloaded images. `out/footage_selection.md` explains exclusions.
 Clips are played from their best moments (sharp and moving) instead of from the start.
 
 ## Subscribe / like / share lines
