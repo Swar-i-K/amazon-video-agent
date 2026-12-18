@@ -31,6 +31,7 @@ length_presets:      # picked automatically by video type; 'short' can be chosen
   compare: {min_minutes: 5.5, max_minutes: 8.8, target_minutes: 7.5}    # 2-3 products
   list:    {min_minutes: 5.5, max_minutes: 8.8, target_minutes: 7.5}    # Top N (3-10 products)
   short:   {min_minutes: 1.5, max_minutes: 4.8, target_minutes: 3.0}
+  shorts:  {min_minutes: 0.25, max_minutes: 0.95, target_minutes: 0.70} # 42-second target; hard cap below 60 seconds
   # every video stays under 9 minutes
 
 # ---- visual templates (pick with the 'template' dropdown). caption styles: pill | light | solid | outline | glass
