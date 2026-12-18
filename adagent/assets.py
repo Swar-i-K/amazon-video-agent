@@ -115,8 +115,8 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
                 label: str = "") -> list[dict]:
     """Return a list of asset dicts (usable and unusable) and cache it. Progress is saved after every photo, so a stopped
     run never has to re-check what was already checked.
-    select=True: a free local pre-scan picks the footage for THIS video (varied, good quality, not used in earlier videos) and only
-    those files are AI-checked; the pick is saved in `store` (selection.json) so 'script' and 'render' use the same files."""
+    select=True: a free local pre-scan retains every quality-approved, distinct photo and picks budgeted clips; only those files are
+    AI-checked. The pick is saved in `store` (selection.json), and new eligible photos are added to older saved picks."""
     if vision and not cfg.get("llm", {}).get("vision_check", True):
         log("  (AI photo check is turned off in config.yaml: llm.vision_check; check footage for prices and shop page elements yourself.)")
         vision = False
