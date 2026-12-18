@@ -186,3 +186,150 @@ class CompareShowcase:
                 # Draw directly on BGR frame; a brief glint, not a persistent neon effect.
                 import cv2
                 cv2.line(frame, cv2_line[:2], cv2_line[2:], (150, 190, 225), max(1, int(H*.003)))
+
+
+class CosmicCompareShowcase(CompareShowcase):
+    """Template five: reusable cosmic-editorial countdown and lavender comparison recap."""
+
+    RANK_COLORS = [
+        (255, 205, 74, 255), (72, 139, 255, 255), (52, 190, 132, 255),
+        (255, 164, 66, 255), (232, 92, 125, 255)
+    ]
+
+    def __init__(self, rows, total, products, labels, compare_points, cfg):
+        super().__init__(rows, total, products, labels, compare_points, cfg)
+        self.recap_start = max(0.0, self.total - min(7.0, max(4.8, self.total * .09)))
+
+    def _rating(self, facts):
+        for key in ("rating", "stars", "average_rating", "product_rating"):
+            value = facts.get(key)
+            try:
+                number = float(str(value).replace("/5", "").strip())
+                if 0 < number <= 5:
+                    return f"{number:.1f}/5"
+            except (TypeError, ValueError):
+                pass
+        return ""
+
+    def _panel(self, idx):
+        key = ("cosmic", idx)
+        if key in self.cache:
+            return self.cache[key]
+        W, H = self.W, self.H
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        # Indigo cosmic atmosphere; keep the source product footage visible.
+        d.rectangle((0, 0, W, H), fill=(16, 8, 39, 112))
+        for k in range(34):
+            x = (k * 197 + 83) % W
+            y = (k * 113 + 47) % H
+            r = 2 + (k % 3)
+            d.ellipse((x-r, y-r, x+r, y+r), fill=(178, 151, 255, 95))
+        left, top, right, bottom = int(W*.045), int(H*.13), int(W*.43), int(H*.86)
+        rank_color = self.RANK_COLORS[idx % len(self.RANK_COLORS)]
+        _card(d, (left, top, right, bottom), int(H*.03), (20, 12, 48, 238), (157, 119, 255, 255), 3)
+        d.text((left+int(W*.035), top+int(H*.035)), f"OPTION {idx+1} / {len(self.labels)}",
+               font=_font(int(H*.026), True), fill=(199, 177, 255, 255))
+        d.text((left+int(W*.035), top+int(H*.095)), f"#{idx+1}",
+               font=_font(int(H*.15), True), fill=rank_color, stroke_width=2, stroke_fill=(48, 24, 91, 255))
+        label = self.labels[idx] if idx < len(self.labels) else f"Option {idx+1}"
+        title_y = top+int(H*.28)
+        for line in _lines(d, label, _font(int(H*.047), True), int(W*.32), 2):
+            d.text((left+int(W*.035), title_y), line, font=_font(int(H*.047), True), fill=(255,255,255,255))
+            title_y += int(H*.055)
+        facts = self.products[idx].facts if idx < len(self.products) else {}
+        rating = self._rating(facts)
+        if rating:
+            d.text((left+int(W*.035), title_y+int(H*.015)), "★ " + rating,
+                   font=_font(int(H*.033), True), fill=(255, 211, 86, 255))
+            title_y += int(H*.07)
+        pros = [str(v).strip() for v in (facts.get("pros") or []) if str(v).strip()][:3]
+        if not pros:
+            best = str(facts.get("best_for") or facts.get("short_description") or "").strip()
+            pros = [best] if best else []
+        yy = max(title_y+int(H*.025), top+int(H*.52))
+        for item in pros:
+            if yy > bottom-int(H*.09):
+                break
+            d.text((left+int(W*.04), yy), "✓", font=_font(int(H*.032), True), fill=(105, 235, 166, 255))
+            lines = _lines(d, item, _font(int(H*.025)), int(W*.32), 1)
+            if lines:
+                d.text((left+int(W*.075), yy), lines[0], font=_font(int(H*.025)), fill=(238,232,255,255))
+            yy += int(H*.055)
+        # Editorial cutout frame: slight angle and soft shadow, without altering source media.
+        hx0, hy0, hx1, hy1 = int(W*.56), int(H*.15), int(W*.94), int(H*.83)
+        shadow = [(hx0+int(W*.018),hy0+int(H*.018)),(hx1+int(W*.018),hy0-int(H*.008)),
+                  (hx1-int(W*.012),hy1+int(H*.008)),(hx0-int(W*.018),hy1-int(H*.018))]
+        d.polygon(shadow, fill=(0,0,0,135))
+        d.polygon([(x-int(W*.01),y) for x,y in shadow], fill=(240,235,255,255))
+        d.polygon([(hx0,hy0),(hx1,hy0-int(H*.025)),(hx1,hy1),(hx0,hy1+int(H*.025))],
+                  outline=(190,160,255,255), width=max(3,int(H*.006)))
+        self.cache[key] = np.asarray(im)
+        return self.cache[key]
+
+    def _recap(self):
+        key = ("cosmic", "recap")
+        if key in self.cache:
+            return self.cache[key]
+        W, H = self.W, self.H
+        im = Image.new("RGBA", (W, H), (0,0,0,255))
+        d = ImageDraw.Draw(im)
+        # Bright lavender comparison board with white editorial cards.
+        for y in range(H):
+            shade = int(14 + 20*y/H)
+            d.line((0,y,W,y), fill=(shade+91, shade+86, shade+137, 255))
+        d.text((int(W*.045), int(H*.045)), "THE COMPARISON", font=_font(int(H*.065), True), fill=(255,255,255,255))
+        d.text((int(W*.05), int(H*.13)), "COMPARE THE OPTIONS AT A GLANCE", font=_font(int(H*.023), True),
+               fill=(238,232,255,255))
+        n = len(self.labels)
+        gap = int(W*.012)
+        x0, y0 = int(W*.035), int(H*.23)
+        cw = int((W*.93-gap*(n-1))/max(1,n))
+        ch = int(H*.59)
+        for i, label in enumerate(self.labels):
+            x = x0+i*(cw+gap)
+            color = self.RANK_COLORS[i % len(self.RANK_COLORS)]
+            # Staggered horizontal/vertical settling, with subtle card tilt suggested by offset shadow.
+            d.rounded_rectangle((x+7,y0+10,x+cw+7,y0+ch+10), radius=int(H*.02), fill=(47,38,77,95))
+            d.rounded_rectangle((x,y0,x+cw,y0+ch), radius=int(H*.02), fill=(255,255,255,250),
+                                outline=color, width=max(3,int(H*.004)))
+            d.rounded_rectangle((x+int(cw*.08),y0+int(ch*.06),x+int(cw*.92),y0+int(ch*.18)),
+                                radius=int(H*.018), fill=color)
+            d.text((x+int(cw*.5),y0+int(ch*.12)), f"#{i+1}", font=_font(int(H*.04),True),
+                   fill=(31,24,48,255), anchor="mm")
+            title_y = y0+int(ch*.25)
+            for line in _lines(d,label,_font(max(18,int(H*.025)),True),int(cw*.82),3):
+                d.text((x+int(cw*.09),title_y),line,font=_font(max(18,int(H*.025)),True),fill=(39,31,58,255))
+                title_y += int(H*.038)
+            facts = self.products[i].facts if i < len(self.products) else {}
+            rating = self._rating(facts)
+            if rating:
+                d.text((x+int(cw*.09),y0+int(ch*.53)),"★ "+rating,font=_font(max(16,int(H*.022)),True),fill=(115,75,12,255))
+            benefit = str(facts.get("best_for") or facts.get("short_description") or "").strip()
+            if benefit:
+                for line in _lines(d,benefit,_font(max(15,int(H*.018))),int(cw*.82),2):
+                    d.text((x+int(cw*.09),y0+int(ch*.62)),line,font=_font(max(15,int(H*.018))),fill=(74,66,91,255))
+            d.rounded_rectangle((x+int(cw*.08),y0+int(ch*.84),x+int(cw*.92),y0+int(ch*.95)),
+                                radius=int(H*.02), fill=(235,226,255,255))
+            d.text((x+int(cw*.5),y0+int(ch*.895)),"LINK BELOW ↓",font=_font(max(14,int(H*.017)),True),
+                   fill=(74,43,139,255),anchor="mm")
+        self.cache[key] = np.asarray(im)
+        return self.cache[key]
+
+    def apply(self, frame: np.ndarray, t: float) -> None:
+        if t >= self.recap_start:
+            rgba = self._recap()
+            p = min(1.0, max(0.0, (t-self.recap_start)/.75))
+            rgb = rgba[:,:,:3].astype(np.float32)
+            alpha = (rgba[:,:,3:4].astype(np.float32)/255.0)*p
+            # Each recap card settles in sequence; reveal the comparison board as a single clean finale.
+            frame[:] = np.clip(frame.astype(np.float32)*(1-alpha)+rgb[:,:,::-1]*alpha,0,255).astype(np.uint8)
+            return
+        active = next((s for s in self.spans if s[1] <= t <= s[2]), None)
+        if not active:
+            return
+        idx, start, end = active
+        rgba = self._panel(idx)
+        fade = min(1.0,max(0.0,(t-start)/.32),max(0.0,(end-t)/.32))
+        alpha = (rgba[:,:,3:4].astype(np.float32)/255.0)*fade
+        frame[:] = np.clip(frame.astype(np.float32)*(1-alpha)+rgba[:,:,:3][:,:,::-1].astype(np.float32)*alpha,0,255).astype(np.uint8)
