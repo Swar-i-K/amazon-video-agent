@@ -113,5 +113,20 @@ def blend_frames(prev: np.ndarray, nxt: np.ndarray, u: float, kind: str) -> np.n
         if u < 0.5:
             return cv2.convertScaleAbs(prev, alpha=1 - 2 * u)
         return cv2.convertScaleAbs(nxt, alpha=2 * u - 1)
+    if kind == "diagonal_wipe":
+        # Hard diagonal broadcast wipe: charcoal/red/white/blue bands sweep top-left to bottom-right.
+        h, w = prev.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w]
+        progress = smooth(u) * (w + h)
+        diagonal = xx + yy
+        band = max(12, int(min(w, h) * 0.035))
+        out = prev.copy()
+        reveal = diagonal < progress
+        out[reveal] = nxt[reveal]
+        stripe = np.abs(diagonal - progress) <= band
+        colors = ((35, 35, 245), (245, 245, 245), (255, 145, 25), (18, 20, 28))
+        stripe_pos = np.clip(((diagonal[stripe] - (progress - band)) / max(1, 2 * band) * len(colors)).astype(int), 0, len(colors)-1)
+        out[stripe] = np.asarray(colors, dtype=np.uint8)[stripe_pos]
+        return out
     a = smooth(u)
     return cv2.addWeighted(prev, 1 - a, nxt, a, 0)
