@@ -101,9 +101,9 @@ templates:
 # ---- footage selection: you upload as many photos/clips as you like; the agent picks what each video needs
 assets:
   select: true               # false = use everything in assets/ (and AI-check every file)
-  images_per_video: auto     # auto = sized from the video length (a 5 min review: about 27 photos, each shown 2 to 3 times); or a number
+  images_per_video: auto     # legacy setting; eligible distinct product photos are now all retained, not capped by this value
   clips_per_video: auto      # auto = about 13 clips for a 5 min review
-  per_product_images: auto   # comparison / list videos: per product
+  per_product_images: auto   # legacy setting; every eligible distinct image per product is retained
   per_product_clips: auto
   reuse_penalty: 0.5         # how strongly footage used in earlier videos of the same product is avoided (0 = ignore)
   duplicate_distance: 5      # near-duplicate photos (smaller number = stricter look-alike test)
