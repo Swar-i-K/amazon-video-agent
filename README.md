@@ -140,3 +140,18 @@ screened for faces and price/Amazon UI. You still own accuracy, YouTube's rules,
 ## Test status
 Offline (simulated AI/voice): script, comparison and list logic, templates (grade, transitions, 5 caption styles, preview), disclosure modes, scenes,
 asset checks, fallback models, paid-voice guards (Inworld budget and ledger, OpenRouter opt-ins, backup voice), full renders under every template. **Not verified:** live Groq / ElevenLabs / Edge / Inworld calls, the real GitHub run, and the AI-clip notebook on a real GPU.
+
+
+## Connected YouTube Shorts mode
+
+The Make video workflow also accepts `length: shorts` and `shorts_format: true` for a vertical 9:16 render (1080×1920). Its Shorts length window is 15–57 seconds; the connected `youtube-affiliate-agent` targets approximately 35–55 seconds.
+
+For an orchestrated Shorts run, the workflow can use `shorts_script: true`. It copies `projects/<PROJECT>/shorts_script.md` to the renderer's working `script.md` only for that run. The committed long-form `script.md` is not overwritten.
+
+Shorts output includes:
+- Vertical MP4 with burned-in captions.
+- Timed `captions.srt` file.
+- Portrait 9:16 `thumbnail.png`.
+- `description.txt`, `title.txt`, `pinned_comment.txt`, and `REVIEW_CHECKLIST.md`.
+
+In Shorts mode the long-form subscribe intro/outro is disabled, the affiliate disclosure is shown on-screen, and the end card directs viewers to the channel profile for product links. URLs in Shorts descriptions and comments are not clickable.
