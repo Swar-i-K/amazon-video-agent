@@ -155,8 +155,9 @@ print("  all eligible images retained, including after new downloads, and every 
 # The same shared planner also guarantees first-use coverage independently for
 # each product in comparison/list videos.
 multi = []
+photo_sources = [e for e in ents if e["kind"] == "image"][:3]
 for product_id in ("1", "2"):
-    for i, source in enumerate(ents[:3], 1):
+    for i, source in enumerate(photo_sources, 1):
         item = dict(source)
         item.update(id=f"P{product_id}-A{i:02d}", product=product_id, label=f"Product {product_id}")
         multi.append(item)
