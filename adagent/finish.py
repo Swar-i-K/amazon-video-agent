@@ -75,7 +75,7 @@ def write_description(project: Project, cfg: dict, script: dict, tl: Timeline, v
         L += ["Tags: " + ", ".join(script["tags"])]
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
     (path.parent / "title.txt").write_text(title + "\n", encoding="utf-8")
-    (path.parent / "pinned_comment.txt").write_text(f"{d['on_screen']} {links_line}\n", encoding="utf-8")
+    (path.parent / "pinned_comment.txt").write_text(f"{d['on_screen']} {links_line}" + (" Shorts URLs are not clickable; visit the channel profile link." if shorts_mode else "") + "\n", encoding="utf-8")
 
 
 def write_captions(tl: Timeline, path: Path) -> None:
