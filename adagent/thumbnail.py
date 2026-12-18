@@ -160,7 +160,7 @@ def generate_thumbnail(project, cfg: dict, script: dict, entries: list[dict], vi
         draw.rounded_rectangle((72, 100, 88, 390), radius=8, fill=accent)
         draw.rounded_rectangle((120, 110, 620, 174), radius=26, fill=(*accent, 255))
         draw.text((148, 126), "QUICK PRODUCT LOOK", font=_font(25), fill=(14, 17, 25))
-        title = re.sub(r"\\s+", " ", str(script.get("title") or project.facts.get("product_name") or project.asin).strip())
+        title = re.sub(r"\s+", " ", str(script.get("title") or project.facts.get("product_name") or project.asin).strip())
         font = _font(76)
         lines = _wrap(draw, title, font, 840, 4)
         while len(lines) > 3 and font.size > 48:
