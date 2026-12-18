@@ -151,6 +151,26 @@ shots = R.plan_shots(photo_rows, len(imgs) * 4.5, ents, D / "assets", cfg_render
 scheduled = {shot.asset["file"] for shot in shots if shot.asset["kind"] == "image"}
 assert set(imgs).issubset(scheduled), f"planner left eligible photos unused: {set(imgs) - scheduled}"
 print("  all eligible images retained, including after new downloads, and every image gets a first-use shot: OK")
+
+# The same shared planner also guarantees first-use coverage independently for
+# each product in comparison/list videos.
+multi = []
+for product_id in ("1", "2"):
+    for i, source in enumerate(ents[:3], 1):
+        item = dict(source)
+        item.update(id=f"P{product_id}-A{i:02d}", product=product_id, label=f"Product {product_id}")
+        multi.append(item)
+multi_rows = []
+for i, product_id in enumerate(("1", "1", "1", "2", "2", "2")):
+    multi_rows.append(SimpleNamespace(start=i * 4.5, dur=4.5, pad=0.0,
+                                      seg={"asset_ids": [], "product": product_id, "text": "product detail"}))
+multi_shots = R.plan_shots(multi_rows, len(multi_rows) * 4.5, multi, D / "assets", cfg_render,
+                           "multi-product-coverage", facts={"cinematic": False})
+for product_id in ("1", "2"):
+    expected = {e["id"] for e in multi if e["product"] == product_id}
+    used = {shot.asset["id"] for shot in multi_shots if shot.asset["product"] == product_id}
+    assert expected.issubset(used), f"product {product_id} photos omitted: {expected - used}"
+print("  comparison/list planner covers every product's own photo set: OK")
 print("  few files; pins; select_all; select: false; auto budgets: OK")
 shutil.rmtree(D, ignore_errors=True)
 print("OK - selection: all eligible image coverage, quality screening, saved choice, usage memory, clip moments")
