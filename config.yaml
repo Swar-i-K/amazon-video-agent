@@ -73,7 +73,7 @@ templates:
     caption: {style: pill}
     grade: {contrast: 1.08, brightness: -3, saturation: 1.02, tint: [0, 0, 0], vignette: 0.10, grain: 0.0}
     letterbox: 0.0
-    transition: {kind: fade, seconds: 0.35}
+    transition: {kind: diagonal_wipe, seconds: 0.48}
     backdrop: studio
     badge: solid
     endcard: {bg: [8, 10, 14, 245], text: [255, 255, 255]}
