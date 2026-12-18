@@ -15,7 +15,7 @@ on:
         description: "auto = by video type (review ~5 min, comparison/list ~7.5 min, always under 9) | short = 1.5-4.8 min"
         type: choice
         default: auto
-        options: [auto, short]
+        options: [auto, short, shorts]
       template:
         description: "Visual template (render/all): for List videos, one = Neon Purple, two = Black & Champagne; three/four unchanged. best remains unchanged."
         type: choice
@@ -55,6 +55,10 @@ on:
       preview_seconds:
         description: "Render only the first N seconds as a quick preview (0 = full video)"
         default: "0"
+      shorts_format:
+        description: "Render vertical 9:16 Shorts (1080x1920), disable long-form outro, and show affiliate disclosure on-screen"
+        type: boolean
+        default: false
       force:
         description: "Overwrite an existing script.md / ignore the daily limit"
         type: boolean
@@ -80,6 +84,7 @@ jobs:
       VOICE: ${{ inputs.voice }}
       ANGLE: ${{ inputs.angle }}
       PREVIEW: ${{ inputs.preview_seconds }}
+      SHORTS_FORMAT: ${{ inputs.shorts_format }}
       FORCE: ${{ inputs.force }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
