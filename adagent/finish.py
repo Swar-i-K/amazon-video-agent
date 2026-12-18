@@ -34,7 +34,6 @@ def mux(video: Path, voice_wav: Path, out: Path, total: float, music: Path | Non
 
 
 def write_description(project: Project, cfg: dict, script: dict, tl: Timeline, voice_info: dict, path: Path) -> None:
-    (path.parent / "pinned_comment.txt").write_text(f"{d['on_screen']} {links_line}" + (" URLs in Shorts comments are not clickable; use the channel profile link." if shorts_mode else "") + "\n", encoding="utf-8")
     f, d = project.facts, cfg["disclosure"]
     title = script.get("title") or f["product_name"]
     disc = d.get("description_line") or (d["on_screen"] + " This description and video contain affiliate links.")
