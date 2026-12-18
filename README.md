@@ -146,7 +146,7 @@ asset checks, fallback models, paid-voice guards (Inworld budget and ledger, Ope
 
 The Make video workflow also accepts `length: shorts` and `shorts_format: true` for a vertical 9:16 render (1080×1920). Its Shorts length window is 15–57 seconds; the connected `youtube-affiliate-agent` targets approximately 35–55 seconds.
 
-For an orchestrated Shorts run, the workflow can use `shorts_script: true`. It copies `projects/<PROJECT>/shorts_script.md` to the renderer's working `script.md` only for that run. The committed long-form `script.md` is not overwritten.
+For an orchestrated Shorts run, the workflow can use `shorts_script: true`. It copies the exact `shorts_script_path` input (a unique file under `shorts_scripts/`) to the renderer's working `script.md` only for that run. The committed long-form `script.md` is not overwritten.
 
 Shorts output includes:
 - Vertical MP4 with burned-in captions.
