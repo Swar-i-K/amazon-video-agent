@@ -168,7 +168,7 @@ jobs:
         run: |
           SOURCE="$SHORTS_SCRIPT_PATH"
           if [ -z "$SOURCE" ]; then SOURCE="projects/$ASIN/shorts_script.md"; fi
-          if [[ "$SOURCE" != "projects/$ASIN/shorts_script.md" && ! "$SOURCE" =~ ^shorts_scripts/[A-Za-z0-9._-]+\\.md$ ]]; then
+          if [[ "$SOURCE" != "projects/$ASIN/shorts_script.md" && ! "$SOURCE" =~ ^shorts_scripts/[A-Za-z0-9._-]+\.md$ ]]; then
             echo "::error::Shorts script path must be under shorts_scripts/"
             exit 1
           fi
