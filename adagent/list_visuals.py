@@ -309,9 +309,9 @@ class BroadcastHUD:
         if now is None:
             d.text((int(W*.145),y0+int(H*.095)),"PRICE NOT VERIFIED",font=self._f(int(H*.027)),fill=self.YELLOW)
         else:
-            d.text((int(W*.145),y0+int(H*.092)),f"NOW  \${now:,.2f}",font=self._f(int(H*.043)),fill=self.YELLOW)
+            d.text((int(W*.145),y0+int(H*.092)),f"NOW  ${now:,.2f}",font=self._f(int(H*.043)),fill=self.YELLOW)
             if was is not None and was>now:
-                d.text((int(W*.31),y0+int(H*.092)),f"WAS  \${was:,.2f}",font=self._f(int(H*.024)),fill=(190,196,205,255))
+                d.text((int(W*.31),y0+int(H*.092)),f"WAS  ${was:,.2f}",font=self._f(int(H*.024)),fill=(190,196,205,255))
             if pct is not None and pct>0:
                 d.rounded_rectangle((int(W*.46),y0+int(H*.055),int(W*.55),y0+int(H*.105)),12,fill=self.RED)
                 d.text((int(W*.505),y0+int(H*.08)),f"{pct:.0f}% OFF",font=self._f(int(H*.021)),fill=self.WHITE,anchor="mm")
@@ -339,7 +339,7 @@ class BroadcastHUD:
         yy=y0+int(H*.14)
         for i,label in enumerate(self.labels):
             now,_,_=self._price(i)
-            price=f"\${now:,.2f}" if now is not None else "PRICE UNVERIFIED"
+            price=f"${now:,.2f}" if now is not None else "PRICE UNVERIFIED"
             d.text((x0+int(W*.025),yy),f"{i+1}. {str(label)[:22]}  {price}",
                    font=self._f(int(H*.020),False),fill=(25,27,30,255))
             yy+=int(H*.075)
