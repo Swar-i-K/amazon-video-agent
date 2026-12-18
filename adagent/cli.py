@@ -48,6 +48,7 @@ def _prep(args, need_vision=True):
     import os
     if os.environ.get("SHORTS_FORMAT", "").lower() in ("1", "true", "yes"):
         cfg["video"]["width"], cfg["video"]["height"] = 1080, 1920
+        cfg["cta"]["intro"] = False
         cfg["cta"]["outro"] = False
         cfg["disclosure"]["mode"] = "on_screen"
     for k in ("width", "height", "fps", "crf"):
