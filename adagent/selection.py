@@ -185,7 +185,10 @@ def choose(files: dict[str, dict], cfg: dict, n_img: int, n_clip: int, uses: Cou
             else:
                 kept.append(n)
         have = [c for c in chosen if pool[c]["kind"] == kind]
-        room = max(0, budget - len(have))
+        # Every quality-approved, non-duplicate product photo is retained. Image
+        # coverage is not capped by the per-video budget; that budget still applies
+        # to clips, where long footage can cover many shots.
+        room = len(kept) if kind == "image" else max(0, budget - len(have))
         picked: list[str] = []
 
         def base(n: str) -> float:
