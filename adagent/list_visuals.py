@@ -232,3 +232,130 @@ class ListShowcase:
         fade = min(1.0, max(0.0,(t-start)/0.35), max(0.0,(end-t)/0.35))
         alpha = (rgba[:,:,3:4].astype(np.float32)/255.0)*fade
         frame[:] = np.clip(frame.astype(np.float32)*(1-alpha)+rgba[:,:,:3][:,:,::-1].astype(np.float32)*alpha,0,255).astype(np.uint8)
+
+
+class BroadcastHUD:
+    """Broadcast-style persistent HUD for ranked list videos using template four."""
+    RED = (239, 48, 67, 255)
+    YELLOW = (255, 218, 0, 255)
+    BLUE = (34, 145, 255, 255)
+    WHITE = (250, 252, 255, 255)
+    DARK = (8, 11, 16, 238)
+
+    def __init__(self, rows, total, products, labels, rank_labels, best_for, cfg):
+        self.W, self.H = int(cfg["video"]["width"]), int(cfg["video"]["height"])
+        self.products, self.labels = products, labels
+        self.rank_labels, self.best_for = rank_labels or [], best_for or []
+        self.total = float(total)
+        self.spans, seen = [], set()
+        for row in rows:
+            raw = str(row.seg.get("product", "all"))
+            if raw.isdigit() and 1 <= int(raw) <= len(labels) and raw not in seen:
+                seen.add(raw)
+                self.spans.append((int(raw)-1, float(row.start),
+                                   max(float(row.start)+2.5, float(row.start+row.dur+row.pad*.6))))
+        self.recap_start = max(0.0, self.total-min(8.0, max(5.0, self.total*.10)))
+        self.ticker = "     •     ".join(f"#{i+1} {str(v).upper()}" for i,v in enumerate(labels))
+        self.fonts = {}
+
+    def _f(self, size, bold=True):
+        key=(size,bold)
+        if key not in self.fonts: self.fonts[key]=_font(size,bold)
+        return self.fonts[key]
+
+    def _price(self, idx):
+        facts=self.products[idx].facts if idx < len(self.products) else {}
+        def num(*keys):
+            for key in keys:
+                value=facts.get(key)
+                try:
+                    if value is not None and str(value).strip().lower() not in ("","not verified","n/a","unknown"):
+                        return float(str(value).replace("$","").replace(",","").strip())
+                except (TypeError,ValueError): pass
+            return None
+        now=num("current_price","price")
+        was=num("list_price","original_price","was_price")
+        pct=num("discount_percent","discount")
+        if pct is None and now is not None and was is not None and was>now>0:
+            pct=round((was-now)/was*100)
+        return now,was,pct
+
+    def _draw(self, idx, t):
+        W,H=self.W,self.H
+        im=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+        facts=self.products[idx].facts if idx<len(self.products) else {}
+        title=str(facts.get("short_name") or self.labels[idx])[:58]
+        now,was,pct=self._price(idx)
+        verdict=str((self.rank_labels[idx] if idx<len(self.rank_labels) else "") or
+                    (self.best_for[idx] if idx<len(self.best_for) else "") or "SEE PRODUCT DETAILS").upper()[:30]
+        # Persistent top broadcast rail and active rank stepper.
+        d.rectangle((0,0,W,int(H*.078)),fill=self.DARK)
+        d.rounded_rectangle((int(W*.025),int(H*.016),int(W*.105),int(H*.063)),16,fill=self.RED)
+        d.text((int(W*.065),int(H*.039)),"● LIVE",font=self._f(int(H*.025)),fill=self.WHITE,anchor="mm")
+        d.rounded_rectangle((int(W*.12),int(H*.014),int(W*.69),int(H*.064)),16,fill=(29,35,44,245))
+        d.text((int(W*.14),int(H*.039)),title,font=self._f(int(H*.025)),fill=self.WHITE,anchor="lm")
+        for rank in range(1,min(5,len(self.labels))+1):
+            xx=int(W*.73)+(rank-1)*int(W*.047); active=rank==idx+1
+            d.rounded_rectangle((xx,int(H*.018),xx+int(W*.039),int(H*.061)),10,
+                                fill=self.YELLOW if active else (53,61,72,255))
+            d.text((xx+int(W*.0195),int(H*.039)),str(rank),font=self._f(int(H*.025)),
+                   fill=(10,12,16,255) if active else self.WHITE,anchor="mm")
+        # Floating lower-third with rank, title, verified price fields and verdict.
+        y0,y1=int(H*.72),int(H*.91)
+        d.rounded_rectangle((int(W*.025),y0,int(W*.975),y1),22,fill=(8,11,16,246),outline=(75,88,105,255),width=2)
+        d.rounded_rectangle((int(W*.04),y0+int(H*.025),int(W*.12),y0+int(H*.105)),14,fill=self.RED)
+        d.text((int(W*.08),y0+int(H*.065)),f"#{idx+1}",font=self._f(int(H*.055)),fill=self.WHITE,anchor="mm")
+        d.text((int(W*.145),y0+int(H*.028)),title[:52],font=self._f(int(H*.032)),fill=self.WHITE)
+        if now is None:
+            d.text((int(W*.145),y0+int(H*.095)),"PRICE NOT VERIFIED",font=self._f(int(H*.027)),fill=self.YELLOW)
+        else:
+            d.text((int(W*.145),y0+int(H*.092)),f"NOW  \${now:,.2f}",font=self._f(int(H*.043)),fill=self.YELLOW)
+            if was is not None and was>now:
+                d.text((int(W*.31),y0+int(H*.092)),f"WAS  \${was:,.2f}",font=self._f(int(H*.024)),fill=(190,196,205,255))
+            if pct is not None and pct>0:
+                d.rounded_rectangle((int(W*.46),y0+int(H*.055),int(W*.55),y0+int(H*.105)),12,fill=self.RED)
+                d.text((int(W*.505),y0+int(H*.08)),f"{pct:.0f}% OFF",font=self._f(int(H*.021)),fill=self.WHITE,anchor="mm")
+        d.rounded_rectangle((int(W*.70),y0+int(H*.055),int(W*.95),y0+int(H*.125)),18,fill=self.BLUE)
+        d.text((int(W*.825),y0+int(H*.09)),verdict,font=self._f(int(H*.021)),fill=self.WHITE,anchor="mm")
+        # Continuous product ticker along the bottom edge.
+        tf=self._f(int(H*.021)); ticker=self.ticker+"     •     "+self.ticker
+        tw=max(1,int(d.textlength(ticker,font=tf))); off=int((t*W*.12)%tw)
+        d.rectangle((0,int(H*.925),W,H),fill=(0,0,0,255))
+        d.rectangle((0,int(H*.925),int(W*.13),H),fill=self.RED)
+        d.text((int(W*.065),int(H*.963)),"LIVE DEALS",font=self._f(int(H*.021)),fill=self.WHITE,anchor="mm")
+        d.text((int(W*.145)-off,int(H*.944)),ticker,font=tf,fill=self.YELLOW)
+        d.text((int(W*.145)-off+tw,int(H*.944)),ticker,font=tf,fill=self.YELLOW)
+        return im
+
+    def _receipt(self, frame):
+        W,H=self.W,self.H
+        blurred=cv2.GaussianBlur(frame,(0,0),24)
+        frame[:]=(blurred.astype(np.float32)*.20).astype(np.uint8)
+        im=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+        x0,y0,x1,y1=int(W*.29),int(H*.08),int(W*.71),int(H*.88)
+        d.rectangle((x0,y0,x1,y1),fill=(247,246,239,255))
+        d.text((x0+int(W*.035),y0+int(H*.035)),"THE RECEIPT",font=self._f(int(H*.043)),fill=(20,22,26,255))
+        d.line((x0+int(W*.025),y0+int(H*.105),x1-int(W*.025),y0+int(H*.105)),fill=(20,22,26,255),width=2)
+        yy=y0+int(H*.14)
+        for i,label in enumerate(self.labels):
+            now,_,_=self._price(i)
+            price=f"\${now:,.2f}" if now is not None else "PRICE UNVERIFIED"
+            d.text((x0+int(W*.025),yy),f"{i+1}. {str(label)[:22]}  {price}",
+                   font=self._f(int(H*.020),False),fill=(25,27,30,255))
+            yy+=int(H*.075)
+        d.line((x0+int(W*.025),yy,x1-int(W*.025),yy),fill=(20,22,26,255),width=2)
+        d.text((x0+int(W*.025),yy+int(H*.025)),"VERIFY CURRENT LISTING BEFORE BUYING",
+               font=self._f(int(H*.019)),fill=(195,35,66,255))
+        d.rounded_rectangle((int(W*.33),int(H*.80),int(W*.67),int(H*.865)),18,fill=self.BLUE)
+        d.text((int(W*.50),int(H*.833)),"WHICH ONE WOULD YOU CHOOSE?",font=self._f(int(H*.021)),
+               fill=self.WHITE,anchor="mm")
+        rgba=np.asarray(im); a=rgba[:,:,3:4].astype(np.float32)/255.0
+        frame[:]=np.clip(frame.astype(np.float32)*(1-a)+rgba[:,:,:3][:,:,::-1].astype(np.float32)*a,0,255).astype(np.uint8)
+
+    def apply(self, frame: np.ndarray, t: float) -> None:
+        if t>=self.recap_start:
+            self._receipt(frame); return
+        active=next((s for s in self.spans if s[1]<=t<=s[2]),None)
+        idx=active[0] if active else 0
+        rgba=np.asarray(self._draw(idx,t)); a=rgba[:,:,3:4].astype(np.float32)/255.0
+        frame[:]=np.clip(frame.astype(np.float32)*(1-a)+rgba[:,:,:3][:,:,::-1].astype(np.float32)*a,0,255).astype(np.uint8)
