@@ -76,7 +76,7 @@ def test_shorts_thumbnail_is_portrait(monkeypatch):
         single = _product(root, "S2", (235, 235, 235))
         result = thumb.generate_thumbnail(single, CFG, {"title": "A Better Product for Everyday Use"}, [_entries()], root / "none.mp4")
         with Image.open(result) as im:
-            assert im.size == (1080, 1920) and im.format == "PNG"
+            assert im.size == (2160, 3840) and im.format == "PNG"
     monkeypatch.delenv("SHORTS_FORMAT", raising=False)
     importlib.reload(thumb)
 
