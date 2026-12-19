@@ -1,4 +1,4 @@
-"""Offline test of all six visual templates.   python tests/make_fixture.py && python tests/test_templates_offline.py"""
+"""Offline test of the six visual templates.   python tests/make_fixture.py && python tests/test_templates_offline.py"""
 import copy
 import subprocess
 import sys
@@ -65,7 +65,7 @@ for key in template_keys(cfg):
         orig = noise[g.y + 6:g.y + g.h - 6, g.x + 6:g.x + 26]
         assert pad.std() < orig.std() * 0.5, "glass panel blurs what is behind it"
     assert c["video"]["crossfade"] == tpl["transition"]["seconds"], "template sets the cross-fade length"
-print("  grade, letterbox, grain, transitions, 6 template styles: OK")
+print("  grade, letterbox, grain, transitions, 5 caption styles: OK")
 
 # ---- preview sheet + a real mini render under every template
 p = load_project("TEST000001")
@@ -85,4 +85,4 @@ for key in template_keys(cfg):
                                capture_output=True, text=True).stdout)
     assert 9.5 <= dur <= 10.5, (key, dur)
     mp4.unlink()
-print("OK - templates: grade/letterbox/grain, transitions, 6 template styles incl. real glass blur, preview sheet, real render under each template")
+print("OK - templates: grade/letterbox/grain, 3 transitions, 5 caption styles incl. real glass blur, preview sheet, real render under each template")
