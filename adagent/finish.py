@@ -66,7 +66,7 @@ def write_description(project: Project, cfg: dict, script: dict, tl: Timeline, v
     import os
     shorts_mode = os.environ.get("SHORTS_FORMAT", "").lower() in ("1", "true", "yes")
     if shorts_mode:
-        L += ["Shorts note: URLs in Shorts descriptions and comments are not clickable. Use a clickable channel-profile link or attach a related long-form video.", ""]
+        L += ["Shorts note: Check the pinned comment for the product link(s).", ""]
     ch = chapters(tl, project.compare["labels"] if project.compare else None)
     if ch:
         L += ["Chapters"] + [f"{fmt_ts(t)} {name}" for t, name in ch] + [""]
@@ -74,7 +74,7 @@ def write_description(project: Project, cfg: dict, script: dict, tl: Timeline, v
         L += ["Tags: " + ", ".join(script["tags"])]
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
     (path.parent / "title.txt").write_text(title + "\n", encoding="utf-8")
-    (path.parent / "pinned_comment.txt").write_text(f"{d['on_screen']} {links_line}" + (" Shorts URLs are not clickable; visit the channel profile link." if shorts_mode else "") + "\n", encoding="utf-8")
+    (path.parent / "pinned_comment.txt").write_text(f"{d['on_screen']} {links_line}" + (" Check the pinned comment for the product link(s)." if shorts_mode else "") + "\n", encoding="utf-8")
 
 
 def write_captions(tl: Timeline, path: Path) -> None:
