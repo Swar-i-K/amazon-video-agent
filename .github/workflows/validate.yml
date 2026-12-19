@@ -56,4 +56,4 @@ jobs:
         run: python -m compileall -q adagent
 
       - name: Run offline tests
-        run: pytest -q tests/test_thumbnail_offline.py tests/test_disclosure_modes.py
+        run: pytest -q tests/test_thumbnail_offline.py tests/test_disclosure_modes.py tests/test_shorts_outputs.py
