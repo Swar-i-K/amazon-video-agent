@@ -42,6 +42,13 @@ jobs:
           python tests/make_compare_fixture.py
           python tests/make_list_fixture.py
 
+      - name: Validate GitHub Actions workflow YAML
+        run: |
+          import yaml
+          for path in (".github/workflows/make-video.yml", ".github/workflows/validate.yml"):
+              data = yaml.safe_load(open(path, encoding="utf-8"))
+              assert isinstance(data, dict) and "jobs" in data, path
+
       - name: Compile Python modules
         run: python -m compileall -q adagent
 
