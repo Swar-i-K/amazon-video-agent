@@ -18,6 +18,7 @@ jobs:
             tests
             .github/workflows/make-video.yml
             .github/workflows/clean-artifacts.yml
+            .github/workflows/validate.yml
             config.yaml
             requirements.txt
           sparse-checkout-cone-mode: true
