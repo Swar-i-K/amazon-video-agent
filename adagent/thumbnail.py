@@ -6,7 +6,7 @@ import re
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
-SIZE = (1080, 1920) if __import__("os").environ.get("SHORTS_FORMAT", "").lower() in ("1", "true", "yes") else (1280, 720)
+SIZE = (2160, 3840) if __import__("os").environ.get("SHORTS_FORMAT", "").lower() in ("1", "true", "yes") else (1280, 720)
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 
 
@@ -106,7 +106,7 @@ def _rounded_photo(canvas: Image.Image, path: Path, rect: tuple[int, int, int, i
     cd = ImageDraw.Draw(card)
     if label:
         cd.rounded_rectangle((12, h - 62, w - 12, h - 12), radius=16, fill=(18, 22, 32, 245))
-        f = _font(22)
+        f = _font(44)
         txt = label[:24]
         while cd.textbbox((0, 0), txt, font=f)[2] > w - 42 and len(txt) > 8:
             txt = txt[:-2].rstrip() + "…"
@@ -150,38 +150,38 @@ def generate_thumbnail(project, cfg: dict, script: dict, entries: list[dict], vi
     if not sources:
         raise RuntimeError("No usable product photo or video frame was available for the thumbnail.")
 
-    if SIZE == (1080, 1920):
+    if SIZE == (2160, 3840):
         canvas = Image.new("RGBA", SIZE, (13, 17, 27, 255))
         draw = ImageDraw.Draw(canvas)
         accent = cfg.get("templates", {}).get(cfg.get("video", {}).get("template", "best"), {}).get("accent")
         if not isinstance(accent, (list, tuple)) or len(accent) < 3:
             accent = cfg.get("video", {}).get("accent_color", [255, 176, 0])
         accent = tuple(max(0, min(255, int(v))) for v in accent[:3])
-        draw.rounded_rectangle((72, 100, 88, 390), radius=8, fill=accent)
-        draw.rounded_rectangle((120, 110, 620, 174), radius=26, fill=(*accent, 255))
-        draw.text((148, 126), "QUICK PRODUCT LOOK", font=_font(25), fill=(14, 17, 25))
+        draw.rounded_rectangle((144, 200, 176, 780), radius=8, fill=accent)
+        draw.rounded_rectangle((240, 220, 1240, 348), radius=26, fill=(*accent, 255))
+        draw.text((296, 252), "QUICK PRODUCT LOOK", font=_font(50), fill=(14, 17, 25))
         title = re.sub(r"\s+", " ", str(script.get("title") or project.facts.get("product_name") or project.asin).strip())
-        font = _font(76)
-        lines = _wrap(draw, title, font, 840, 4)
-        while len(lines) > 3 and font.size > 48:
-            font = _font(font.size - 4)
+        font = _font(152)
+        lines = _wrap(draw, title, font, 1680, 4)
+        while len(lines) > 3 and font.size > 96:
+            font = _font(font.size - 8)
             lines = _wrap(draw, title, font, 840, 4)
-        y = 260
+        y = 520
         for line in lines:
-            draw.text((120, y), line, font=font, fill=(255, 255, 255), stroke_width=1, stroke_fill=(0, 0, 0))
-            y += font.size + 24
+            draw.text((240, y), line, font=font, fill=(255, 255, 255), stroke_width=1, stroke_fill=(0, 0, 0))
+            y += font.size + 48
         subline = str(project.facts.get("category") or "A practical product look").strip().upper()[:48]
-        draw.text((124, y + 30), subline, font=_font(26), fill=(190, 202, 218))
+        draw.text((248, y + 60), subline, font=_font(52), fill=(190, 202, 218))
         if len(sources) == 1:
-            _rounded_photo(canvas, sources[0][1], (115, 820, 850, 900))
+            _rounded_photo(canvas, sources[0][1], (230, 1640, 1700, 1800))
         else:
             count = min(3, len(sources))
-            card_w, gap = 260, 35
-            start_x = (1080 - (count * card_w + (count - 1) * gap)) // 2
+            card_w, gap = 520, 70
+            start_x = (2160 - (count * card_w + (count - 1) * gap)) // 2
             for i, (label, path) in enumerate(sources[:count]):
-                _rounded_photo(canvas, path, (start_x + i * (card_w + gap), 900, card_w, 780), label=label)
+                _rounded_photo(canvas, path, (start_x + i * (card_w + gap), 1800, card_w, 1560), label=label)
         draw = ImageDraw.Draw(canvas)
-        draw.text((120, 1810), "SUMMER SECTION", font=_font(22), fill=(143, 157, 178))
+        draw.text((240, 3620), "SUMMER SECTION", font=_font(22), fill=(143, 157, 178))
         canvas.convert("RGB").save(out, format="PNG", optimize=True)
         (project.out_dir / "_thumbnail_frame.jpg").unlink(missing_ok=True)
         return out
