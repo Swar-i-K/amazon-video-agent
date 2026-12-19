@@ -188,7 +188,7 @@ def run_render(args, cfg, project, entries, warns, script):
     est = S.estimate_minutes(segs, cfg)
     lo, hi = cfg["length"]["min_minutes"], cfg["length"]["max_minutes"]
     log(f"Estimated length {est:.1f} min (allowed {lo}-{hi}).")
-    if not args.no_length_check and not (lo + 0.1 <= est <= hi - 0.1):
+    if not args.no_length_check and not (lo <= est <= hi):
         if est < lo:
             more = int((lo + 0.2 - est) * 60 * cfg["length"]["wpm"] / 60)
             raise SystemExit(f"Script is only ~{est:.1f} min (minimum {lo:.0f}). Add about {more} more words "
