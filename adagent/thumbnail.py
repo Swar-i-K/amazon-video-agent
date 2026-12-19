@@ -165,7 +165,7 @@ def generate_thumbnail(project, cfg: dict, script: dict, entries: list[dict], vi
         lines = _wrap(draw, title, font, 1680, 4)
         while len(lines) > 3 and font.size > 96:
             font = _font(font.size - 8)
-            lines = _wrap(draw, title, font, 840, 4)
+            lines = _wrap(draw, title, font, 1680, 4)
         y = 520
         for line in lines:
             draw.text((240, y), line, font=font, fill=(255, 255, 255), stroke_width=1, stroke_fill=(0, 0, 0))
@@ -181,7 +181,7 @@ def generate_thumbnail(project, cfg: dict, script: dict, entries: list[dict], vi
             for i, (label, path) in enumerate(sources[:count]):
                 _rounded_photo(canvas, path, (start_x + i * (card_w + gap), 1800, card_w, 1560), label=label)
         draw = ImageDraw.Draw(canvas)
-        draw.text((240, 3620), "SUMMER SECTION", font=_font(22), fill=(143, 157, 178))
+        draw.text((240, 3620), "SUMMER SECTION", font=_font(44), fill=(143, 157, 178))
         canvas.convert("RGB").save(out, format="PNG", optimize=True)
         (project.out_dir / "_thumbnail_frame.jpg").unlink(missing_ok=True)
         return out
