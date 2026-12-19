@@ -40,6 +40,10 @@ def choose_length(cfg: dict, project, choice) -> str:
         raise SystemExit(f"Unknown length '{choice}'. Options: auto, short, shorts")
     if presets.get(key):
         cfg["length"].update(presets[key])
+    # List Shorts have a stricter creator requirement than YouTube's platform limit:
+    # keep the complete 3-10 product sequence, pauses and end card inside 30 seconds.
+    if key == "shorts" and project.compare and project.compare["kind"] == "list":
+        cfg["length"].update({"min_minutes": 0.05, "max_minutes": 0.49, "target_minutes": 0.42})
     return key
 
 
