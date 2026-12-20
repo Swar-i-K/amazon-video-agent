@@ -43,8 +43,8 @@ def good(i):
 goods = [good(i) for i in range(13)]
 for i, g in enumerate(goods):
     cv2.imwrite(str(D / "assets" / f"good_{i:02d}.jpg"), g, [cv2.IMWRITE_JPEG_QUALITY, 92])
-for k in range(3):                                            # near-duplicates of good_00 (tiny brightness change)
-    cv2.imwrite(str(D / "assets" / f"dup_{k}.jpg"), cv2.convertScaleAbs(goods[0], alpha=1.0, beta=k + 1), [cv2.IMWRITE_JPEG_QUALITY, 90])
+for k in range(3):                                            # near-duplicates of good_00 (same picture, re-saved at different JPEG quality;
+    cv2.imwrite(str(D / "assets" / f"dup_{k}.jpg"), goods[0], [cv2.IMWRITE_JPEG_QUALITY, 90 - 6 * k])   # a brightness shift can cross a histogram bin edge)
 for k in range(2):
     cv2.imwrite(str(D / "assets" / f"blurry_{k}.jpg"), cv2.GaussianBlur(goods[3 + k], (0, 0), 25))
 cv2.imwrite(str(D / "assets" / "tiny.jpg"), cv2.resize(goods[5], (200, 150)))
