@@ -138,6 +138,8 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
         from . import selection as SEL
         scan = prescan.scan_all(project, files, cfg)
         names = {p.name for p in files}
+        low = {n.lower(): n for n in names}
+        pins = {low[str(x).lower()] for x in (project.facts.get("assets_pin") or []) if str(x).lower() in low}   # needed by both branches below
         uses, starts = SEL.uses_of(project.dir)
         saved = None if (reselect or store is None) else store.get(key)
         if saved and set(saved) <= names:
@@ -158,8 +160,6 @@ def build_index(project: Project, cfg: dict, vision: bool = True, *, select: boo
         else:
             if saved:
                 log("  the saved footage pick names files that no longer exist: picking again")
-            low = {n.lower(): n for n in names}
-            pins = {low[str(x).lower()] for x in (project.facts.get("assets_pin") or []) if str(x).lower() in low}
             n_img, n_clip = budget or SEL.budgets(cfg, None)
             picked, skipped = SEL.choose(scan, cfg, n_img, n_clip, uses, pins, allow)
             chosen = set(picked)
