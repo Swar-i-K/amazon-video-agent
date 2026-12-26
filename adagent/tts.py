@@ -160,6 +160,8 @@ def _synth_openai(cfg, v, text, out: Path, prev: str, nxt: str):
         raise SystemExit("OPENAI_API_KEY is not set.")
 
     settings = cfg["voice"].get("openai", {})
+    last_status = None
+    last_body = ""
     for attempt in range(5):
         response = requests.post(
             "https://api.openai.com/v1/audio/speech",
@@ -181,11 +183,24 @@ def _synth_openai(cfg, v, text, out: Path, prev: str, nxt: str):
             raise RuntimeError("OpenAI TTS returned audio that FFmpeg could not decode.")
 
         if response.status_code in (429, 500, 502, 503, 504):
-            time.sleep(3 + attempt * 4)
+            last_status = response.status_code
+            last_body = (response.text or "")[:400]
+            retry_after = (getattr(response, "headers", {}) or {}).get("Retry-After")
+            try:
+                delay = max(0.0, float(retry_after)) if retry_after is not None else 3 + attempt * 4
+            except (TypeError, ValueError):
+                delay = 3 + attempt * 4
+            time.sleep(min(delay, 60))
             continue
         raise RuntimeError(f"OpenAI TTS error {response.status_code}: {response.text[:400]}")
 
-    raise RuntimeError("OpenAI TTS kept failing after 5 attempts.")
+    detail = f"Last HTTP status: {last_status}."
+    if last_body:
+        detail += f" Response: {last_body}"
+    raise RuntimeError(
+        "OpenAI TTS kept failing after 5 attempts. "
+        f"{detail} Check the OpenAI API usage limits, billing/quota, and service status."
+    )
 
 
 
