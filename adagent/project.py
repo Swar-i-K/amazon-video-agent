@@ -71,7 +71,7 @@ def normalize_facts(d: dict, asin: str | None = None, defaults: dict | None = No
     out = normalize_keys(d)
     inherited = normalize_keys(defaults or {})
     for key, value in inherited.items():
-        if key not in out and value not in (None, "", [], {}):
+        if out.get(key) in (None, "", [], {}) and value not in (None, "", [], {}):
             out[key] = value
     if not out.get("asin") and asin:
         out["asin"] = asin
