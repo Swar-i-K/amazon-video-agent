@@ -61,6 +61,36 @@ AMAZON_LINK_RE = re.compile(
 )
 
 
+def normalize_facts(d: dict, asin: str | None = None, defaults: dict | None = None) -> dict:
+    """Normalize research-agent and legacy metadata into the video facts contract.
+
+    Existing keys are retained. Aliases only populate canonical fields when absent;
+    list/project metadata fills gaps without overwriting product-specific values.
+    No facts are fabricated.
+    """
+    out = normalize_keys(d)
+    inherited = normalize_keys(defaults or {})
+    for key, value in inherited.items():
+        if key not in out and value not in (None, "", [], {}):
+            out[key] = value
+    if not out.get("asin") and asin:
+        out["asin"] = asin
+    if not out.get("product_name"):
+        out["product_name"] = out.get("name") or out.get("title") or out.get("label")
+    if not out.get("short_name") and out.get("label"):
+        out["short_name"] = out["label"]
+    if not out.get("manufacturer_claims"):
+        listing = out.get("listing_features") or out.get("features")
+        if listing:
+            out["manufacturer_claims"] = listing if isinstance(listing, list) else [listing]
+    if not out.get("specs") and out.get("capacity"):
+        out["specs"] = [f"Capacity: {out['capacity']}"]
+    if not out.get("specs") and out.get("dimensions"):
+        dims = out["dimensions"]
+        out["specs"] = dims if isinstance(dims, list) else [f"Dimensions: {dims}"]
+    return out
+
+
 def normalize_keys(d: dict) -> dict:
     """Accept 'Product Name:' / 'PRODUCT_NAME:' for product_name, and unwrap one wrapper heading such as 'facts:' or 'product:'."""
     def norm(k):
@@ -177,7 +207,7 @@ def _load_compare(asin: str, pdir: Path, cfile: Path) -> "Project":
     entries = []
     for item in raw:
         if isinstance(item, dict):
-            entries.append({"id": str(item.get("id") or item.get("asin") or "").strip().upper(),
+            entries.append({**item, "id": str(item.get("id") or item.get("asin") or "").strip().upper(),
                             "label": str(item.get("label") or "").strip(), "best_for": str(item.get("best_for") or "").strip()})
         else:
             entries.append({"id": str(item).strip().upper(), "label": "", "best_for": ""})
@@ -191,7 +221,7 @@ def _load_compare(asin: str, pdir: Path, cfile: Path) -> "Project":
     for i in ids:
         if i == asin:
             raise SystemExit(f"{cfile.name} cannot list its own folder.")
-        sub = load_project(i)
+        sub = load_project(i, defaults={**{k: conf[k] for k in ('category', 'audience') if conf.get(k)}, **entry})
         if sub.compare:
             raise SystemExit(f"{i} is itself a comparison/list project; list ordinary product folders.")
         subs.append(sub)
@@ -223,7 +253,7 @@ def _load_compare(asin: str, pdir: Path, cfile: Path) -> "Project":
         "best_for": [e["best_for"] for e in entries], "order": order, "criteria": str(conf.get("criteria", "") or "").strip()})
 
 
-def load_project(asin: str, require_facts: bool = True) -> Project:
+def load_project(asin: str, require_facts: bool = True, defaults: dict | None = None) -> Project:
     asin = asin.strip()
     if not ASIN_RE.match(asin):
         raise SystemExit(f"'{asin}' is not a valid project name (3-40 letters, digits, - or _).")
@@ -240,7 +270,7 @@ def load_project(asin: str, require_facts: bool = True) -> Project:
     facts = {}
     fpath = pdir / "facts.yaml"
     if fpath.exists():
-        facts = normalize_keys(read_yaml(fpath))
+        facts = normalize_facts(read_yaml(fpath), asin=asin, defaults=defaults)
         facts["keywords"] = _keywords(facts.get("keywords"))
     elif require_facts:
         raise SystemExit(f"projects/{asin}/facts.yaml is missing.")
@@ -290,15 +320,14 @@ def validate_facts(project: Project) -> tuple[list[str], list[str]]:
     n = fact_count(f)
     if n < 8:
         warnings.append(
-            f"Only {n} facts supplied. A full script needs roughly 12+ real facts; "
-            "with fewer, the writer has to lean on generic filler. Add specs, brand claims and your own hands-on notes."
+            f"Only {n} factual items supplied. This is advisory, not a schema failure; the script will use only supported details and may be shorter. "
+            "Add information only when it is verified—never pad the file to reach a count."
         )
     if len(f.get("keywords") or []) > 30:
         warnings.append("More than 30 keywords: keep the best 10-15, long lists read as keyword stuffing.")
     if not f.get("hands_on_notes"):
         warnings.append(
-            "No hands_on_notes. Without your own observations the video is a listing read-aloud, "
-            "which is exactly what YouTube's 'inauthentic content' policy targets."
+            "No hands_on_notes. Keep narration neutral and listing-based; do not imply personal testing or first-hand experience."
         )
     return errors, warnings
 
