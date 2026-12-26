@@ -218,7 +218,8 @@ def _load_compare(asin: str, pdir: Path, cfile: Path) -> "Project":
     if len(set(ids)) != len(ids) or "" in ids:
         raise SystemExit(f"projects/{asin}/{cfile.name}: a product is listed twice or is empty.")
     subs = []
-    for i in ids:
+    for entry in entries:
+        i = entry["id"]
         if i == asin:
             raise SystemExit(f"{cfile.name} cannot list its own folder.")
         sub = load_project(i, defaults={**{k: conf[k] for k in ('category', 'audience') if conf.get(k)}, **entry})
