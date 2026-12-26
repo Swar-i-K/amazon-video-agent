@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------
 # Copy this whole folder to projects/<ASIN>/ and fill it in.
 # The script writer may ONLY use what is written here. Anything you
-# leave out will simply not be said. More real facts = better video.
+# leave out will simply not be said. Use only verified facts; there is no minimum fact count.
 # ------------------------------------------------------------------
 asin: B0XXXXXXXX                 # must match the folder name
 product_name: "Brand Model Name 20 oz Insulated Bottle"
@@ -20,7 +20,7 @@ keywords:
 affiliate_url: "https://amzn.to/XXXXXXX"
 
 # What the brand/listing SAYS (the video will attribute these: "the brand says ...").
-# Type them yourself in your own words. Do not paste customer reviews, prices or star ratings.
+# Use only verifiable listing claims, in your own words. Do not paste customer reviews, prices or star ratings.
 manufacturer_claims:
   - "Double-wall vacuum insulation"
   - "Lid is leak resistant"
@@ -31,8 +31,8 @@ specs:
   - "Weight: 14 ounces empty"
   - "Fits most standard cup holders"
 
-# YOUR OWN observations from actually handling the product. This is what makes the video
-# yours (and keeps it clear of YouTube's 'inauthentic content' rules). Aim for 6+ lines.
+# YOUR OWN observations from actually handling the product. Leave empty if you have not tested it.
+# Never invent personal experience or add filler to meet a count.
 hands_on_notes:
   - "The lid needs a firm quarter turn to seal; easy with one hand once you know it"
   - "Powder coat feels grippy but shows fingerprints"
