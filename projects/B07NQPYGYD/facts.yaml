@@ -1,0 +1,134 @@
+# ------------------------------------------------------------------
+# Copy this whole folder to projects/<ASIN>/ and fill it in.
+# The script writer may ONLY use what is written here. Anything you
+# leave out will simply not be said. More real facts = better video.
+# ------------------------------------------------------------------
+asin: B07NQPYGYD
+product_name: Ember Temperature Control Smart Mug 2, 10 oz
+brand: Ember
+short_name: Ember Mug 2
+category: Self-heating coffee mugs
+audience:
+  - Coffee and tea drinkers who want app-based temperature control.
+  - People who prefer drinking coffee at a consistent temperature.
+  - Office and desk users who want to keep beverages warm.
+  - Buyers looking for a smart coffee mug gift.
+
+# affiliate URL instructions...
+affiliate_url: https://link.amazon/B0cB4CViT
+
+# manufacturer claims
+manufacturer_claims:
+  - 10 oz smart heated mug with app-based temperature control.
+  - Adjustable temperature range from 120°F to 145°F through the Ember app.
+  - Maintains the selected temperature for up to 90 minutes away from the charging coaster.
+  - Maintains the selected temperature all day while placed on the charging coaster.
+  - Smart LED indicates heating status and when the beverage reaches the selected temperature.
+  - Motion-based auto-sleep and wake functionality.
+  - Stainless-steel body with FDA food-grade ceramic-reinforced coating.
+  - Submersible up to 1 meter in water, with IPX7 water-resistance rating.
+
+# hard specs
+specs:
+  - ASIN: B07NQPYGYD.
+  - Capacity: 10 oz (295 ml).
+  - Temperature range: 120°F–145°F.
+  - Default temperature without app customization: 135°F.
+  - Battery runtime: up to 90 minutes at a 135°F target temperature under manufacturer-stated conditions.
+  - Charging: included charging coaster and power adapter.
+  - Charging time: approximately 2–3 hours for a full charge, according to Ember support.
+  - Features: Bluetooth app control, smart LED, motion-based auto-sleep, and wake functionality.
+  - Material: stainless steel with FDA food-grade ceramic-reinforced coating.
+  - Care: hand wash only; submersible up to 1 meter (IPX7).
+  - Weight: approximately 14.5 oz (410 g).
+  - Dimensions: approximately 4.2 inches high and 4.3 inches wide including handle.
+  - The mug is an electronic device and must never be placed in a microwave.
+
+# notes from handling, but do not falsely claim personal testing
+hands_on_notes:
+  - Based on manufacturer documentation and product listing information; not hands-on tested.
+  - The mug uses an internal heating system to maintain a selected drinking temperature rather than simply insulating the beverage.
+  - Temperature customization between 120°F and 145°F requires the Ember app.
+  - Without app pairing, the mug operates at its default 135°F setting.
+  - The charging coaster allows continued temperature maintenance while the mug is docked.
+  - The advertised 90-minute battery runtime applies under stated conditions and can vary with ambient temperature, beverage starting temperature, and selected temperature.
+  - The mug uses motion sensing to manage sleep and wake behavior.
+  - The LED indicator communicates heating and temperature status.
+  - Hand washing is required despite the IPX7 submersion rating.
+  - The mug is not microwave-safe.
+  - Battery performance should not be presented as guaranteed for every user or drinking situation.
+
+pros:
+  - App-based temperature adjustment from 120°F to 145°F.
+  - Maintains beverage temperature for up to 90 minutes away from the coaster.
+  - Charging coaster supports continued warming while docked.
+  - Default 135°F setting allows use without immediately pairing a phone.
+  - Smart LED provides temperature and heating-status feedback.
+  - Motion-based auto-sleep and wake features.
+  - Stainless-steel construction with ceramic-reinforced coating.
+
+cons:
+  - Battery runtime is limited to up to 90 minutes away from the coaster.
+  - Continued all-day temperature maintenance requires the charging coaster.
+  - Custom temperature adjustment requires the Ember app.
+  - Requires hand washing rather than dishwasher cleaning.
+  - Cannot be used in a microwave.
+  - Temperature and battery performance depend on usage conditions.
+
+not_for:
+  - People who want a long-lasting cordless heated mug without returning it to a charging coaster.
+  - Buyers who prefer dishwasher-safe coffee mugs.
+  - People who want a microwave-safe mug.
+  - Buyers who do not want to use a charging coaster or smartphone app for customized temperature control.
+  - People who need a larger-capacity coffee mug than 10 oz.
+
+# Optional extras
+use_cases:
+  - Keeping coffee warm at a desk or home office.
+  - Maintaining a preferred coffee or tea drinking temperature.
+  - App-controlled beverage temperature adjustment.
+  - A gift for coffee and tea enthusiasts.
+  - Everyday home or office beverage use.
+
+notes: |
+  Research basis:
+  - Official Ember Mug 2 product information and Ember support documentation.
+  - User-supplied Amazon listing details for ASIN B07NQPYGYD.
+
+  User-supplied commercial snapshots:
+  - Price snapshot: $79.99.
+  - Rating snapshot: 4.2/5.
+  - Commission snapshot: 4.50%.
+  - These are time-sensitive snapshots and must not be presented as permanent or independently verified facts.
+
+  SEO keywords:
+  - self heating coffee mug
+  - self heating mug
+  - heated coffee mug
+  - temperature controlled coffee mug
+  - smart coffee mug
+  - electric heated coffee mug
+  - rechargeable heated coffee mug
+  - coffee mug that keeps coffee hot
+  - coffee mug that maintains temperature
+  - battery powered heated coffee mug
+  - portable self heating coffee mug
+  - heated coffee cup with temperature control
+  - Ember mug gift
+  - Nextmug gift
+  - smart mug for coffee lovers
+
+  Keyword usage guidance:
+  - Use "self heating coffee mug" and "Ember Mug 2" as primary product phrases.
+  - Explain that this is a battery-powered temperature-control mug, not a conventional insulated mug.
+  - Use "coffee mug that maintains temperature" to describe its active heating function.
+  - Explain the difference between cordless battery operation and continued warming on the charging coaster.
+  - Use "portable self heating coffee mug" carefully because cordless operation is limited to up to 90 minutes.
+  - Do not imply that the mug works indefinitely without its coaster.
+  - Do not claim dishwasher safety or microwave compatibility.
+  - Do not claim the presenter personally tested this product.
+  - Do not invent customer feedback, sales figures, or performance results.
+  - Nextmug is a comparison keyword only; do not imply this is a Nextmug product.
+
+# angle: A smart temperature-control coffee mug for people who want their coffee or tea maintained at a preferred drinking temperature, emphasizing app customization, 90-minute cordless heating, and all-day warming on the charging coaster.
+# assets_allow: [product_images, manufacturer_images, product_detail_footage]
