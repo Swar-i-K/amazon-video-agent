@@ -234,6 +234,11 @@ def write_review_manifest(session: AmazonBrowserSession, project_dir: Path, *, u
     project_dir = Path(project_dir).resolve()
     if not project_dir.is_dir():
         raise BrowserCheckpointError(f"Product project folder does not exist: {project_dir}")
+    final_asin = validate_amazon_product_url(session.page.url)
+    if final_asin != session.asin:
+        raise BrowserCheckpointError(
+            f"The reviewed page ASIN ({final_asin}) does not match the requested ASIN ({session.asin})."
+        )
     manifest = {
         "schema_version": 1,
         "asin": session.asin,
