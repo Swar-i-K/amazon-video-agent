@@ -100,6 +100,9 @@ def wait_for_manual_verification(
                 "Amazon is blocking or restricting this request. The agent will stop; it will not retry or bypass the restriction."
             )
         if state == "clear":
+            if not announced and time.monotonic() < grace_deadline:
+                page.wait_for_timeout(poll_interval_ms)
+                continue
             if announced:
                 print("Human verification cleared. Resuming the browser workflow.")
             return "clear"
