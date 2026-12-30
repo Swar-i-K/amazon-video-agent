@@ -1,6 +1,8 @@
 """Offline tests for the manual CAPTCHA checkpoint (no browser/network required)."""
+import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -8,6 +10,7 @@ from adagent.browser_checkpoint import (
     BrowserCheckpointError,
     validate_amazon_product_url,
     verification_state,
+    write_review_manifest,
 )
 
 
@@ -90,6 +93,60 @@ def test_wait_resumes_after_user_clears_challenge():
     assert len(notices) == 1 and "Complete the challenge yourself" in notices[0]
 
 
+
+def test_review_manifest_records_only_browser_metadata(tmp_path):
+    session = SimpleNamespace(
+        asin="B07NQPYGYD",
+        requested_url="https://www.amazon.com/dp/B07NQPYGYD",
+        page=SimpleNamespace(url="https://www.amazon.com/dp/B07NQPYGYD"),
+        opened_at="2026-12-31T00:00:00+00:00",
+        events=[
+            {"event": "main_frame_navigation", "url": "https://www.amazon.com/dp/B07NQPYGYD"},
+            {"event": "manual_verification_checkpoint"},
+            {"event": "verification_clear"},
+        ],
+    )
+    target = write_review_manifest(session, tmp_path, user_confirmed=True)
+    data = json.loads(target.read_text(encoding="utf-8"))
+    assert data["asin"] == "B07NQPYGYD"
+    assert data["status"] == "human_review_confirmed"
+    assert data["human_verification_checkpoint"] is True
+    assert data["page_content_extracted"] is False
+    assert data["page_content_saved"] is False
+    assert "html" not in data and "screenshot" not in data and "page_text" not in data
+    assert len(data["activity"]) == 3
+
+
+def test_review_manifest_rejects_redirect_to_different_product(tmp_path):
+    session = SimpleNamespace(
+        asin="B07NQPYGYD",
+        requested_url="https://www.amazon.com/dp/B07NQPYGYD",
+        page=SimpleNamespace(url="https://www.amazon.com/dp/B00G7009LM"),
+        opened_at="2026-12-31T00:00:00+00:00",
+        events=[],
+    )
+    try:
+        write_review_manifest(session, tmp_path, user_confirmed=True)
+        raise AssertionError("A redirected page for a different ASIN must be rejected")
+    except BrowserCheckpointError as exc:
+        assert "does not match" in str(exc)
+
+
+def test_review_manifest_requires_human_confirmation(tmp_path):
+    session = SimpleNamespace(
+        asin="B07NQPYGYD",
+        requested_url="https://www.amazon.com/dp/B07NQPYGYD",
+        page=SimpleNamespace(url="https://www.amazon.com/dp/B07NQPYGYD"),
+        opened_at="2026-12-31T00:00:00+00:00",
+        events=[],
+    )
+    try:
+        write_review_manifest(session, tmp_path, user_confirmed=False)
+        raise AssertionError("Unconfirmed browser review must not be recorded")
+    except BrowserCheckpointError:
+        pass
+
+
 if __name__ == "__main__":
     for test in (
         test_accepts_direct_amazon_product_routes,
@@ -99,6 +156,9 @@ if __name__ == "__main__":
         test_stops_on_access_denied_without_treating_it_as_captcha,
         test_clear_page_continues,
         test_wait_resumes_after_user_clears_challenge,
+        test_review_manifest_records_only_browser_metadata,
+        test_review_manifest_rejects_redirect_to_different_product,
+        test_review_manifest_requires_human_confirmation,
     ):
         test()
     print("Manual browser checkpoint tests: OK")
