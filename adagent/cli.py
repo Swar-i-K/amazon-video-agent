@@ -7,6 +7,7 @@ import shutil
 import sys
 
 from . import assets as A
+from . import browser_checkpoint as BC
 from . import finish as F
 from . import render as R
 from . import scenes as SC
@@ -280,6 +281,17 @@ def cmd_index(args):
     _prep(args)
 
 
+def cmd_browser_check(args):
+    session = BC.open_amazon_product(args.url, timeout_seconds=args.timeout)
+    try:
+        print(f"Amazon product page ready: ASIN {session.asin}")
+        print(f"Current page: {session.page.url}")
+        print("The browser session is open for the next browser-review stage.")
+        input("Press Enter here to close the browser session...")
+    finally:
+        session.close()
+
+
 def cmd_voices(args):
     cfg = load_config()
     for k, v in cfg["voice"]["options"].items():
@@ -326,12 +338,17 @@ def main(argv=None):
     common(sub.add_parser("script", help="write script.md for review"), script=True)
     common(sub.add_parser("render", help="voice + render from script.md"), voice=True, render=True)
     common(sub.add_parser("all", help="script + render in one go"), voice=True, script=True, render=True)
+    browser = sub.add_parser("browser-check", help="open an Amazon product page and pause for manual CAPTCHA completion if needed")
+    browser.add_argument("url", help="direct HTTPS Amazon.com product URL")
+    browser.add_argument("--timeout", type=int, default=600, help="maximum seconds to wait for you to complete a CAPTCHA (default: 600)")
     sub.add_parser("voices", help="list configured voices")
     sub.add_parser("eleven-voices", help="list voices available to your ElevenLabs key")
 
     args = p.parse_args(argv)
     try:
         _dispatch(args)
+    except BC.BrowserCheckpointError as e:
+        raise SystemExit(str(e))
     except DailyLimitError as e:
         raise SystemExit(f"{e}\nWhat you can do: run again tomorrow, set another model in config.yaml (llm.model / llm.vision_model) "
                          "from your Groq account's list, or upgrade the Groq tier. Anything already saved (photo checks, voice lines) is kept.")
@@ -339,7 +356,7 @@ def main(argv=None):
 
 def _dispatch(args):
     {"index": cmd_index, "script": cmd_script, "render": cmd_render, "all": cmd_all, "scenes": cmd_scenes, "preview": cmd_preview,
-     "voices": cmd_voices, "eleven-voices": cmd_eleven_voices}[args.cmd](args)
+     "browser-check": cmd_browser_check, "voices": cmd_voices, "eleven-voices": cmd_eleven_voices}[args.cmd](args)
 
 
 if __name__ == "__main__":

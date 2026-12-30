@@ -155,3 +155,35 @@ Shorts output includes:
 - `description.txt`, `title.txt`, `pinned_comment.txt`, and `REVIEW_CHECKLIST.md`.
 
 In Shorts mode the long-form subscribe intro/outro is disabled, the affiliate disclosure is shown on-screen, and the end card directs viewers to the channel profile for product links. URLs in Shorts descriptions and comments are not clickable.
+
+
+## Manual CAPTCHA checkpoint (local browser)
+
+The browser checkpoint is a **local, visible Chromium session**. It is not run inside
+the standard GitHub Actions video workflow, because GitHub-hosted runners do not
+provide an interactive browser window for you to solve a challenge.
+
+Install the optional browser dependency and Chromium once:
+
+```bash
+pip install -r requirements-browser.txt
+python -m playwright install chromium
+```
+
+Then open a direct Amazon.com product page:
+
+```bash
+python -m adagent browser-check "https://www.amazon.com/dp/ASIN"
+```
+
+- If no human-verification challenge appears, the command reports that the page is ready.
+- If a CAPTCHA / Robot Check appears, the visible browser remains open and the command
+  waits. Complete the challenge yourself; once the challenge disappears, the command
+  automatically resumes and reports the page as ready.
+- If Amazon shows an access-denied or other blocking page, the command stops. It does
+  not retry, solve, or bypass the restriction.
+- Press Enter in the terminal to close the browser session.
+
+This is the reusable browser-session foundation for the later screen-recording and
+narration controller. The browser checkpoint does not yet extract product facts
+or create a video. Existing video-generation modes are unchanged.
