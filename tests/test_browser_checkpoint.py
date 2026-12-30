@@ -117,6 +117,21 @@ def test_review_manifest_records_only_browser_metadata(tmp_path):
     assert len(data["activity"]) == 3
 
 
+def test_review_manifest_rejects_redirect_to_different_product(tmp_path):
+    session = SimpleNamespace(
+        asin="B07NQPYGYD",
+        requested_url="https://www.amazon.com/dp/B07NQPYGYD",
+        page=SimpleNamespace(url="https://www.amazon.com/dp/B00G7009LM"),
+        opened_at="2026-12-31T00:00:00+00:00",
+        events=[],
+    )
+    try:
+        write_review_manifest(session, tmp_path, user_confirmed=True)
+        raise AssertionError("A redirected page for a different ASIN must be rejected")
+    except BrowserCheckpointError as exc:
+        assert "does not match" in str(exc)
+
+
 def test_review_manifest_requires_human_confirmation(tmp_path):
     session = SimpleNamespace(
         asin="B07NQPYGYD",
@@ -142,6 +157,7 @@ if __name__ == "__main__":
         test_clear_page_continues,
         test_wait_resumes_after_user_clears_challenge,
         test_review_manifest_records_only_browser_metadata,
+        test_review_manifest_rejects_redirect_to_different_product,
         test_review_manifest_requires_human_confirmation,
     ):
         test()
