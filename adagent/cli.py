@@ -293,6 +293,33 @@ def cmd_browser_check(args):
         session.close()
 
 
+def cmd_browser_review(args):
+    asin = PI.normalize_asin(args.asin)
+    product_url = PI.validate_product_url(args.url, asin)
+    project_dir = PI.ROOT / "projects" / asin
+    if not project_dir.exists():
+        project_dir = PI.create_product_project(asin, product_url)
+        print(f"Created product project: {project_dir}")
+    elif not (project_dir / "facts.yaml").is_file():
+        raise SystemExit(f"Existing project {project_dir} is missing facts.yaml; refusing to modify it.")
+
+    session = BC.open_amazon_product(
+        product_url,
+        timeout_seconds=args.timeout,
+        on_pause=lambda message: print("\\n" + message + "\\n", flush=True),
+    )
+    try:
+        print(f"Product browser session ready for {asin}.")
+        print("Review the exact product and selected variant in the visible browser.")
+        print("This command records navigation/checkpoint metadata only; it does not extract page text or download Amazon media.")
+        input("After reviewing the product page, press Enter to save the session record...")
+        manifest = BC.write_review_manifest(session, project_dir, user_confirmed=True)
+        print(f"Browser review record saved: {manifest}")
+        print("Next: complete facts.yaml from authorized product sources and add media you have rights to use.")
+    finally:
+        session.close()
+
+
 def cmd_product_intake(args):
     try:
         destination = PI.create_product_project(args.asin, args.url)
@@ -350,9 +377,13 @@ def main(argv=None):
     common(sub.add_parser("script", help="write script.md for review"), script=True)
     common(sub.add_parser("render", help="voice + render from script.md"), voice=True, render=True)
     common(sub.add_parser("all", help="script + render in one go"), voice=True, script=True, render=True)
-    browser = sub.add_parser("browser-check", help="open an Amazon product page and pause for manual CAPTCHA completion if needed")
+    browser = sub.add_parser("browser-check", help="legacy: open an Amazon product page and pause for manual CAPTCHA completion")
     browser.add_argument("url", help="direct HTTPS Amazon.com product URL")
     browser.add_argument("--timeout", type=int, default=600, help="maximum seconds to wait for you to complete a CAPTCHA (default: 600)")
+    review = sub.add_parser("browser-review", help="open a product page, pause for manual verification, and save a metadata-only review session")
+    review.add_argument("asin", help="10-character Amazon ASIN")
+    review.add_argument("--url", required=True, help="direct HTTPS Amazon.com product URL for the same ASIN")
+    review.add_argument("--timeout", type=int, default=600, help="maximum seconds to wait for manual verification (default: 600)")
     sub.add_parser("voices", help="list configured voices")
     sub.add_parser("eleven-voices", help="list voices available to your ElevenLabs key")
 
@@ -368,7 +399,7 @@ def main(argv=None):
 
 def _dispatch(args):
     {"index": cmd_index, "script": cmd_script, "render": cmd_render, "all": cmd_all, "scenes": cmd_scenes, "preview": cmd_preview,
-     "browser-check": cmd_browser_check, "intake": cmd_product_intake, "voices": cmd_voices, "eleven-voices": cmd_eleven_voices}[args.cmd](args)
+     "browser-check": cmd_browser_check, "browser-review": cmd_browser_review, "intake": cmd_product_intake, "voices": cmd_voices, "eleven-voices": cmd_eleven_voices}[args.cmd](args)
 
 
 if __name__ == "__main__":
