@@ -8,6 +8,7 @@ import sys
 
 from . import assets as A
 from . import browser_checkpoint as BC
+from . import product_intake as PI
 from . import finish as F
 from . import render as R
 from . import scenes as SC
@@ -292,6 +293,17 @@ def cmd_browser_check(args):
         session.close()
 
 
+def cmd_product_intake(args):
+    try:
+        destination = PI.create_product_project(args.asin, args.url)
+    except (ValueError, FileExistsError, FileNotFoundError) as exc:
+        raise SystemExit(str(exc))
+    print(f\"Created ASIN project: {destination.relative_to(PI.ROOT)}\")
+    print(f\"Research worksheet: {destination / 'research_sources.md'}\")
+    print(\"Next: verify product facts from authorized sources, complete facts.yaml, and add authorized media to assets/.\")
+    print(\"No Amazon page data or media was fetched.\")
+
+
 def cmd_voices(args):
     cfg = load_config()
     for k, v in cfg["voice"]["options"].items():
@@ -356,7 +368,7 @@ def main(argv=None):
 
 def _dispatch(args):
     {"index": cmd_index, "script": cmd_script, "render": cmd_render, "all": cmd_all, "scenes": cmd_scenes, "preview": cmd_preview,
-     "browser-check": cmd_browser_check, "voices": cmd_voices, "eleven-voices": cmd_eleven_voices}[args.cmd](args)
+     "browser-check": cmd_browser_check, "intake": cmd_product_intake, "voices": cmd_voices, "eleven-voices": cmd_eleven_voices}[args.cmd](args)
 
 
 if __name__ == "__main__":
