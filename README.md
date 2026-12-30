@@ -6,6 +6,22 @@ six visual templates, and a review checklist. It runs on GitHub Actions, **never
 > **No Amazon scraping.** Amazon's Associates licence prohibits bots/data-extraction tools, and without the Creators/PA API you may not pull
 > its images, ratings, reviews or prices. So the agent uses footage and facts you put in the project folders.
 
+## ASIN-first product intake (no API key required)
+
+Create a local product project using the ASIN as the primary identifier:
+
+```bash
+python -m adagent intake B07NQPYGYD
+# Optional: validate that a supplied direct product URL contains the same ASIN
+python -m adagent intake B07NQPYGYD --url "https://www.amazon.com/dp/B07NQPYGYD"
+```
+
+The command copies the starter project to `projects/<ASIN>/`, fills the ASIN and canonical product URL in `facts.yaml`, and creates `research_sources.md` as a claim-by-claim evidence worksheet. It refuses to overwrite an existing project. The ASIN is an identifier; it does not supply product facts.
+
+**No API is needed for project creation.** Without authorized Amazon API access, the intake command does not scrape, parse, download, or extract Amazon product-page content. Use manufacturer-owned specifications/manuals, authorized documents, and your own genuine product testing to build the facts file. Only use media you own or are licensed/otherwise authorized to use. The optional Amazon URL is saved as a reference only; it is not read by the intake command.
+
+After completing the project locally, commit and push the project folder to the repository, then use **Actions → Make video** as usual.
+
 ## Three video types
 
 | Type | Folder holds | Length (auto) | What you get |
