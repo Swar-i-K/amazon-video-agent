@@ -59,6 +59,9 @@ class FakePage:
             return FakeLocator(self.body)
         return FakeLocator(visible=self.captcha and selector == "input#captchacharacters")
 
+    def wait_for_timeout(self, milliseconds):
+        self.captcha = False
+
 
 def test_detects_visible_captcha_input():
     assert verification_state(FakePage(captcha=True)) == "challenge"
@@ -76,6 +79,17 @@ def test_clear_page_continues():
     assert verification_state(FakePage(body="Product details and specifications")) == "clear"
 
 
+def test_wait_resumes_after_user_clears_challenge():
+    page = FakePage(captcha=True)
+    notices = []
+    from adagent.browser_checkpoint import wait_for_manual_verification
+    assert wait_for_manual_verification(
+        page, timeout_seconds=2, poll_interval_ms=1,
+        initial_grace_seconds=0, on_pause=notices.append,
+    ) == "clear"
+    assert len(notices) == 1 and "Complete the challenge yourself" in notices[0]
+
+
 if __name__ == "__main__":
     for test in (
         test_accepts_direct_amazon_product_routes,
@@ -84,6 +98,7 @@ if __name__ == "__main__":
         test_detects_robot_check_copy,
         test_stops_on_access_denied_without_treating_it_as_captcha,
         test_clear_page_continues,
+        test_wait_resumes_after_user_clears_challenge,
     ):
         test()
     print("Manual browser checkpoint tests: OK")
