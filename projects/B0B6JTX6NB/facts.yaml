@@ -1,49 +1,126 @@
-asin: B0B6JTX6NB
-product_name: "Nextmug 14 oz Temperature-Controlled Self-Heating Coffee and Tea Mug"
-brand: "Nextmug by Nextboom"
+# ------------------------------------------------------------------
+# Copy this whole folder to projects/<ASIN>/ and fill it in.
+# The script writer may ONLY use what is written here. Anything you
+# leave out will simply not be said. More real facts = better video.
+# ------------------------------------------------------------------
+asin: "B0B6JTX6NB"
+product_name: "Nextmug 14 oz - Temperature-Controlled, Self-Heating Coffee & Tea Mug"
+brand: "Nextmug"
 short_name: "Nextmug 14 oz"
 category: "Self-heating coffee mugs"
-audience: "Coffee and tea drinkers who prefer simple onboard controls without an app."
+audience: "Coffee and tea drinkers who want to maintain a preferred beverage temperature without using a smartphone app, including people who work at a desk or want a temperature-controlled mug as a gift."
+
+# affiliate URL instructions...
 affiliate_url: "https://link.amazon/B03a4Oc1N"
-price_snapshot: "$89.95"
-rating_snapshot: "4.2/5"
-commission_snapshot: "4.50%"
-price_rating_note: "User-supplied snapshot; may change."
-product_url: "https://www.amazon.com/dp/B0B6JTX6NB"
-image_urls:
-  - "https://m.media-amazon.com/images/I/71D51fALypL._AC_SX569_.jpg"
-  - "https://images-na.ssl-images-amazon.com/images/I/71WpCXsPbML._AC_UL232_SR232,232_.jpg"
+
+# manufacturer claims
 manufacturer_claims:
-  - "14 oz self-heating coffee and tea mug."
-  - "Three temperature presets: Warm 130°F, Hot 140°F, and Piping 150°F."
-  - "The listing describes a long-lasting lithium-ion battery but does not state a precise runtime."
+  - "Nextmug offers three temperature settings: Warm at 130°F, Hot at 140°F, and Piping at 150°F."
+  - "The mug maintains the selected temperature while resting on its powered Docking Coaster."
+  - "The built-in lithium-ion battery allows the mug to maintain the selected temperature away from the coaster."
+  - "The manufacturer provides estimated off-coaster runtime figures based on temperature setting and lid use."
+  - "The mug uses onboard button controls and does not require a smartphone app."
+  - "LED indicators display beverage temperature progress and battery level."
+  - "The mug features a matte ceramic finish over a stainless-steel body."
+  - "The included Spill-Resistant Lid helps reduce spills and retain heat."
+  - "The mug automatically shuts off under specified inactivity or no-liquid conditions."
+
+# hard specs
 specs:
-  - "ASIN: B0B6JTX6NB."
   - "Capacity: 14 oz."
-  - "Temperature presets: 130°F, 140°F, and 150°F."
-  - "Battery: lithium-ion; listing mentions two 2500 mAh cells but gives no exact runtime."
-  - "Charging: docking coaster with 6-foot cord included."
-  - "Included: mug, docking coaster and cord, spill-resistant lid."
-  - "Controls: onboard button; LED indicators for battery life and temperature."
-  - "Materials/finish: stainless-steel body with ceramic matte finish."
-  - "Dimensions listed: approximately 4.75 in wide by 4.5 in high."
-  - "No app required."
+  - "Approximate empty weight: 16.6 oz."
+  - "Temperature settings: Warm 130°F, Hot 140°F, Piping 150°F."
+  - "Temperature control: Onboard control button."
+  - "Smartphone app: Not required."
+  - "Battery type: Built-in lithium-ion."
+  - "Charging method: Included Docking Coaster."
+  - "Included accessories: Spill-Resistant Lid, Docking Coaster, power cord and adapter."
+  - "Off-coaster runtime with lid: Warm up to 4.8 hours, Hot up to 4 hours, Piping up to 3.2 hours."
+  - "Off-coaster runtime without lid: Warm up to 2.1 hours, Hot up to 1.6 hours, Piping up to 45 minutes."
+  - "On-coaster operation: Manufacturer's manual lists indefinite temperature maintenance while docked."
+  - "Exterior: Matte ceramic finish over stainless steel."
+  - "Cleaning: Hand wash only; do not submerge in water."
+  - "Microwave use: Not suitable for microwave use."
+  - "Warranty: One year for the original purchaser, subject to the manufacturer's warranty terms."
+
 hands_on_notes:
-  - "Based on the Amazon listing; not hands-on tested."
-  - "The main distinction is three onboard temperature presets without requiring an app."
+  - "No personal hands-on testing or independent performance testing has been supplied."
+  - "The manufacturer manual reports runtime estimates that vary by temperature setting and lid use."
+  - "At the Warm setting, the manual estimates up to 4.8 hours with the lid and 2.1 hours without it when undocked."
+  - "At the Piping setting, the manual estimates up to 3.2 hours with the lid and 45 minutes without it when undocked."
+  - "The lid makes a meaningful difference to the stated off-coaster runtime."
+  - "The mug must be kept dry and should not be submerged or placed in a dishwasher."
+
 pros:
-  - "No app is required to select the temperature."
-  - "Three preset temperatures are listed."
-  - "Spill-resistant lid and docking coaster are included."
+  - "Three selectable temperature settings up to 150°F."
+  - "Onboard controls make temperature selection possible without a smartphone app."
+  - "14 oz capacity is larger than the 10 oz Ember Mug 2."
+  - "The charging coaster supports continuous temperature maintenance while docked."
+  - "The included lid helps retain heat and extends the stated off-coaster runtime."
+  - "Battery and temperature indicators provide useful status information."
+  - "Can be used for coffee and tea."
+
 cons:
-  - "The listing does not provide an exact battery runtime."
-  - "Temperature adjustment is preset-based rather than degree-by-degree."
+  - "Battery runtime decreases at higher temperature settings."
+  - "Off-coaster runtime is considerably shorter without the lid."
+  - "Requires the Docking Coaster for continuous temperature maintenance."
+  - "Hand washing is required."
+  - "The mug must not be submerged in water."
+  - "Cannot be used in a microwave."
+  - "The 16.6 oz empty weight may feel heavy to people who prefer lightweight mugs."
+
 not_for:
-  - "People who need a verified long cordless runtime or exact app-based temperature adjustment."
+  - "People who want a lightweight travel mug."
+  - "People who need all-day temperature maintenance without using a charging coaster."
+  - "People who prefer dishwasher-safe or microwave-safe mugs."
+  - "People who want a mug that can be submerged or washed in a dishwasher."
+  - "People who want app-based temperature customization."
+
+# Optional extras
 use_cases:
-  - "Keeping coffee or tea warm at a desk"
-  - "Simple temperature preset selection"
+  - "Keeping coffee warm while working at a desk."
+  - "Maintaining a preferred temperature for tea."
+  - "Taking a hot beverage around the home while using the built-in battery."
+  - "Using the charging coaster for longer periods of temperature maintenance."
+  - "A practical gift for coffee and tea drinkers."
+
 notes: |
-  Research basis: TinyFish accessed the exact Amazon ASIN listing.
-  Do not invent a battery runtime; none was clearly stated.
-  Do not state that the presenter personally tested this product.
+  Main keyword:
+  - self heating coffee mug
+
+  Supporting SEO keywords:
+  - self heating mug
+  - heated coffee mug
+  - temperature controlled coffee mug
+  - smart coffee mug
+  - electric heated coffee mug
+  - rechargeable heated coffee mug
+  - coffee mug that keeps coffee hot
+  - coffee mug that maintains temperature
+  - battery powered heated coffee mug
+  - portable self heating coffee mug
+  - heated coffee cup with temperature control
+  - Ember mug gift
+  - Nextmug gift
+  - smart mug for coffee lovers
+
+  Keyword usage guidance:
+  - Prioritize the exact main keyword: self heating coffee mug.
+  - Use supporting keywords naturally in relevant content.
+  - Include buying-intent and problem-solving language.
+  - Do not force every keyword into the spoken script.
+  - "Ember mug gift" is a competitor-related search phrase. Do not imply that this product is made by Ember.
+  - Do not describe Nextmug as app-controlled. Its temperature settings are selected using the onboard button.
+  - Clearly distinguish the three temperature settings.
+  - Explain how lid use affects battery runtime.
+  - Do not claim the mug lasts all day on battery alone.
+  - Do not claim personal testing or independent verification.
+
+  Product research notes:
+  - Runtime figures are from the manufacturer's user manual.
+  - Runtime estimates depend on the selected temperature and whether the lid is used.
+  - Price, Amazon rating, review count, and commission rate were not supplied; do not invent them.
+  - Recheck Amazon listing availability and current listing details before publication.
+
+# angle: A 14 oz self-heating coffee mug with three simple temperature settings, no app requirement, and a rechargeable battery for keeping coffee or tea warm away from the charging coaster.
+# assets_allow: []
