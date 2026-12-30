@@ -17,7 +17,7 @@ keywords:
 
 # Your Amazon affiliate link (SiteStripe short link amzn.to/xxxx, or an amazon.* link with your tag=).
 # Third-party link shorteners / cloakers are not allowed in Associates.
-affiliate_url: "https://amzn.to/XXXXXXX"
+affiliate_url: "https://amzn.to/XXXXXXX"\namazon_product_url: "https://www.amazon.com/dp/B0XXXXXXXX" # reference only; never scraped
 
 # What the brand/listing SAYS (the video will attribute these: "the brand says ...").
 # Use only verifiable listing claims, in your own words. Do not paste customer reviews, prices or star ratings.
