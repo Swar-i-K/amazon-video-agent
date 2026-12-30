@@ -1,0 +1,49 @@
+asin: B0B6JTX6NB
+product_name: "Nextmug 14 oz Temperature-Controlled Self-Heating Coffee and Tea Mug"
+brand: "Nextmug by Nextboom"
+short_name: "Nextmug 14 oz"
+category: "Self-heating coffee mugs"
+audience: "Coffee and tea drinkers who prefer simple onboard controls without an app."
+affiliate_url: "https://link.amazon/B03a4Oc1N"
+price_snapshot: "$89.95"
+rating_snapshot: "4.2/5"
+commission_snapshot: "4.50%"
+price_rating_note: "User-supplied snapshot; may change."
+product_url: "https://www.amazon.com/dp/B0B6JTX6NB"
+image_urls:
+  - "https://m.media-amazon.com/images/I/71D51fALypL._AC_SX569_.jpg"
+  - "https://images-na.ssl-images-amazon.com/images/I/71WpCXsPbML._AC_UL232_SR232,232_.jpg"
+manufacturer_claims:
+  - "14 oz self-heating coffee and tea mug."
+  - "Three temperature presets: Warm 130°F, Hot 140°F, and Piping 150°F."
+  - "The listing describes a long-lasting lithium-ion battery but does not state a precise runtime."
+specs:
+  - "ASIN: B0B6JTX6NB."
+  - "Capacity: 14 oz."
+  - "Temperature presets: 130°F, 140°F, and 150°F."
+  - "Battery: lithium-ion; listing mentions two 2500 mAh cells but gives no exact runtime."
+  - "Charging: docking coaster with 6-foot cord included."
+  - "Included: mug, docking coaster and cord, spill-resistant lid."
+  - "Controls: onboard button; LED indicators for battery life and temperature."
+  - "Materials/finish: stainless-steel body with ceramic matte finish."
+  - "Dimensions listed: approximately 4.75 in wide by 4.5 in high."
+  - "No app required."
+hands_on_notes:
+  - "Based on the Amazon listing; not hands-on tested."
+  - "The main distinction is three onboard temperature presets without requiring an app."
+pros:
+  - "No app is required to select the temperature."
+  - "Three preset temperatures are listed."
+  - "Spill-resistant lid and docking coaster are included."
+cons:
+  - "The listing does not provide an exact battery runtime."
+  - "Temperature adjustment is preset-based rather than degree-by-degree."
+not_for:
+  - "People who need a verified long cordless runtime or exact app-based temperature adjustment."
+use_cases:
+  - "Keeping coffee or tea warm at a desk"
+  - "Simple temperature preset selection"
+notes: |
+  Research basis: TinyFish accessed the exact Amazon ASIN listing.
+  Do not invent a battery runtime; none was clearly stated.
+  Do not state that the presenter personally tested this product.
