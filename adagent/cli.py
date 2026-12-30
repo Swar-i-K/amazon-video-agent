@@ -298,10 +298,10 @@ def cmd_product_intake(args):
         destination = PI.create_product_project(args.asin, args.url)
     except (ValueError, FileExistsError, FileNotFoundError) as exc:
         raise SystemExit(str(exc))
-    print(f\"Created ASIN project: {destination.relative_to(PI.ROOT)}\")
-    print(f\"Research worksheet: {destination / 'research_sources.md'}\")
-    print(\"Next: verify product facts from authorized sources, complete facts.yaml, and add authorized media to assets/.\")
-    print(\"No Amazon page data or media was fetched.\")
+    print(f"Created ASIN project: {destination.relative_to(PI.ROOT)}")
+    print(f"Research worksheet: {destination / 'research_sources.md'}")
+    print("Next: verify product facts from authorized sources, complete facts.yaml, and add authorized media to assets/.")
+    print("No Amazon page data or media was fetched.")
 
 
 def cmd_voices(args):
