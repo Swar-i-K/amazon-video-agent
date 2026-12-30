@@ -93,20 +93,6 @@ def test_wait_resumes_after_user_clears_challenge():
     assert len(notices) == 1 and "Complete the challenge yourself" in notices[0]
 
 
-if __name__ == "__main__":
-    for test in (
-        test_accepts_direct_amazon_product_routes,
-        test_rejects_non_amazon_and_non_product_urls,
-        test_detects_visible_captcha_input,
-        test_detects_robot_check_copy,
-        test_stops_on_access_denied_without_treating_it_as_captcha,
-        test_clear_page_continues,
-        test_wait_resumes_after_user_clears_challenge,
-    ):
-        test()
-    print("Manual browser checkpoint tests: OK")
-
-
 
 def test_review_manifest_records_only_browser_metadata(tmp_path):
     session = SimpleNamespace(
@@ -144,3 +130,19 @@ def test_review_manifest_requires_human_confirmation(tmp_path):
         raise AssertionError("Unconfirmed browser review must not be recorded")
     except BrowserCheckpointError:
         pass
+
+
+if __name__ == "__main__":
+    for test in (
+        test_accepts_direct_amazon_product_routes,
+        test_rejects_non_amazon_and_non_product_urls,
+        test_detects_visible_captcha_input,
+        test_detects_robot_check_copy,
+        test_stops_on_access_denied_without_treating_it_as_captcha,
+        test_clear_page_continues,
+        test_wait_resumes_after_user_clears_challenge,
+        test_review_manifest_records_only_browser_metadata,
+        test_review_manifest_requires_human_confirmation,
+    ):
+        test()
+    print("Manual browser checkpoint tests: OK")
