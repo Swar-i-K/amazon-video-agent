@@ -294,8 +294,11 @@ def cmd_browser_check(args):
 
 
 def cmd_browser_review(args):
-    asin = PI.normalize_asin(args.asin)
-    product_url = PI.validate_product_url(args.url, asin)
+    try:
+        asin = PI.normalize_asin(args.asin)
+        product_url = PI.validate_product_url(args.url, asin)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     project_dir = PI.ROOT / "projects" / asin
     if not project_dir.exists():
         project_dir = PI.create_product_project(asin, product_url)
