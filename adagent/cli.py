@@ -347,6 +347,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         _dispatch(args)
+    except BC.BrowserCheckpointError as e:
+        raise SystemExit(str(e))
     except DailyLimitError as e:
         raise SystemExit(f"{e}\nWhat you can do: run again tomorrow, set another model in config.yaml (llm.model / llm.vision_model) "
                          "from your Groq account's list, or upgrade the Groq tier. Anything already saved (photo checks, voice lines) is kept.")
