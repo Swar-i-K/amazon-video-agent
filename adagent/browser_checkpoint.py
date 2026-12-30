@@ -5,9 +5,12 @@ controls. The user completes any challenge in the visible browser window.
 """
 from __future__ import annotations
 
+import json
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import urlparse
 
 
@@ -125,15 +128,22 @@ def wait_for_manual_verification(
         page.wait_for_timeout(poll_interval_ms)
 
 
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
 @dataclass
 class AmazonBrowserSession:
-    """A live visible browser session that a later recorder/extractor can reuse."""
+    """A live visible browser session with a metadata-only activity log."""
 
     playwright: object
     browser: object
     context: object
     page: object
     asin: str
+    requested_url: str
+    opened_at: str
+    events: list[dict] = field(default_factory=list)
 
     def close(self) -> None:
         try:
@@ -150,6 +160,7 @@ def open_amazon_product(
     *,
     timeout_seconds: int = 600,
     navigation_timeout_ms: int = 60000,
+    on_pause=None,
 ) -> AmazonBrowserSession:
     """Open a product page in a visible Chromium window and wait for the user if challenged."""
     asin = validate_amazon_product_url(url)
@@ -169,14 +180,43 @@ def open_amazon_product(
         context = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = context.new_page()
         page.set_default_navigation_timeout(navigation_timeout_ms)
+        opened_at = _utc_now()
+        events = []
+
+        def record_navigation(frame):
+            if frame == page.main_frame:
+                events.append({"event": "main_frame_navigation", "url": frame.url, "at": _utc_now()})
+
+        def record_document_response(response):
+            try:
+                if response.request.resource_type == "document":
+                    events.append({
+                        "event": "document_response",
+                        "url": response.url,
+                        "status": int(response.status),
+                        "at": _utc_now(),
+                    })
+            except Exception:
+                pass
+
+        page.on("framenavigated", record_navigation)
+        page.on("response", record_document_response)
         page.goto(url, wait_until="domcontentloaded")
         host = (urlparse(page.url).hostname or "").lower()
         if not (host == "amazon.com" or host.endswith(".amazon.com")):
             raise BrowserCheckpointError(
                 "Amazon redirected outside Amazon.com. The browser workflow stopped for safety."
             )
-        wait_for_manual_verification(page, timeout_seconds=timeout_seconds)
-        return AmazonBrowserSession(manager, browser, context, page, asin)
+        wait_for_manual_verification(
+            page,
+            timeout_seconds=timeout_seconds,
+            on_pause=lambda message: (
+                events.append({"event": "manual_verification_checkpoint", "at": _utc_now()}),
+                on_pause(message) if on_pause else print("\\n" + message + "\\n", flush=True),
+            ),
+        )
+        events.append({"event": "verification_clear", "at": _utc_now()})
+        return AmazonBrowserSession(manager, browser, context, page, asin, url, opened_at, events)
     except Exception:
         if context is not None:
             context.close()
@@ -184,3 +224,34 @@ def open_amazon_product(
             browser.close()
         manager.stop()
         raise
+
+
+
+def write_review_manifest(session: AmazonBrowserSession, project_dir: Path, *, user_confirmed: bool) -> Path:
+    """Persist only session metadata; never save Amazon page text, HTML, screenshots or media."""
+    if not user_confirmed:
+        raise BrowserCheckpointError("A browser review manifest requires explicit user confirmation.")
+    project_dir = Path(project_dir).resolve()
+    if not project_dir.is_dir():
+        raise BrowserCheckpointError(f"Product project folder does not exist: {project_dir}")
+    manifest = {
+        "schema_version": 1,
+        "asin": session.asin,
+        "requested_url": session.requested_url,
+        "final_url": session.page.url,
+        "opened_at": session.opened_at,
+        "review_confirmed_at": _utc_now(),
+        "status": "human_review_confirmed",
+        "human_verification_checkpoint": any(
+            event.get("event") == "manual_verification_checkpoint" for event in session.events
+        ),
+        "activity": list(session.events),
+        "page_content_extracted": False,
+        "page_content_saved": False,
+        "note": "Metadata-only browser session record. Product facts and media must come from authorized sources.",
+    }
+    target = project_dir / "browser_review.json"
+    temporary = target.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    temporary.replace(target)
+    return target
