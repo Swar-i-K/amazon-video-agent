@@ -300,13 +300,17 @@ def cmd_browser_review(args):
     if not project_dir.exists():
         project_dir = PI.create_product_project(asin, product_url)
         print(f"Created product project: {project_dir}")
-    elif not (project_dir / "facts.yaml").is_file():
-        raise SystemExit(f"Existing project {project_dir} is missing facts.yaml; refusing to modify it.")
+    else:
+        if not (project_dir / "facts.yaml").is_file():
+            raise SystemExit(f"Existing project {project_dir} is missing facts.yaml; refusing to modify it.")
+        existing = load_project(asin)
+        if existing.compare or str(existing.facts.get("asin") or "").upper() != asin:
+            raise SystemExit(f"Existing project {project_dir} is not a matching single-product project; refusing to modify it.")
 
     session = BC.open_amazon_product(
         product_url,
         timeout_seconds=args.timeout,
-        on_pause=lambda message: print("\\n" + message + "\\n", flush=True),
+        on_pause=lambda message: print("\n" + message + "\n", flush=True),
     )
     try:
         print(f"Product browser session ready for {asin}.")
