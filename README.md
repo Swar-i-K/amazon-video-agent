@@ -22,6 +22,22 @@ The command copies the starter project to `projects/<ASIN>/`, fills the ASIN and
 
 After completing the project locally, commit and push the project folder to the repository, then use **Actions → Make video** as usual.
 
+
+
+## Local browser review checkpoint
+
+The browser checkpoint is a reusable **browser-workflow capability**, not a video template. Run it on the desktop where you can see and manually complete any human-verification challenge:
+
+```bash
+pip install -r requirements-browser.txt
+python -m playwright install chromium
+python -m adagent browser-review B07NQPYGYD --url "https://www.amazon.com/dp/B07NQPYGYD"
+```
+
+The command creates the ASIN project from `projects/_template/` if needed, opens a visible Chromium session, pauses for you if a CAPTCHA appears, and waits for you to confirm that you reviewed the exact product/variant. It writes `projects/<ASIN>/browser_review.json` with navigation/checkpoint metadata only. It does **not** extract or save Amazon page text, HTML, screenshots, listing images, videos, ratings, or prices.
+
+GitHub-hosted Actions cannot display a browser on your desktop or wait for you to solve a challenge there. Run this checkpoint locally, then hand the reviewed project into the existing cloud script/render workflow. Product facts and media still need to come from authorized sources or an approved API; the browser checkpoint does not itself verify or import product claims.
+
 ## Three video types
 
 | Type | Folder holds | Length (auto) | What you get |
