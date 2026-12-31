@@ -1,6 +1,6 @@
-# TITLE: Nextmug Self Heating Coffee Mug Buying Checklist
-# INTRO: We walk through what to look for in a self heating coffee mug and see how the Nextmug 14 oz model measures up. This helps you decide if it fits your desk routine or gift list.
-# TAGS: self heating coffee mug, temperature controlled coffee mug, heated coffee mug, rechargeable heated coffee mug, battery powered heated coffee mug, smart mug for coffee lovers, Nextmug, electric heated coffee mug, portable self heating coffee mug, coffee mug that keeps coffee hot
+# TITLE: Nextmug Self Heating Coffee & Tea Mug Review
+# INTRO: We walk through what to look for in a Self Heating Coffee & Tea Mug and see how the Nextmug 14 oz model measures up. This helps you decide if it fits your desk routine or gift list.
+# TAGS: Self Heating Coffee & Tea Mug, temperature controlled coffee mug, heated coffee mug, rechargeable heated coffee mug, battery powered heated coffee mug, smart mug for coffee lovers, Nextmug, electric heated coffee mug, portable self heating coffee mug, coffee mug that keeps coffee hot
 # ANGLE: buyers_checklist
 #
 # HOW TO EDIT: change any wording, delete a line to cut it, add a line with a new id (e.g. [n1]).
@@ -12,7 +12,7 @@
 
 ## hook
 [1] Imagine your coffee staying at the perfect sip temperature all morning, no app needed, just a button on the mug. | assets: A21 | p: 1
-[2] But not every self heating mug delivers the runtime you need when you step away from the desk. | assets: A25 | p: 1
+[2] But not every Self Heating Coffee & Tea Mug delivers the runtime you need when you step away from the desk. | assets: A25 | p: 1
 [I1] Quick favour: if you haven't subscribed yet, please do. Alright, let's get started. | p: 2
 
 ## context
