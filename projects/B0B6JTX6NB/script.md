@@ -1,6 +1,6 @@
-# TITLE: Nextmug self heating coffee mug review
-# INTRO: We look at how the Nextmug self heating coffee mug keeps drinks at your chosen temperature without an app. See its features, battery life, and who might enjoy it.
-# TAGS: self heating coffee mug, heated coffee mug, temperature controlled coffee mug, rechargeable heated coffee mug, portable self heating coffee mug, smart mug for coffee lovers, Nextmug gift, coffee mug that keeps coffee hot, battery powered heated coffee mug, electric heated coffee mug
+# TITLE: Nextmug Self Heating Coffee & Tea Mug review
+# INTRO: We look at how the Nextmug Self Heating Coffee & Tea Mug keeps drinks at your chosen temperature without an app. See its features, battery life, and who might enjoy it.
+# TAGS: Self Heating Coffee & Tea Mug, heated coffee mug, temperature controlled coffee mug, rechargeable heated coffee mug, portable self heating coffee mug, smart mug for coffee lovers, Nextmug gift, coffee mug that keeps coffee hot, battery powered heated coffee mug, electric heated coffee mug
 # ANGLE: problem_solution
 #
 # HOW TO EDIT: change any wording, delete a line to cut it, add a line with a new id (e.g. [n1]).
@@ -11,12 +11,12 @@
 
 
 ## hook
-[1] Ever watch your coffee cool before you even finish the first sip? That moment drives most of us to the kitchen again. | assets: A19 | p: 1
+[1] Ever watch your coffee or tea cool before you even finish the first sip? That moment drives most of us to the kitchen again. | assets: A19 | p: 1
 [2] Imagine a mug that holds the heat steady while you type, read, or walk to the next meeting. | assets: A23 | p: 1
-[I1] Quick favour: if you haven't subscribed yet, please do. Alright, let's get started. | p: 2
+[I1] if you haven't subscribed yet, please do. Alright, let's get started. | p: 2
 
 ## context
-[3] The Nextmug 14 oz self heating coffee mug promises exactly that—temperature control without any smartphone app. | assets: A01 | p: 1
+[3] The Nextmug 14 oz Self Heating Coffee & Tea Mug promises exactly that—temperature control without any smartphone app. | assets: A01 | p: 1
 
 ## overview
 [4] It’s a matte ceramic mug over stainless steel, with three preset settings: Warm 130 °F, Hot 140 °F, and Piping 150 °F. | callout: 14 oz capacity | assets: A30 | p: 1
