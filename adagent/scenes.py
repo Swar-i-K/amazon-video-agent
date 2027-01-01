@@ -32,9 +32,9 @@ HARD RULES
 6. EVERY generated scene is a PRODUCT SHOWCASE, not generic mood b-roll. Describe the actual product from FACTS in a distinctive, unusual editorial setting. If AVAILABLE PHOTOS contains one or more eligible product photos, use the FIRST photo as the reference for EVERY scene (the same ref may be repeated). If there are no eligible photos, still generate every scene as a product showcase from the product identity and facts; set ref to "none" and do not downgrade the scene to mood. The downstream video generator will use image-to-video when a reference exists and text-to-video when it does not. Keep the product stationary and visually exact; the camera is locked off and only a surrounding machine or mechanism may move.
 7. Scenes must match the product's real category and plausible context (see FACTS). Do not invent materials, dimensions, features, accessories, compatibility, use cases or product benefits. If a placement would be unsafe, physically implausible or misleading for this product, choose a different visual concept.
 8. Build visual variety across the complete set. Do not repeat the same room, surface, camera setup or placement family. Prefer distinctive environments, unusual object pairings, unexpected scale, architectural context, storage reveals, analog objects and clean multi-panel compositions when they suit the product.
-9. Mood scenes should establish a relevant setting or human-scale context without showing the actual product; product scenes carry the recognizable item using their supplied photo reference.
+9. Every scene must show the actual product as the hero. Do not return mood-only or product-free contextual scenes.
 Output ONLY JSON."""
-SCHEMA = '{"scenes": [{"id": "s01", "type": "mood|product", "ref": "none|A01", "prompt": "..."}]}'
+SCHEMA = '{"scenes": [{"id": "s01", "type": "product", "ref": "none|A01", "prompt": "..."}]}'
 
 PRODUCT_PLACEMENT_GUIDE = """FIRST PRIORITY — USER'S EDITORIAL CAMPAIGN DIRECTION (apply before the placement menu below; this applies to every future product/ASIN, not to one product only)
 
