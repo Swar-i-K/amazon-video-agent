@@ -23,22 +23,26 @@ for concept in ("washing-machine", "typewriter", "turntable", "filing cabinet", 
 assert "different placement families" in placement_guide
 assert "locked-off" in SC.SCENE_SYSTEM.lower()
 assert "first priority" in placement_guide
+assert SC.SCENE_SYSTEM.lower().startswith("top priority")
+assert "camera never moves" in SC.SCENE_SYSTEM.lower()
+assert "only a surrounding machine or mechanism moves" in SC.SCENE_SYSTEM.lower()
+assert "slow orbit, dolly or push-in" not in SC.SCENE_SYSTEM.lower()
 assert "only intended sound is the machine itself" in placement_guide
 assert SC.check_prompt("A smiling woman looks at the camera")                  # face
 assert SC.check_prompt("Frost spreads across the towel instantly")             # product effect
 assert SC.check_prompt("A box with the brand logo and a $19 price")            # brand/price/text
-assert not SC.check_prompt("Hands from behind drape a folded cloth over a gym bag in warm morning light, slow push-in")
+assert not SC.check_prompt("Hands from behind arrange a folded cloth beside a gym bag in warm morning light, locked-off camera")
 
-good = "Runner seen from behind jogging along a sunlit park path at golden hour, long shadows, slow push-in, calm mood"
+good = "A sunlit park path at golden hour, long shadows, locked-off camera, calm mood"
 reply = {"scenes": [
     {"id": "s01", "type": "mood", "ref": "none", "prompt": good},
     {"id": "s02", "type": "mood", "ref": "none", "prompt": "Close-up of a smiling face in the sun"},          # dropped
     {"id": "s03", "type": "mood", "ref": "none", "prompt": "Ice crystals form on the fabric, steam rising"},  # dropped
-    {"id": "s04", "type": "product", "ref": "A01", "prompt": "Product on a pale table, slow camera push-in, soft window light"},
-    {"id": "s05", "type": "product", "ref": "A02", "prompt": "Product rotating gently on a pale table, soft light, slow drift"},
-    {"id": "s06", "type": "product", "ref": "A03", "prompt": "Product on a pale table, slow tilt, soft light"},      # 3rd product -> mood
-    {"id": "s07", "type": "product", "ref": "A99", "prompt": "Product on a shelf, slow push-in, gentle light"},    # bad ref -> mood
-    {"id": "s08", "type": "mood", "ref": "none", "prompt": "Gym bag open on a bench, towel corner visible, slow drift, soft light"},
+    {"id": "s04", "type": "product", "ref": "A01", "prompt": "Product stays still beside a typewriter; keys press one by one, locked-off camera, soft window light"},
+    {"id": "s05", "type": "product", "ref": "A02", "prompt": "Product stays still beside a turntable; the record rotates, locked-off camera, soft light"},
+    {"id": "s06", "type": "product", "ref": "A03", "prompt": "Product stays still in an open filing drawer, locked-off camera, soft light"},      # 3rd product -> mood
+    {"id": "s07", "type": "product", "ref": "A99", "prompt": "Product stays still beside a printer, paper advances, locked-off camera, gentle light"},    # bad ref -> mood
+    {"id": "s08", "type": "mood", "ref": "none", "prompt": "Gym bag open on a bench, towel corner visible, locked-off camera, soft light"},
 ]}
 SC.ask = lambda *a, **k: json.dumps(reply)
 entries = A.build_index(p, cfg, vision=False)
