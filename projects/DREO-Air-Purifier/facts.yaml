@@ -1,0 +1,22 @@
+# DREO Air Purifier project
+# Product identity supplied by the user. Research claims/specifications before video generation.
+asin: B0H699TJC3
+product_name: "DREO Air Purifier"
+brand: "DREO"
+short_name: "DREO"
+category: "air purifier"
+audience: "people looking for an air purifier for their home"
+keywords:
+  - DREO air purifier
+affiliate_url: "https://link.amazon/A0bQYTDSR"
+amazon_product_url: "https://www.amazon.com/dp/B0H699TJC3"
+
+# Pending verified product research. Do not invent claims or specifications.
+manufacturer_claims: []
+specs: []
+hands_on_notes: []
+pros: []
+cons: []
+not_for: []
+use_cases: []
+notes: "Research required before script generation. Use the ASIN as the source of truth; verify all listing claims and specifications."
