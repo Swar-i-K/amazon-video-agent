@@ -39,9 +39,24 @@ class Overlay:
             return
         m = min(1.0, (t - self.start) / self.fade, (self.end - t) / self.fade)
         m = max(0.0, m)
+
+        # Clip the destination rectangle to the frame. Overlays can extend
+        # beyond an edge (for example, a long disclosure tag); crop the
+        # premultiplied image and inverse-alpha mask by the same offsets so
+        # every array participating in the blend has identical dimensions.
+        frame_h, frame_w = frame.shape[:2]
         h, w = self.prem.shape[:2]
-        reg = frame[self.y:self.y + h, self.x:self.x + w]
-        out = reg.astype(np.float32) * (1 - (1 - self.inv) * m) + self.prem * m
+        x0, y0 = max(0, self.x), max(0, self.y)
+        x1, y1 = min(frame_w, self.x + w), min(frame_h, self.y + h)
+        if x0 >= x1 or y0 >= y1:
+            return
+
+        ox0, oy0 = x0 - self.x, y0 - self.y
+        ox1, oy1 = ox0 + (x1 - x0), oy0 + (y1 - y0)
+        reg = frame[y0:y1, x0:x1]
+        prem = self.prem[oy0:oy1, ox0:ox1]
+        inv = self.inv[oy0:oy1, ox0:ox1]
+        out = reg.astype(np.float32) * (1 - (1 - inv) * m) + prem * m
         reg[:] = np.clip(out, 0, 255).astype(np.uint8)
 
 
