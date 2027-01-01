@@ -1,22 +1,164 @@
-# DREO Air Purifier project
+DREO Air Purifier project
 # Product identity supplied by the user. Research claims/specifications before video generation.
-asin: B0H699TJC3
-product_name: "DREO Air Purifier"
+
+asin: "B0H699TJC3"
+product_name: "DREO Air Purifier 338"
 brand: "DREO"
-short_name: "DREO"
-category: "air purifier"
-audience: "people looking for an air purifier for their home"
+short_name: "DREO 338"
+category: "Air purifier"
+audience: "People looking for a compact home air purifier for bedrooms, small rooms, dust, pollen, pet dander, and airborne particles."
+
 keywords:
-  - DREO air purifier
+  - "air purifier for allergies and asthma"
+  - "DREO air purifier"
+  - "air purifier"
+  - "air purifier and humidifier"
+  - "air purifier for dust"
+  - "air purifier for pets"
+  - "air purifier for mold"
+  - "purifier for mold"
+  - "smoke and odor"
+  - "air purifier for bedroom"
+  - "purifier for dust"
+  - "air purifier for large bedroom"
+  - "purifier for pets"
+  - "air purifier for small room"
+  - "best air purifier"
+  - "air purifier for large room"
+  - "air purifier for odors"
+  - "air purifier for home"
+  - "air purifier for apartment"
+  - "air purifier for pollution"
+  - "indoor air quality"
+  - "air purifier for pet hair"
+  - "air purifier with AQI display"
+  - "air purifier for smoke and odors"
+
 affiliate_url: "https://link.amazon/A0bQYTDSR"
 amazon_product_url: "https://www.amazon.com/dp/B0H699TJC3"
 
-# Pending verified product research. Do not invent claims or specifications.
-manufacturer_claims: []
-specs: []
-hands_on_notes: []
-pros: []
-cons: []
-not_for: []
-use_cases: []
-notes: "Research required before script generation. Use the ASIN as the source of truth; verify all listing claims and specifications."
+# Verified product identity
+model_number: "DR-HAP008"
+product_series: "DREO Air Purifier 338"
+version: "Standard non-Wi-Fi model"
+
+manufacturer_claims:
+  - "DREO describes the filter as a three-stage system consisting of a PET mesh pre-filter, H13 HEPA filter media, and modified carbon."
+  - "The pre-filter captures larger particles such as hair, lint, household dust, dander, and larger pollen."
+  - "The HEPA filter is designed to capture fine airborne particles, including PM2.5, smaller pollen, dust mites, and smoke."
+  - "DREO states that its replacement filter captures up to 99.97% of airborne particles as small as 0.3 microns."
+  - "The activated carbon layer helps reduce certain odors and gases through adsorption."
+  - "Auto Mode adjusts fan speed in response to readings from the built-in PM2.5 sensor."
+  - "The purifier provides real-time PM2.5 readings and a four-color air-quality indicator."
+  - "Sleep Mode operates at the lowest fan setting and turns off the display lights."
+  - "DREO recommends cleaning the outer pre-filter every 2–4 weeks."
+  - "DREO recommends replacing the filter every 6–8 months or when the filter-change reminder activates."
+  - "The aroma tray allows users to add essential oil to a dedicated aroma pad. Essential oils are not included."
+  - "The purifier is PTFE-free according to DREO."
+
+specs:
+  - "Model: DR-HAP008."
+  - "Product series: Air Purifier 338."
+  - "Room size: 178 sq. ft. at approximately 4.8 air changes per hour."
+  - "Extended room-size figure: Up to 856 sq. ft. at 1 air change per hour."
+  - "Smoke CADR: 115 CFM, listed in the US ENERGY STAR product registry."
+  - "Filter construction: PET mesh pre-filter, H13 HEPA filter media, and modified carbon."
+  - "Particle filtration claim: Up to 99.97% of particles as small as 0.3 microns, according to DREO's replacement-filter documentation."
+  - "Fan speeds: Four."
+  - "Operating modes: Auto, Normal, Sleep, and Turbo."
+  - "Air-quality monitoring: Built-in PM2.5 sensor."
+  - "Air-quality display: Digital PM2.5 reading and four-color indicator."
+  - "Lowest fan-setting noise claim: 18 dB."
+  - "Controls: Touch-sensitive onboard controls."
+  - "Connectivity: Standard DR-HAP008 version is non-Wi-Fi and does not provide app-based control."
+  - "Power source: Corded electric."
+  - "Dimensions: Approximately 9.21 x 9.21 x 14.21 inches."
+  - "Weight: Approximately 5.57 pounds."
+  - "Filter replacement recommendation: Every 6–8 months, depending on usage and indoor air conditions."
+  - "ENERGY STAR annual energy-use figure: 125 kWh under the registry's stated test assumptions."
+  - "Aroma accessories: Three aroma pads included in the documented package contents, one pre-installed."
+
+hands_on_notes:
+  - "No personal hands-on testing or independent performance testing has been supplied."
+  - "The 856 sq. ft. figure is based on only one air change per hour; it should not be presented as equivalent to the 178 sq. ft. rating at approximately 4.8 air changes per hour."
+  - "The 115 CFM smoke CADR is a more useful performance reference than the largest advertised coverage figure."
+  - "The standard DR-HAP008 is not the Wi-Fi-enabled 338S version."
+  - "The PM2.5 sensor measures particulate matter; it does not detect every gas, chemical, or household odor."
+  - "The aroma pad is an optional fragrance feature, not a filtration stage or a substitute for odor-source removal."
+  - "Filter maintenance and replacement are ongoing ownership considerations."
+  - "The ENERGY STAR registry identifies the filter type as HEPA-Type, while DREO's own support documentation describes the filter media as H13 HEPA. Keep the manufacturer's description attributed rather than presenting the independent registry as confirmation of a specific HEPA classification."
+
+pros:
+  - "Three-stage filter construction combines a pre-filter, HEPA filter media, and activated carbon."
+  - "PM2.5 monitoring provides a visible reading of fine-particle levels."
+  - "Auto Mode can adjust fan speed based on the PM2.5 sensor."
+  - "Four fan speeds and multiple modes provide operating flexibility."
+  - "Sleep Mode turns off the display lights and uses the lowest fan setting."
+  - "Compact dimensions and approximately 5.57-pound weight make it easier to move between rooms."
+  - "The 178 sq. ft. room rating at approximately 4.8 ACH gives buyers a more meaningful sizing reference."
+  - "Includes a dedicated aroma-pad compartment."
+  - "ENERGY STAR certified according to the US product registry."
+
+cons:
+  - "The 178 sq. ft. rating at approximately 4.8 ACH makes it a more appropriate fit for smaller rooms than large open-plan spaces."
+  - "The 856 sq. ft. figure is based on just one air change per hour and can be misleading if shown without its ACH condition."
+  - "The standard DR-HAP008 does not offer Wi-Fi or app-based control."
+  - "The filter requires periodic cleaning and replacement."
+  - "Replacement filters add an ongoing ownership cost."
+  - "The PM2.5 sensor does not measure every type of indoor pollutant or detect odors directly."
+  - "The aroma feature is not a dedicated room diffuser."
+  - "The unit cannot solve mold growth, moisture problems, or the source of indoor pollution."
+
+not_for:
+  - "People who need a high-CADR purifier for a large room or open-plan living area."
+  - "People who specifically want Wi-Fi, smartphone app, or voice-assistant control."
+  - "People expecting an air purifier to remove every gas, chemical, or odor."
+  - "People looking for a humidifier or a combined air purifier and humidifier."
+  - "People expecting an air purifier to eliminate existing mold growth or fix a moisture problem."
+  - "People seeking a medical treatment or a device that treats asthma."
+
+use_cases:
+  - "Filtering airborne dust and fine particles in a bedroom."
+  - "Reducing airborne pollen in a suitably sized room."
+  - "Capturing airborne pet dander and some larger pet-related particles."
+  - "Filtering smoke particles in a suitably sized room."
+  - "Supporting everyday indoor particle filtration in a small apartment room."
+  - "Monitoring PM2.5 levels through the built-in display."
+  - "Using Auto Mode to adjust fan speed in response to PM2.5 readings."
+  - "Running Sleep Mode in a bedroom."
+
+notes: |
+  Main keyword:
+  - air purifier for allergies and asthma
+
+  SEO keyword guidance:
+  - Use the main keyword naturally in the title, introduction, and relevant headings.
+  - Do not claim that this product treats asthma, prevents asthma attacks, or replaces medical treatment.
+  - Explain that the filter is designed to capture certain airborne particles, including pollen, dust, smoke particles, and dander.
+  - Do not claim that the purifier removes mold growth or solves a mold problem.
+  - Do not describe the product as a humidifier or a combined air purifier and humidifier.
+  - Use "air purifier for dust," "air purifier for pets," "air purifier for bedroom," and "air purifier for smoke and odors" where relevant.
+  - Avoid claiming that the PM2.5 sensor detects gases, carbon monoxide, VOCs, or every type of odor.
+  - Do not imply that the aroma tray improves filtration.
+
+  Important model distinction:
+  - This project is for ASIN B0H699TJC3, model DR-HAP008.
+  - It is the standard non-Wi-Fi DREO Air Purifier 338.
+  - Do not borrow app, Wi-Fi, Alexa, or voice-control specifications from the 338S or other DREO models.
+
+  Room coverage guidance:
+  - 178 sq. ft. at approximately 4.8 air changes per hour.
+  - 856 sq. ft. at 1 air change per hour.
+  - Always state the corresponding air-change rate when using a coverage figure.
+  - Do not market the 856 sq. ft. figure as equivalent to a typical allergy-focused room-cleaning rate.
+
+  Research and verification:
+  - DREO official support identifies the standard model as DR-HAP008.
+  - DREO official support documents the filter construction, maintenance, and sensor limitations.
+  - DREO official replacement-filter documentation states the up-to-99.97% at 0.3-micron filtration claim.
+  - US ENERGY STAR registry lists the DR-HAP008 with a 115 CFM smoke CADR, 178 sq. ft. room size, and 125 kWh annual energy use.
+  - ENERGY STAR describes the filter type as HEPA-Type; do not silently turn that registry entry into independent confirmation of H13 classification.
+  - Price, Amazon rating, review count, and commission rate were not supplied. Do not invent them.
+  - Recheck the Amazon listing and compatible replacement-filter availability before publication.
+
+# angle: A compact, non-Wi-Fi air purifier with three-stage filtration, PM2.5 monitoring, and Auto Mode, designed around a realistic 178 sq. ft. room rating at approximately 4.8 air changes per hour.
