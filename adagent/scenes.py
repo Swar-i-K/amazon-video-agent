@@ -1,10 +1,10 @@
-"""Plan short AI-generated b-roll scenes (faceless, mood/lifestyle only) that a free-GPU notebook turns into clips.
+"""Plan short AI-generated product-showcase scenes (faceless) that a free-GPU notebook turns into clips.
 
 The planner writes projects/<ASIN>/scenes.md. Rules baked in:
   * no visible faces (hands, silhouettes, people from behind, objects, places, light)
   * no product-performance visuals (no frost / ice / steam / instant results / before-after)
   * no text, logos, brand names, prices
-  * a configurable number of 'product' scenes (animate distinct real product photos); the rest are contextual 'mood' scenes
+  * every scene showcases the product; reuse the first eligible product photo, or use text-to-video when no photo exists
 """
 from __future__ import annotations
 
@@ -14,8 +14,6 @@ from .common import extract_json, log
 from .llm import ask
 from .project import Project
 from .scriptgen import assets_block, facts_yaml
-
-DEFAULT_MAX_PRODUCT_SCENES = 6
 
 SCENE_SYSTEM = """TOP PRIORITY — USER'S LOCKED-CAMERA EDITORIAL CAMPAIGN (overrides any conflicting generic scene convention below)
 
@@ -31,12 +29,12 @@ HARD RULES
 3. Do not invent readable words, numbers, interface copy, extra product markings or new logos. Do not introduce branded packaging, prices, shopping UI or captions. Preserve only markings already visible in the supplied source photo. A screen is allowed only when it shows a simple still image of the product, with no interface or readable writing.
 4. Use a LOCKED-OFF, completely static camera as the default for this campaign style. The product stays still. In machine-led scenes, the machine or its mechanism supplies the movement (for example, typewriter keys press one by one and the paper advances slightly with each line); do not move the camera to create motion. Keep one clear visual idea and one controlled action. Avoid busy action and clutter. If a camera move is specifically necessary for a different concept, use it only when the campaign brief explicitly asks for it.
 5. Write 35 to 60 words per prompt, describing the subject, distinctive placement, setting, light, camera and mood. Use a polished, cinematic commercial aesthetic; avoid generic descriptions that could fit any product.
-6. type = "mood" for contextual b-roll without the actual product. type = "product" ONLY for scenes that start from one of the AVAILABLE PHOTOS, at most the number given in the request, each from a DIFFERENT photo. Product scenes should use a distinctive, product-appropriate placement or editorial composition rather than repeatedly placing the item on a plain table. Keep the real product as the hero. Keep the product stationary and the camera locked off; only a surrounding machine or mechanism may move. Use controlled reflections, rim light and shallow depth of field without camera movement. The product must retain its exact shape, proportions, colour and existing markings; do not morph, redesign, open, disassemble or animate it as though it performs a function. For product scenes set ref to that photo's id (e.g. "A03"); for mood scenes ref is "none".
+6. EVERY generated scene is a PRODUCT SHOWCASE, not generic mood b-roll. Describe the actual product from FACTS in a distinctive, unusual editorial setting. If AVAILABLE PHOTOS contains one or more eligible product photos, use the FIRST photo as the reference for EVERY scene (the same ref may be repeated). If there are no eligible photos, still generate every scene as a product showcase from the product identity and facts; set ref to "none" and do not downgrade the scene to mood. The downstream video generator will use image-to-video when a reference exists and text-to-video when it does not. Keep the product stationary and visually exact; the camera is locked off and only a surrounding machine or mechanism may move.
 7. Scenes must match the product's real category and plausible context (see FACTS). Do not invent materials, dimensions, features, accessories, compatibility, use cases or product benefits. If a placement would be unsafe, physically implausible or misleading for this product, choose a different visual concept.
 8. Build visual variety across the complete set. Do not repeat the same room, surface, camera setup or placement family. Prefer distinctive environments, unusual object pairings, unexpected scale, architectural context, storage reveals, analog objects and clean multi-panel compositions when they suit the product.
-9. Mood scenes should establish a relevant setting or human-scale context without showing the actual product; product scenes carry the recognizable item using their supplied photo reference.
+9. Every scene must show the actual product as the hero. Do not return mood-only or product-free contextual scenes.
 Output ONLY JSON."""
-SCHEMA = '{"scenes": [{"id": "s01", "type": "mood|product", "ref": "none|A01", "prompt": "..."}]}'
+SCHEMA = '{"scenes": [{"id": "s01", "type": "product", "ref": "none|A01", "prompt": "..."}]}'
 
 PRODUCT_PLACEMENT_GUIDE = """FIRST PRIORITY — USER'S EDITORIAL CAMPAIGN DIRECTION (apply before the placement menu below; this applies to every future product/ASIN, not to one product only)
 
@@ -82,12 +80,11 @@ def check_prompt(text: str) -> list[str]:
 
 def generate_scenes(project: Project, cfg: dict, entries: list[dict], n: int = 10) -> list[dict]:
     photos = [e for e in entries if e["usable"] and e["kind"] == "image"]
-    max_prod = int(cfg.get("scenes", {}).get("max_product_scenes", DEFAULT_MAX_PRODUCT_SCENES))
     user = (f"FIRST PRIORITY — FOLLOW THIS EDITORIAL CAMPAIGN DIRECTION BEFORE ALL OTHER PROMPT CONTENT:\n{PRODUCT_PLACEMENT_GUIDE}\n\n"
             f"FACTS:\n{facts_yaml(project)}\n\nAVAILABLE PHOTOS:\n{assets_block(photos)}\n\n"
-            f"Write {n} scenes. Use up to {max_prod} product scenes, each anchored to a different available photo. "
-            f"Make product scenes visually distinctive and varied; mood scenes provide relevant context without showing the actual product. "
-            f"Respect all FACTS and safety constraints. Return JSON in this shape:\n{SCHEMA}")
+            f"Write {n} PRODUCT-SHOWCASE scenes. Every scene must visibly feature and describe the actual product in an unusual, product-appropriate editorial setting; do not create generic mood-only scenes. "
+            f"If at least one eligible photo is available, use the FIRST available photo id as ref for EVERY scene (repeating the same ref is required). If no eligible photo exists, set ref to 'none' for EVERY scene but still write product-showcase prompts from FACTS. "
+            f"Keep the camera locked and product stationary; only the surrounding environment or mechanism may move. Respect FACTS and safety constraints. Return JSON in this shape:\\n{SCHEMA}")
     data = None
     for attempt in range(3):
         try:
@@ -100,8 +97,8 @@ def generate_scenes(project: Project, cfg: dict, entries: list[dict], n: int = 1
         user += "\n\nIMPORTANT: reply with ONLY one compact JSON object in the shape above."
     if not data:
         raise RuntimeError("The model did not return usable scenes after 3 tries. Try again or choose another model.")
-    by_id = {e["id"]: e for e in photos}
-    scenes, n_prod, used_refs = [], 0, set()
+    first_photo = photos[0] if photos else None
+    scenes = []
     for i, s in enumerate(data["scenes"], 1):
         prompt = re.sub(r"\s+", " ", str(s.get("prompt", ""))).strip()
         if not prompt:
@@ -110,17 +107,11 @@ def generate_scenes(project: Project, cfg: dict, entries: list[dict], n: int = 1
         if issues:
             log(f"  dropped scene {i}: {', '.join(issues)}")
             continue
-        typ, ref = str(s.get("type", "mood")).lower(), str(s.get("ref", "none"))
-        if typ == "product":
-            if ref not in by_id or n_prod >= max_prod or ref in used_refs:
-                typ, ref = "mood", "none"
-                log(f"  scene {i}: product scene converted to mood (bad or repeated photo, or too many)")
-            else:
-                n_prod += 1
-                used_refs.add(ref)
-        else:
-            typ, ref = "mood", "none"
-        scenes.append({"id": "", "type": typ, "ref": by_id[ref]["file"] if typ == "product" else "none", "prompt": prompt})
+        # All scenes are product showcases. Reuse the first eligible image when present;
+        # without an image, downstream generation uses text-to-video from this prompt.
+        scenes.append({"id": "", "type": "product",
+                       "ref": first_photo["file"] if first_photo else "none",
+                       "prompt": prompt})
     scenes.sort(key=lambda s: s["type"] != "product")      # polished product-ad clips first
     for i, s in enumerate(scenes, 1):
         s["id"] = f"s{i:02d}"

@@ -26,6 +26,7 @@ assert "first priority" in placement_guide
 assert SC.SCENE_SYSTEM.lower().startswith("top priority")
 assert "camera never moves" in SC.SCENE_SYSTEM.lower()
 assert "only a surrounding machine or mechanism moves" in SC.SCENE_SYSTEM.lower()
+assert "every generated scene is a product showcase" in SC.SCENE_SYSTEM.lower()
 assert "slow orbit, dolly or push-in" not in SC.SCENE_SYSTEM.lower()
 assert "only intended sound is the machine itself" in placement_guide
 assert SC.check_prompt("A smiling woman looks at the camera")                  # face
@@ -48,8 +49,14 @@ SC.ask = lambda *a, **k: json.dumps(reply)
 entries = A.build_index(p, cfg, vision=False)
 scenes = SC.generate_scenes(p, cfg, entries, n=8)
 assert len(scenes) == 6, [s["id"] for s in scenes]
-assert sum(1 for s in scenes if s["type"] == "product") == 2
-assert all(s["ref"] == "none" for s in scenes if s["type"] == "mood")
+assert all(s["type"] == "product" for s in scenes)
+first_photo = next((e for e in entries if e["usable"] and e["kind"] == "image"), None)
+expected_ref = first_photo["file"] if first_photo else "none"
+assert all(s["ref"] == expected_ref for s in scenes)
+# No eligible product photos must not block or downgrade product-showcase prompts.
+no_photo_scenes = SC.generate_scenes(p, cfg, [], n=3)
+assert len(no_photo_scenes) == 6
+assert all(s["type"] == "product" and s["ref"] == "none" for s in no_photo_scenes)
 assert [s["id"] for s in scenes] == [f"s0{i}" for i in range(1, 7)]
 
 md = SC.scenes_to_md(scenes, p)
