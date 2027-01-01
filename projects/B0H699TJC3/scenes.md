@@ -1,0 +1,15 @@
+# SCENES for B0H699TJC3  (AI-generated clips, about 5 seconds each)
+# Next: run notebooks/make_ai_clips.ipynb on a free GPU (Kaggle or Colab). It writes ai_s01.mp4 ... into assets/.
+# Edit prompts freely. Keep scenes faceless and fact-safe; vary product placements and avoid unsupported product-use demonstrations. Delete a line to skip a scene.
+# Format:  [id] type: mood|product | ref: none|photo file name | prompt: ...
+
+[s01] type: mood | ref: none | prompt: A dimly lit bedroom at night, soft amber bedside lamp casting gentle rim light on a plush duvet; a faint silhouette of a nightstand with a small, empty slot suggests space for a compact device, while a slow, static camera captures the calm atmosphere of restful sleep.
+[s02] type: mood | ref: none | prompt: A sunlit apartment kitchen window, sheer curtains diffusing morning light onto a marble countertop; a vintage typewriter sits idle, its carriage return lever poised, creating a quiet, analog backdrop that hints at daily routines without showing any product.
+[s03] type: mood | ref: none | prompt: An empty hallway lined with narrow wooden filing cabinets, one drawer pulled open to reveal neatly arranged paper folders; the camera stays locked, focusing on the orderly reveal, evoking a sense of organized indoor space.
+[s04] type: mood | ref: none | prompt: A vintage vinyl turntable on a polished oak table, the needle resting on a still record; warm studio lighting creates a soft glow on the platter, while the static shot emphasizes the timeless, analog atmosphere.
+[s05] type: mood | ref: none | prompt: A quiet library reading nook, a leather armchair beside a tall bookshelf; a single brass reading lamp casts a focused beam, and a thin stack of magazines lies on a small side table, suggesting a calm environment for breathing easy.
+[s06] type: mood | ref: none | prompt: An industrial laundry room, a clean stainless-steel washing‑machine drum turned on its side, its interior exposed like a hollow cylinder; diffused overhead light highlights the smooth metal, creating a surreal but safe visual metaphor.
+[s07] type: mood | ref: none | prompt: A sleek modern office corridor, glass doors sliding open to a minimalist lobby; a polished concrete floor reflects the soft daylight, while a subtle motion blur from passing shadows adds quiet urban rhythm.
+[s08] type: mood | ref: none | prompt: A retro photocopier on a white office desk, its glass platen illuminated by a cool blue backlight; the machine is idle, the static camera capturing the clean lines and subtle reflections.
+[s09] type: mood | ref: none | prompt: A cozy living‑room corner with a low‑profile sofa, a woven blanket draped over the arm, and a small potted fern; warm amber lighting from a floor lamp creates a tranquil, breathable ambience.
+[s10] type: mood | ref: none | prompt: An open subway platform at dusk, tiled floor catching the last rays of sun; a metal turnstile stands silent, its rotating arm poised, while a static camera frames the urban setting with a subtle grain for cinematic texture.
