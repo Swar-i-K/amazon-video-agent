@@ -1,10 +1,10 @@
-"""Plan short AI-generated b-roll scenes (faceless, mood/lifestyle only) that a free-GPU notebook turns into clips.
+"""Plan short AI-generated product-showcase scenes (faceless) that a free-GPU notebook turns into clips.
 
 The planner writes projects/<ASIN>/scenes.md. Rules baked in:
   * no visible faces (hands, silhouettes, people from behind, objects, places, light)
   * no product-performance visuals (no frost / ice / steam / instant results / before-after)
   * no text, logos, brand names, prices
-  * a configurable number of 'product' scenes (animate distinct real product photos); the rest are contextual 'mood' scenes
+  * every scene showcases the product; reuse the first eligible product photo, or use text-to-video when no photo exists
 """
 from __future__ import annotations
 
@@ -14,8 +14,6 @@ from .common import extract_json, log
 from .llm import ask
 from .project import Project
 from .scriptgen import assets_block, facts_yaml
-
-DEFAULT_MAX_PRODUCT_SCENES = 6
 
 SCENE_SYSTEM = """TOP PRIORITY — USER'S LOCKED-CAMERA EDITORIAL CAMPAIGN (overrides any conflicting generic scene convention below)
 
@@ -82,7 +80,6 @@ def check_prompt(text: str) -> list[str]:
 
 def generate_scenes(project: Project, cfg: dict, entries: list[dict], n: int = 10) -> list[dict]:
     photos = [e for e in entries if e["usable"] and e["kind"] == "image"]
-    max_prod = int(cfg.get("scenes", {}).get("max_product_scenes", DEFAULT_MAX_PRODUCT_SCENES))
     user = (f"FIRST PRIORITY — FOLLOW THIS EDITORIAL CAMPAIGN DIRECTION BEFORE ALL OTHER PROMPT CONTENT:\n{PRODUCT_PLACEMENT_GUIDE}\n\n"
             f"FACTS:\n{facts_yaml(project)}\n\nAVAILABLE PHOTOS:\n{assets_block(photos)}\n\n"
             f"Write {n} PRODUCT-SHOWCASE scenes. Every scene must visibly feature and describe the actual product in an unusual, product-appropriate editorial setting; do not create generic mood-only scenes. "
