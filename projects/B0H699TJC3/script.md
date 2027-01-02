@@ -1,5 +1,5 @@
-# TITLE: DREO Air Purifier 338 Review – Honest Pros and Cons
-# INTRO: We take a balanced look at the DREO Air Purifier 338, covering what it does well and where it falls short. Ideal for small rooms, bedrooms, and pet owners.
+# TITLE: DREO air Purifiers for Bedroom, Pets, Smoke, Dust, Pollen & Odors
+# INTRO: We take a balanced look at the DREO Air Purifier, covering what it does well and where it falls short. Ideal for small rooms, bedrooms, and pet owners.
 # TAGS: air purifier for allergies and asthma, DREO air purifier, air purifier, air purifier and humidifier, air purifier for dust, air purifier for pets, air purifier for mold, purifier for mold, smoke and odor, air purifier for bedroom, purifier for dust, air purifier for large bedroom, purifier for pets, air purifier for small room, best air purifier
 # ANGLE: honest_pros_cons
 #
@@ -12,14 +12,14 @@
 
 ## hook
 [1] Ever wonder if a compact purifier can really keep your bedroom air fresh? | assets: A07 | p: 1
-[2] I’ve been testing a few models, and the DREO 338 caught my eye because of its tiny footprint. | assets: A18 | p: 1
+[2] I’ve been testing a few models, and the DREO air Purifiers for Bedroom, Pets, Smoke, Dust, Pollen & Odors caught my eye because of its tiny footprint. | assets: A18 | p: 1
 [I1] Quick favour: if you haven't subscribed yet, please do. Alright, let's get started. | p: 2
 
 ## context
 [3] The market is flooded with big units, but many of us just need something for a 150-to-200 square-foot space. | assets: A10 | p: 2
 
 ## overview
-[4] The DREO Air Purifier 338 is a white, cylindrical device about nine inches wide and fourteen inches tall, weighing just over five pounds. | callout: 9" x 14" | assets: A25 | p: 1
+[4] The DREO Air Purifier is a white, cylindrical device about nine inches wide and fourteen inches tall, weighing just over five pounds. | callout: 9" x 14" | assets: A25 | p: 1
 [5] It’s rated for 178 square feet at roughly 4.8 air changes per hour, which is a realistic size for most bedrooms. | callout: 178 sq ft, 4.8 ACH | assets: A27 | p: 1
 
 ## features
@@ -50,16 +50,16 @@
 [18] Filter maintenance is ongoing: clean the pre-filter every few weeks and replace the HEPA/carbon cartridge every six to eight months, adding to ownership cost. | assets: A21 | p: 2
 
 ## who_for
-[19] If you need a compact purifier for a bedroom, small apartment, or a pet-friendly space, the 338 fits nicely. | assets: A28 | p: 1
+[19] If you need a compact purifier for a bedroom, small apartment, or a pet-friendly space, the dreo fits nicely. | assets: A28 | p: 1
 
 ## who_skip
 [20] Skip it if you require high CADR for a large living area, want smart-home integration, or expect it to eliminate mold or all odors. | p: 2
 
 ## verdict
-[21] Overall, the DREO Air Purifier 338 delivers solid particle removal for its size, with useful real-time monitoring, but its coverage limits and lack of connectivity keep it in the niche of small-room users. | assets: A30 | p: 1
+[21] Overall, the DREO Air Purifier air Purifiers for Bedroom, Pets, Smoke, Dust, Pollen & Odors delivers solid particle removal for its size, with useful real-time monitoring, but its coverage limits and lack of connectivity keep it in the niche of small-room users. | assets: A30 | p: 1
 
 ## outro
-[O1] If you liked this video, please give it a like, subscribe to the channel, and share it with someone who might need it. In the comments, tell me what you think of DREO 338. | p: 1
+[O1] If you liked this video, please give it a like, subscribe to the channel, and share it with someone who might need it. In the comments, tell me what you think of DREO. | p: 1
 [O2] I've put the product link in the video description below. | p: 1
 [O3] Thanks so much for watching to the end. See you in the next video. Take care. | p: 1
 
