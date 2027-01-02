@@ -1,0 +1,130 @@
+{
+ "videos": [
+  {
+   "key": "d6667b6f94",
+   "date": "2027-01-02",
+   "project": "B0H699TJC3",
+   "angle": "honest_pros_cons",
+   "files": {
+    "product_image_91.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "product_image_71.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "product_image_21.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "product_image_41.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "product_image_51.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "product_image_01.jpg": {
+     "shots": 3,
+     "starts": []
+    },
+    "product_image_61.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "product_image_31.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "product_image_11.jpg": {
+     "shots": 4,
+     "starts": []
+    },
+    "2027-01-01 17-26-38 - Trim3.mp4": {
+     "shots": 3,
+     "starts": [
+      4.0,
+      8.0,
+      15.0
+     ]
+    },
+    "2027-01-01 17-20-53 - Trim1.mp4": {
+     "shots": 2,
+     "starts": [
+      13.0,
+      23.8
+     ]
+    },
+    "2027-01-01 17-26-38 - Trim11.mp4": {
+     "shots": 2,
+     "starts": [
+      15.0,
+      23.0
+     ]
+    },
+    "3.mp4": {
+     "shots": 2,
+     "starts": [
+      0.0
+     ]
+    },
+    "2027-01-01 17-20-53 - Trim4.mp4": {
+     "shots": 2,
+     "starts": [
+      5.0,
+      9.0
+     ]
+    },
+    "2027-01-01 17-20-53 - Trim5.mp4": {
+     "shots": 2,
+     "starts": [
+      16.0,
+      20.0
+     ]
+    },
+    "2027-01-01 17-26-38 - Trim6.mp4": {
+     "shots": 3,
+     "starts": [
+      2.0,
+      10.0,
+      16.0
+     ]
+    },
+    "2027-01-01 17-26-38 - Trim13.mp4": {
+     "shots": 2,
+     "starts": [
+      3.0,
+      21.0
+     ]
+    },
+    "2027-01-01 17-26-38 - Trim7.mp4": {
+     "shots": 1,
+     "starts": [
+      18.0
+     ]
+    },
+    "4.mp4": {
+     "shots": 2,
+     "starts": [
+      0.0
+     ]
+    },
+    "2027-01-01 17-26-38 - Trim1.mp4": {
+     "shots": 2,
+     "starts": [
+      9.0,
+      18.0
+     ]
+    },
+    "2.mp4": {
+     "shots": 1,
+     "starts": [
+      0.0
+     ]
+    }
+   }
+  }
+ ]
+}
